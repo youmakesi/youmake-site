@@ -1,0 +1,34 @@
+# YouMake AI: Super Intelligence
+
+> YouMake AI is an AI creative platform and vibe coding environment for building websites, custom applications, interactive games, and music production tools.
+
+The platform provides chat based app generation where users own the code, alongside an ecosystem of specialized creative bots, web games, and agent orchestration.
+
+## Core Platform
+
+* [YouMake AI Home](https://www.youmake.ai/): Main platform overview, app generator, and tool directory.
+* [YouMake App Workspace](https://app.youmake.ai/): Web application suite for building, testing, and deploying projects.
+* [YouMake AI on Poe](https://poe.com/youmakeai): Central hub and mirror for YouMake AI bots and agents.
+
+## Specialized AI Agents and Bots
+
+* [Corporate-Coder](https://poe.com/Corporate-Coder): Autonomous coding assistant for full stack software development and debugging.
+* [Tooken Lyrics Bot](https://poe.com/tooken): Songwriting and high cadence lyrics generation assistant for music production.
+* [OctopAI Vid Generator](https://poe.com/OctopAI): Prompting and generation assistant for AI video creation.
+* [ALT-text-Files](https://poe.com/ALT-text-Files): Media accessibility tool for analyzing files and generating descriptive metadata.
+* [Iterative Prompting](https://poe.com/Iterative-Prompting): Prompt engineering assistant for refining image and video generation prompts.
+
+## Interactive Applications and Games
+
+* [Wormhole Wars](https://youmake.ai/games/wormholewars): Arcade space combat web game featuring dual warp systems and dynamic enemy waves.
+* [Mayan Pop](https://youmake.ai/games/mayanpop): Web based puzzle and match mechanics game.
+* [Bio Dome Maze](https://youmake.ai/games/biodomemaze): Procedural maze exploration web application.
+
+## Legal and Platform Feeds
+
+* [Content and Safety Reporting](https://app.youmake.ai/report): Form to report policy violations or security concerns.
+* [Atom Site Feed](https://www.youmake.ai/feeds/posts/default): XML syndication feed of site updates and blog releases.
+
+## Optional
+
+* [Art Creators Mall](https://www.youmake.ai/2026/10/wwwyoumakeai.html): Archive page and catalog covering digital creator assets.

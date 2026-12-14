@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>YouMake AI: Super Intelligence</title>
+<subtitle>Vibe coding platform and AI bot mall</subtitle>
+<link href="https://youmake.ai/atom.xml" rel="self" type="application/atom+xml"/>
+<link href="https://youmake.ai/" rel="alternate" type="text/html"/>
+<id>https://youmake.ai/</id>
+<updated>2026-12-13T17:00:01-05:00</updated>
+<author><name>YouMake AI</name><uri>https://youmake.ai/</uri></author>
+<icon>https://youmake.ai/assets/icons/icon-192.png</icon>
+<entry>
+<title>AI Bot Mall: Art, Music, Code and Game Helper Bots</title>
+<link href="https://youmake.ai/2026/10/wwwyoumakeai.html" rel="alternate" type="text/html"/>
+<id>https://youmake.ai/2026/10/wwwyoumakeai.html</id>
+<published>2026-10-26T13:17:52-04:00</published>
+<updated>2026-12-13T17:00:01-05:00</updated>
+<summary>Browse the YouMake AI bot mall: helper bots for AI art, image upscaling, music and lyrics, video prompts, coding and interactive games.</summary>
+<category term="AI Bots"/><category term="Vibe Coding"/><category term="AI Art"/><category term="AI Music"/><category term="AI Games"/>
+</entry>
+</feed>

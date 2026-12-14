@@ -1,0 +1,248 @@
+{
+ "bots": [
+  {
+   "slug": "octopai",
+   "title": "OctopAI Vid Generator",
+   "desc": "Gemini Omni 1.1 Flash Videos. 💲",
+   "href": "https://poe.com/OctopAI",
+   "group": "top",
+   "alt": "OctopAI video generator preview clip",
+   "video": true
+  },
+  {
+   "slug": "carbonized-code",
+   "title": "Carbonized Code",
+   "desc": "This bot uses Gemini 4 Carbon High to help you research and code. 💻",
+   "href": "https://poe.com/Carbonized-Code",
+   "group": "top",
+   "alt": "Carbonized Code bot cover: green title text over a dark, damaged space station corridor"
+  },
+  {
+   "slug": "tooken",
+   "title": "Tooken Lyrics Bot",
+   "desc": "This bot now uses Gemini 3.8 Flash to help with music production and lyrics. 📜",
+   "href": "https://poe.com/Tooken",
+   "group": "top",
+   "alt": "Tooken Lyrics Bot cover: bold neon title text over an audio waveform for a music and lyrics bot"
+  },
+  {
+   "slug": "mureka",
+   "title": "Mureka AI Voice Clone",
+   "desc": "[AD] Have AI Sing As You! 🎤",
+   "href": "https://www.mureka.ai/?utm_source=rewardful&via=youmakeai",
+   "group": "top",
+   "alt": "Mureka AI Voice Clone cover: studio microphone with glowing Music Eureka text",
+   "sponsored": true
+  },
+  {
+   "slug": "corporate-coder",
+   "title": "Corporate-Coder",
+   "desc": "Claude Opus 5.5 Max Reasoning Coder ⌨️",
+   "href": "https://poe.com/Corporate-Coder",
+   "group": "top",
+   "alt": "Corporate-Coder bot cover: glowing orange title on a fiery circuit-board vault door"
+  },
+  {
+   "slug": "4-oh-yeah",
+   "title": "4-oh-yeah",
+   "desc": "This bot uses GPT-4o still to be a companion...",
+   "href": "https://poe.com/4-oh-yeah",
+   "group": "featured",
+   "alt": "4-oh-yeah bot cover: pink neon 4-OH-YEAH sign above a glowing open doorway"
+  },
+  {
+   "slug": "ai-bo-banna",
+   "title": "AI-Bo-Banna",
+   "desc": "This bot now uses Nano Banana Pro 🍌 to make beautiful HD artworks...",
+   "href": "https://poe.com/AI-Bo-Banna",
+   "group": "featured",
+   "alt": "AI-Bo-Banna bot cover: neon-ringed badge with bananas and the words AI Bo Banna"
+  },
+  {
+   "slug": "all-video-text",
+   "title": "All-Video-Text",
+   "desc": "This bot uses Grok 4.20 Multi-Agent to act as a Prompt Generator...",
+   "href": "https://poe.com/All-Video-Text",
+   "group": "featured",
+   "alt": "All Video Text bot cover: bold glowing title above a neon film strip"
+  },
+  {
+   "slug": "ai-prompt-pic",
+   "title": "Ai-PROMPT-PiC",
+   "desc": "This bot now uses (*web search) Muse Spark 1.1 to make picture prompts...",
+   "href": "https://poe.com/Ai-PROMPT-Pic",
+   "group": "featured",
+   "alt": "Ai-PROMPT-Pic bot cover: neon-framed title on a blue to magenta gradient"
+  },
+  {
+   "slug": "ai-prompt-vid",
+   "title": "Ai-PROMPT-Vid",
+   "desc": "This bot now uses Gemini 3.1 Flash Lite to make a coherent video prompt...",
+   "href": "https://poe.com/Ai-PROMPT-Vid",
+   "group": "featured",
+   "alt": "Ai-Prompt-Vid bot cover: orange graffiti-style title on dark concrete"
+  },
+  {
+   "slug": "alt-text-files",
+   "title": "ALT-text-Files",
+   "desc": "Gemini-3.1-Pro, describe files, text, pics, vids...",
+   "href": "https://poe.com/ALT-text-Files",
+   "group": "featured",
+   "alt": "ALT-text-Files bot cover: empty neon picture frame with an ALT TEXT FILES tag and the YouMake chevron"
+  },
+  {
+   "slug": "bubble-morph",
+   "title": "Bubble-Morph",
+   "desc": "Grok Imagine Image Bubble Generator.",
+   "href": "https://poe.com/Bubble-Morph",
+   "group": "featured",
+   "alt": "Water bottle labeled youmake.ai surrounded by glowing soap bubbles"
+  },
+  {
+   "slug": "beautiful-picture",
+   "title": "Beautiful Picture",
+   "desc": "Nano-Banana-2 AI image generator...",
+   "href": "https://poe.com/Beautiful-Picture",
+   "group": "featured",
+   "alt": "Smiling woman in a park holding a wooden sign that reads Beautiful Picture"
+  },
+  {
+   "slug": "coloring-book-page",
+   "title": "Coloring Book Page",
+   "desc": "Nano Banana 2 Lite, coloring pages, unfilled...",
+   "href": "https://poe.com/Coloringbook-Page",
+   "group": "featured",
+   "alt": "Coloring Book Page bot cover: black line-art unicorn on a white page inside a violet neon frame"
+  },
+  {
+   "slug": "double-devoid",
+   "title": "Double-Devoid",
+   "desc": "This bot now uses Nano Banana 2 Lite 🍌 to make double-exposure art...",
+   "href": "https://poe.com/Double-Devoid",
+   "group": "featured",
+   "alt": "Double-Devoid bot cover: head silhouette filled with a glowing night city skyline"
+  },
+  {
+   "slug": "flickerfly",
+   "title": "FlickerFly",
+   "desc": "This bot still uses GPT-4o to make a path quest book about a dimmer firefly (lightning bug)...",
+   "href": "https://poe.com/FlickerFly",
+   "group": "featured",
+   "alt": "FlickerFly story game cover: glowing firefly with a rabbit and hedgehog at night"
+  },
+  {
+   "slug": "glitter-glitch",
+   "title": "Glitter-Glitch",
+   "desc": "This bot now uses Nano Banana 2 🍌 to make your images explode with glitter...",
+   "href": "https://poe.com/Glitter-Glitch",
+   "group": "featured",
+   "alt": "Glitter-Glitch bot cover: cyberpunk figure holding a Glitter-Glitch sign in a neon city"
+  },
+  {
+   "slug": "iterative-prompting",
+   "title": "Iterative Prompting",
+   "desc": "Gemini 3.1 Flash Lite, Make video or picture prompts correctly...",
+   "href": "https://poe.com/Iterative-Prompting",
+   "group": "featured",
+   "alt": "Iterative Prompting bot cover: chrome metallic title text on a dark background"
+  },
+  {
+   "slug": "magic-mirror",
+   "title": "Magic Mirror™ AI",
+   "desc": "This bot still uses GPT-4o to mirror your persona...",
+   "href": "https://poe.com/Magic-Mirror-AI",
+   "group": "featured",
+   "alt": "Magic Mirror AI bot cover: glowing round mirror with the words Receipts and Reflections"
+  },
+  {
+   "slug": "midnight-mode",
+   "title": "Midnight-Mode",
+   "desc": "This bot now uses Seedream-5.0-Lite to help you make darker artworks @ 2560x1920 resolution...",
+   "href": "https://poe.com/Midnight-Mode",
+   "group": "featured",
+   "alt": "Midnight-Mode bot cover: blue neon script title on black"
+  },
+  {
+   "slug": "prompt-json",
+   "title": "Prompt-JSON",
+   "desc": "This bot uses Gemini 3.1 Flash Lite to create a coherent JSON style prompt...",
+   "href": "https://poe.com/Prompt-JSON",
+   "group": "featured",
+   "alt": "Prompt-JSON bot cover: glowing title text at the center of a tunnel of light streaks"
+  },
+  {
+   "slug": "return-to-earth",
+   "title": "Return-to-Earth",
+   "desc": "This bot now uses (*web search) Muse Spark 1.1 to make a choice game about a Mars seed station...",
+   "href": "https://poe.com/Return-to-Earth",
+   "group": "featured",
+   "alt": "Return-to-Earth game art: green spaceship above a planet with the title Return to Earth Is the Mission"
+  },
+  {
+   "slug": "sfumato-chiaroscuro",
+   "title": "Sfumato-Chiaroscuro",
+   "desc": "This bot uses Nano Banana 2 Lite 🍌 to make Renaissance style artworks...",
+   "href": "https://poe.com/Sfumato-Chiaroscuro",
+   "group": "featured",
+   "alt": "Sfumato-Chiaroscuro bot cover: Renaissance-style portrait of a woman in soft shadow"
+  },
+  {
+   "slug": "text-magician",
+   "title": "Text-Magician",
+   "desc": "This bot now uses Gemini-3.5-Flash-Lite to create simplified...",
+   "href": "https://poe.com/Text-Magician",
+   "group": "featured",
+   "alt": "Text-Magician bot cover: wizard in a violet hat conjuring glowing letters"
+  },
+  {
+   "slug": "up-my-pic",
+   "title": "UP-MY-PIC",
+   "desc": "This bot uses Nano Banana 2 Lite to help upscale your current art to 9:16...",
+   "href": "https://poe.com/UP-MY-PIC",
+   "group": "featured",
+   "alt": "UP-MY-PIC bot cover: swirling dark vortex over a city skyline with the title UP MY PIC"
+  },
+  {
+   "slug": "upscaler-lite",
+   "title": "UPSCALER-lite",
+   "desc": "This bot now uses Nano-Banana 2 Lite 🍌 to upgrade your art...",
+   "href": "https://poe.com/UPSCALER-lite",
+   "group": "featured",
+   "alt": "UPSCALER lite bot cover: metal badge with a blue star and the words Upscaler lite max performance"
+  },
+  {
+   "slug": "whisper-ai",
+   "title": "Whisper-AI",
+   "desc": "Uses FLUX Kontext Max make enchanting fairytale art...",
+   "href": "https://poe.com/Whisper-AI",
+   "group": "featured",
+   "alt": "Whisper-AI bot cover: woman in a winged fairy costume holding a Whisper-AI sign at night"
+  }
+ ],
+ "banners": [
+  {
+   "slug": "mayan-pop",
+   "after": "corporate-coder",
+   "href": "https://perchance.org/mayan-pop-mobile",
+   "alt": "Mayan Pop Mobile game art: smiling character and candy balloons in a jungle frame with a Play Now button",
+   "img": "img/mayan-pop.webp",
+   "title": "Mayan Pop Mobile"
+  },
+  {
+   "slug": "danbooru-chat",
+   "after": "coloring-book-page",
+   "href": "https://poe.com/Danbooru-Chat",
+   "alt": "Danbooru Chat bot cover: anime-style girl reading beside a stack of books on a beach",
+   "img": "img/bots/danbooru-chat.webp",
+   "title": "Danbooru Chat"
+  },
+  {
+   "slug": "bio-dome-maze",
+   "after": "prompt-json",
+   "href": "https://perchance.org/bio-dome-maze",
+   "alt": "Bio Dome Maze game art: green neon maze around a glass dome with the label 2D Space Runner",
+   "img": "img/bio-dome-maze.webp",
+   "title": "Bio Dome Maze"
+  }
+ ]
+}

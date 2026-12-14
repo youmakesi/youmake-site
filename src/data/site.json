@@ -1,0 +1,86 @@
+{
+ "name": "YouMake AI",
+ "base": "https://youmake.ai",
+ "version": "20261214a",
+ "app_url": "https://app.youmake.si",
+ "report_url": "https://app.youmake.si/report",
+ "play_url": "https://play.google.com/store/apps/details?id=ai.youmake.app66265",
+ "og_image": "assets/img/og-default.jpg",
+ "og_image_alt": "YouMake AI purple neon chevron logo on black",
+ "twitter": "@youmakeai",
+ "ga_id": "G-GZ1RBQR2NE",
+ "ga_hosts": [
+  "youmake.ai",
+  "www.youmake.ai"
+ ],
+ "jsonld": {
+  "org": {
+   "@type": "Organization",
+   "@id": "https://youmake.ai/#organization",
+   "name": "YouMake AI",
+   "alternateName": [
+    "YouMake.si",
+    "CrumpleNews dba YouMake AI"
+   ],
+   "url": "https://youmake.ai/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://youmake.ai/assets/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "foundingDate": "2023",
+   "founder": {
+    "@id": "https://youmake.ai/#founder"
+   },
+   "sameAs": [
+    "https://x.com/youmakeai",
+    "https://poe.com/youmakeai",
+    "https://app.youmake.si/",
+    "https://play.google.com/store/apps/details?id=ai.youmake.app66265",
+    "https://www.quora.com/profile/YouMake-AI-Super-Intelligence",
+    "https://github.com/youmakesi"
+   ]
+  },
+  "founder": {
+   "@type": "Person",
+   "@id": "https://youmake.ai/#founder",
+   "name": "Shane Alan Kanode",
+   "jobTitle": "Founder",
+   "worksFor": {
+    "@id": "https://youmake.ai/#organization"
+   },
+   "sameAs": [
+    "https://github.com/youmakesi"
+   ]
+  },
+  "website": {
+   "@type": "WebSite",
+   "@id": "https://youmake.ai/#website",
+   "url": "https://youmake.ai/",
+   "name": "YouMake AI",
+   "description": "Vibe coding platform and AI bot mall for building websites, apps, art, music and games.",
+   "publisher": {
+    "@id": "https://youmake.ai/#organization"
+   },
+   "inLanguage": "en"
+  },
+  "app": {
+   "@type": "SoftwareApplication",
+   "@id": "https://youmake.ai/#application",
+   "name": "YouMake AI",
+   "operatingSystem": "Android, Web",
+   "applicationCategory": "DeveloperApplication",
+   "url": "https://youmake.ai/p/app.html",
+   "downloadUrl": "https://play.google.com/store/apps/details?id=ai.youmake.app66265",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://youmake.ai/#organization"
+   }
+  }
+ }
+}

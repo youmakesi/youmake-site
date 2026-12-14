@@ -1,0 +1,12 @@
+<button id="ym-chat-launcher" class="chat-launcher" type="button" aria-label="Open YouMake Chat" aria-expanded="false" aria-controls="ym-chat-drawer">
+  <img src="{{root}}assets/img/chat-avatar.webp" width="64" height="64" alt="YouMake chat assistant: robot mascot with cyan eyes">
+</button>
+<div id="ym-chat-drawer" class="chat-drawer" role="dialog" aria-label="YouMake Chat" hidden>
+  <div class="chat-head">
+    <img src="{{root}}assets/img/parrot.webp" width="28" height="28" alt="" aria-hidden="true">
+    <span>YouMake Chat</span>
+    <a class="chat-pop" href="https://perchance.org/parrot-mode" target="_blank" rel="noopener">Open in new tab</a>
+    <button id="ym-chat-close" type="button" aria-label="Close chat">&times;</button>
+  </div>
+  <iframe id="ym-chat-frame" title="YouMake Chat (Parrot Mode)" data-src="https://perchance.org/parrot-mode" allow="microphone; autoplay; clipboard-write"></iframe>
+</div>

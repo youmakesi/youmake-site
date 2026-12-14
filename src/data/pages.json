@@ -1,0 +1,126 @@
+[
+ {
+  "key": "home",
+  "out": "index.html",
+  "path": "/",
+  "depth": 0,
+  "content": "home.html",
+  "gate": true,
+  "og_type": "website",
+  "robots": "index,follow",
+  "title": "YouMake AI: Vibe Coding Platform and AI Bot Mall",
+  "desc": "Build websites and web apps by chatting with AI and keep the code. Browse YouMake AI helper bots for art, music, coding and games.",
+  "h1": "YouMake AI: Build Websites and Apps with AI",
+  "jsonld": [
+   "app"
+  ]
+ },
+ {
+  "key": "post",
+  "out": "2026/10/wwwyoumakeai.html",
+  "path": "/2026/10/wwwyoumakeai.html",
+  "depth": 2,
+  "content": "post.html",
+  "gate": true,
+  "og_type": "article",
+  "robots": "index,follow",
+  "title": "AI Bot Mall: Art, Music, Code and Game Helper Bots",
+  "desc": "Browse the YouMake AI bot mall: helper bots for AI art, image upscaling, music and lyrics, video prompts, coding and interactive games.",
+  "h1": "Art Creators AI Bot Mall",
+  "jsonld": [
+   "webpage",
+   "blogposting"
+  ],
+  "published": "2026-10-26T13:17:52-04:00",
+  "updated": "2026-12-13T17:00:01-05:00"
+ },
+ {
+  "key": "llms",
+  "out": "p/llms.html",
+  "path": "/p/llms.html",
+  "depth": 1,
+  "content": "llms.html",
+  "og_type": "website",
+  "robots": "index,follow",
+  "title": "llms.txt: YouMake AI Guide for AI Crawlers",
+  "desc": "The llms.txt file for YouMake AI: a plain-text map of the platform, apps, bots and links for AI assistants and search crawlers.",
+  "h1": "YouMake AI llms.txt",
+  "jsonld": [
+   "webpage"
+  ]
+ },
+ {
+  "key": "feeds",
+  "out": "p/feeds.html",
+  "path": "/p/feeds.html",
+  "depth": 1,
+  "content": "feeds.html",
+  "og_type": "website",
+  "robots": "index,follow",
+  "title": "YouMake AI Feeds: Atom, Sitemap and llms.txt",
+  "desc": "Subscribe to YouMake AI updates with the Atom feed, or use the sitemap and llms.txt files to find every page on the site.",
+  "h1": "YouMake AI Feeds",
+  "jsonld": [
+   "webpage"
+  ]
+ },
+ {
+  "key": "app",
+  "out": "p/app.html",
+  "path": "/p/app.html",
+  "depth": 1,
+  "content": "app.html",
+  "og_type": "website",
+  "robots": "index,follow",
+  "title": "YouMake AI Android App on Google Play",
+  "desc": "Get the YouMake AI app for Android from Google Play and chat with YouMake AI and its helper bots from your phone.",
+  "h1": "YouMake AI for Android",
+  "jsonld": [
+   "app",
+   "webpage"
+  ]
+ },
+ {
+  "key": "pics",
+  "out": "p/pics.html",
+  "path": "/p/pics.html",
+  "depth": 1,
+  "content": "pics.html",
+  "og_type": "website",
+  "robots": "index,follow",
+  "title": "YouMake AI Pics: AI Art Gallery",
+  "desc": "A gallery of YouMake AI bot artwork: neon covers for art, music, video and coding bots, each linking to the bot on Poe.",
+  "h1": "YouMake AI Pics",
+  "jsonld": [
+   "webpage"
+  ]
+ },
+ {
+  "key": "affiliate",
+  "out": "p/affiliate.html",
+  "path": "/p/affiliate.html",
+  "depth": 1,
+  "content": "affiliate.html",
+  "og_type": "website",
+  "robots": "noindex,follow",
+  "title": "YouMake AI Affiliate Page",
+  "desc": "Affiliate and partner information for YouMake AI. Details are not published yet; this page is a placeholder until they are added.",
+  "h1": "YouMake AI Affiliate Page",
+  "jsonld": [
+   "webpage"
+  ]
+ },
+ {
+  "key": "404",
+  "out": "404.html",
+  "path": "/404.html",
+  "depth": -1,
+  "content": "404.html",
+  "og_type": "website",
+  "robots": "noindex,follow",
+  "title": "Page not found | YouMake AI",
+  "desc": "This page does not exist on YouMake AI. Go to the home page or the AI bot mall.",
+  "h1": "Page not found",
+  "jsonld": []
+ }
+]

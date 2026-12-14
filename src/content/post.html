@@ -1,0 +1,23 @@
+<main id="main" class="wrap">
+  <article>
+    <header class="post-head">
+      <h1>Art Creators AI Bot Mall</h1>
+      <p class="meta">Published <time datetime="2026-10-26">October 26, 2026</time> · Updated <time datetime="2026-12-13">December 13, 2026</time></p>
+      <p class="lead">Helper bots for AI art, image upscaling, music and lyrics, video prompts, coding and interactive games. Tap a bot to open it.</p>
+    </header>
+    <a class="mascot-card" href="https://perchance.org/sinfinite" target="_blank" rel="noopener">
+      <video class="lazy-video mascot" width="60" height="60" muted loop playsinline preload="none" poster="{{root}}assets/img/mascot-poster.webp" data-src="{{root}}assets/video/mascot-120.mp4" aria-label="YouMake AI robot mascot lip syncing"></video>
+      <span><b>Lip Syncing Mascot</b><br><small>Make your own music bot</small></span>
+    </a>
+    <h2>Super Intelligence Wall</h2>
+    <p class="swipe-hint"><em>Swipe a bot sideways to hide it for this session.</em></p>
+    {{cards top}}
+    <h2>Featured AI App Helper Bots</h2>
+    {{cards featured}}
+    <h2>New: Gemini 4 Argon High</h2>
+    <a class="banner-one" href="https://poe.com/Fourth-Thought" target="_blank" rel="noopener">{{img src="img/fourth-thought.webp" alt="Infographic of Gemini 4 Argon thinking levels around a glowing central core"}}</a>
+    <h2>More from the creator</h2>
+    <a class="banner-one" href="https://poe.com/shanethepain" target="_blank" rel="noopener">{{img src="img/helper-bots.webp" alt="Three neon bot cards for art, music and code under the YouMake chevron"}}</a>
+  </article>
+  <div id="swipe-undo-toast" class="toast" hidden><span>Bot hidden</span> <button id="swipe-undo-btn" type="button">Undo</button></div>
+</main>

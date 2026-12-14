@@ -1,0 +1,250 @@
+{
+ "img/bots/carbonized-code.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 12978
+ },
+ "img/bots/tooken.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 26438
+ },
+ "img/bots/mureka.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 16148
+ },
+ "img/bots/corporate-coder.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 18580
+ },
+ "img/bots/4-oh-yeah.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 4954
+ },
+ "img/bots/ai-bo-banna.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 13660
+ },
+ "img/bots/all-video-text.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 9404
+ },
+ "img/bots/ai-prompt-pic.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 5978
+ },
+ "img/bots/ai-prompt-vid.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 12018
+ },
+ "img/bots/alt-text-files.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 3430
+ },
+ "img/bots/bubble-morph.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 20866
+ },
+ "img/bots/beautiful-picture.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 15224
+ },
+ "img/bots/coloring-book-page.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 13496
+ },
+ "img/bots/double-devoid.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 9198
+ },
+ "img/bots/danbooru-chat.webp": {
+  "w": 480,
+  "h": 262,
+  "bytes": 27146
+ },
+ "img/bots/flickerfly.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 12344
+ },
+ "img/bots/glitter-glitch.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 22312
+ },
+ "img/bots/iterative-prompting.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 11914
+ },
+ "img/bots/magic-mirror.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 16674
+ },
+ "img/bots/midnight-mode.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 8396
+ },
+ "img/bots/prompt-json.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 14956
+ },
+ "img/bots/return-to-earth.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 22338
+ },
+ "img/bots/sfumato-chiaroscuro.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 5558
+ },
+ "img/bots/text-magician.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 14536
+ },
+ "img/bots/up-my-pic.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 25092
+ },
+ "img/bots/upscaler-lite.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 14102
+ },
+ "img/bots/whisper-ai.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 18180
+ },
+ "img/mayan-pop.webp": {
+  "w": 530,
+  "h": 298,
+  "bytes": 29018
+ },
+ "img/bio-dome-maze.webp": {
+  "w": 530,
+  "h": 298,
+  "bytes": 30630
+ },
+ "img/fourth-thought.webp": {
+  "w": 530,
+  "h": 530,
+  "bytes": 36406
+ },
+ "img/helper-bots.webp": {
+  "w": 530,
+  "h": 298,
+  "bytes": 8890
+ },
+ "img/logo.webp": {
+  "w": 256,
+  "h": 256,
+  "bytes": 8116
+ },
+ "img/verified.webp": {
+  "w": 40,
+  "h": 40,
+  "bytes": 690
+ },
+ "img/parrot.webp": {
+  "w": 96,
+  "h": 96,
+  "bytes": 924
+ },
+ "img/chat-avatar.webp": {
+  "w": 128,
+  "h": 128,
+  "bytes": 2588
+ },
+ "img/safe-harbor.webp": {
+  "w": 400,
+  "h": 400,
+  "bytes": 8620
+ },
+ "img/enter-hero.webp": {
+  "w": 960,
+  "h": 540,
+  "bytes": 17846
+ },
+ "img/app-banner.webp": {
+  "w": 640,
+  "h": 357,
+  "bytes": 60098
+ },
+ "img/og-default.jpg": {
+  "w": 1200,
+  "h": 630,
+  "bytes": 43403
+ },
+ "img/yt-0Ys-WDEJUW4.webp": {
+  "w": 216,
+  "h": 384,
+  "bytes": 6452
+ },
+ "img/mascot-poster.webp": {
+  "w": 120,
+  "h": 120,
+  "bytes": 1316
+ },
+ "video/mascot-120.mp4": {
+  "w": 120,
+  "h": 120,
+  "bytes": 7012,
+  "fps": 15,
+  "frames": 75
+ },
+ "img/octopai-poster.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 8302
+ },
+ "video/octopai-320.mp4": {
+  "bytes": 78467
+ },
+ "img/bg-poster.webp": {
+  "w": 960,
+  "h": 412,
+  "bytes": 35956
+ },
+ "video/bg-640.mp4": {
+  "bytes": 296257
+ },
+ "icons/apple-touch-icon.png": {
+  "w": 180,
+  "h": 180,
+  "bytes": 28871
+ },
+ "icons/icon-192.png": {
+  "w": 192,
+  "h": 192,
+  "bytes": 32490
+ },
+ "icons/icon-512.png": {
+  "w": 512,
+  "h": 512,
+  "bytes": 184394
+ },
+ "icons/favicon-32.png": {
+  "w": 32,
+  "h": 32,
+  "bytes": 1756
+ }
+}

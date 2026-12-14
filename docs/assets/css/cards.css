@@ -1,0 +1,21 @@
+/* Bot cards, banners, gallery */
+.bots,.banners,.gallery{list-style:none;margin:0;padding:0}
+.bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.bot{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,opacity .2s;touch-action:pan-y}
+.bot-link{display:block;color:var(--text);text-decoration:none;height:100%}
+.bot-link img,.bot-link video{width:100%;aspect-ratio:1/1;object-fit:cover}
+.bot-text{display:block;padding:10px 12px 12px}
+.bot-title{font-size:1rem;margin:0 0 4px}
+.bot-desc{display:block;font-size:.88rem;color:var(--muted)}
+.bot:hover{transform:translateY(-3px);border-color:var(--accent-2)}
+.bot.banner{grid-column:1/-1;background:none;border:0}
+.bot.banner img{max-width:530px;width:100%;margin:0 auto;border-radius:var(--radius)}
+.banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.banners img,.banner-one img{border-radius:var(--radius);margin:0 auto}
+.banner-one{display:block;margin:12px auto;max-width:530px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:16px 0}
+.gallery img{border-radius:10px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.swipe-hint{color:var(--muted);text-align:center}
+.bot.swiping{transition:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c1530;border:1px solid var(--accent-2);padding:8px 14px;border-radius:999px;z-index:40}
+.toast button{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer}
