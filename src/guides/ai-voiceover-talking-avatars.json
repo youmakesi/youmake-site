@@ -1,0 +1,62 @@
+{
+ "order": 9,
+ "slug": "ai-voiceover-talking-avatars",
+ "blog_post": "batch2/post5.html",
+ "title": "How Do I Add AI Voiceovers, Sound Effects, and Lip Sync to Talking Avatars?",
+ "h1": "How Do I Add AI Voiceovers, Sound Effects, and Lip Sync to Talking Avatars?",
+ "desc": "Build a talking avatar clip: write the script, make a clean text to speech voice track, lip sync it to an avatar image, then add sound effects and background audio.",
+ "answer": "Write the script first, make a clean voice track with a text to speech voice or your own recording, feed that audio and a front facing avatar image into a lip sync tool, and add sound effects and background audio last. Making the voice before the animation keeps the mouth timing locked to the words, and mixing effects afterward keeps them from disturbing the sync.",
+ "faq": [
+  {
+   "q": "What order should I build a talking avatar clip in?",
+   "a": "Work in this order: script, voice track, avatar image, lip sync, sound effects and background audio, then the final mix and export. Each step depends on the one before it, so changing the script after the lip sync step means redoing the animation."
+  },
+  {
+   "q": "How do I choose a text to speech voice?",
+   "a": "Pick a voice whose age, tone and pace fit the character, then test it on one sentence that includes any difficult names before you commit to the whole script. Read the terms of the voice tool as well, because they decide whether you can use the audio in public or commercial videos."
+  },
+  {
+   "q": "How do I match the audio tempo to the video?",
+   "a": "Read the script aloud with a timer to learn its natural length, and write pauses where the picture changes or the music beats fall. For music visuals, set the tempo of the audio first and plan cuts on the beats, so the lip sync and the visuals share one rhythm."
+  },
+  {
+   "q": "What avatar reference image works best?",
+   "a": "Use a front facing picture with a relaxed, nearly closed mouth, even lighting and no hair or objects across the lips. A clear view of the mouth gives the lip sync tool the most reliable information about where to animate."
+  },
+  {
+   "q": "How do I add sound effects and background audio without hiding the voice?",
+   "a": "Keep the voice the loudest layer, set music clearly lower, and use short sound effects placed in the gaps between phrases. Export the voice as its own track so you can adjust the mix later without redoing the lip sync."
+  },
+  {
+   "q": "Can I make a mascot speak or sing in my browser?",
+   "a": "Yes, [Sinfinite](https://perchance.org/sinfinite) is a browser studio with a doll mascot, lip sync, stop motion and playlists, and [Parrot Mode](https://perchance.org/parrot-mode) speaks replies aloud over a static image and lets you download them. Both are quick ways to test a voice and a script before building a longer clip."
+  },
+  {
+   "q": "Which tools help with the script, the audio and the video prompts?",
+   "a": "[Tooken](https://poe.com/Tooken) helps write lyric and script sheets, while [Ai-PROMPT-Vid](https://poe.com/Ai-PROMPT-Vid) and [All-Video-Text](https://poe.com/All-Video-Text) write video prompts and [OctopAI](https://poe.com/OctopAI) makes the clips. The Mureka AI Voice Clone listed below is a sponsored link to a voice tool, and you should only clone a voice you have permission to use."
+  },
+  {
+   "q": "How do I fix audio that drifts away from the mouth?",
+   "a": "Check that the audio and the video are the same length and frame rate, trim any silence at the start of the audio, and try a shorter clip. Drift usually comes from a mismatch in length or timing between the two files, and splitting a long script into short clips avoids it."
+  }
+ ],
+ "cards": "tooken ai-prompt-vid all-video-text octopai mureka",
+ "links": [
+  {
+   "label": "Sinfinite",
+   "href": "https://perchance.org/sinfinite",
+   "desc": "Browser DAW and doll mascot studio with lip sync, stop motion and playlists by DroidShane."
+  },
+  {
+   "label": "Parrot Mode",
+   "href": "https://perchance.org/parrot-mode",
+   "desc": "Static image voice chat that speaks replies and lets you download them."
+  },
+  {
+   "label": "Movie-Script-Prompt",
+   "href": "https://poe.com/Movie-Script-Prompt",
+   "desc": "Turns ideas into video prompts."
+  }
+ ],
+ "published": false
+}

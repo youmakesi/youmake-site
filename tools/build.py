@@ -23,6 +23,7 @@ pages += [guide_mod.page_entry(g) for g in guides]
 bots = json.loads(load('data', 'bots.json'))
 assets = json.loads(load('data', 'assets.json'))
 LLMS = load('data', 'llms.txt')
+LLMS = LLMS.replace('{{guides_llms}}', guide_mod.llms_lines(guides))
 BASE = site['base']
 esc = lambda s: html.escape(s, quote=True)
 

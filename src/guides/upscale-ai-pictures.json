@@ -1,0 +1,67 @@
+{
+ "order": 8,
+ "slug": "upscale-ai-pictures",
+ "blog_post": "batch2/post4.html",
+ "title": "How Can I Remove Watermarks or Upscale AI Pictures to 4K for Free?",
+ "h1": "How Can I Remove Watermarks or Upscale AI Pictures to 4K for Free?",
+ "desc": "Upscale AI pictures toward 4K for free, clean up artifacts and frame the aspect ratio, with a clear note on watermarks and the rights you need.",
+ "answer": "You can upscale an AI picture for free by sending it to an upscaler bot, then checking the result at full size and cleaning up any artifacts, and you should remove a watermark only from a picture you generated yourself or own the rights to. Removing watermarks from other people's pictures or from stock images can violate copyright and the terms of the site that supplied them.",
+ "faq": [
+  {
+   "q": "What does upscaling actually do to a picture?",
+   "a": "Upscaling increases the pixel count of a picture and uses a model to add plausible detail where the original had none. It cannot recover real information that was never there, so a good upscale looks sharper and cleaner but may differ slightly from the original in fine details."
+  },
+  {
+   "q": "How do I upscale an AI picture toward 4K?",
+   "a": "Send your best draft to an upscaler bot and check the output size, because 4K means about 3840 by 2160 pixels for a widescreen picture and whether a bot reaches it depends on the bot and its model. Compare the result with the original at full size before you keep it."
+  },
+  {
+   "q": "How do I clean up artifacts after upscaling?",
+   "a": "Zoom in to full size and look at hands, eyes, edges and any text, then fix one problem at a time by asking a refinement bot to correct that area or by regenerating the picture with a clearer prompt. Avoid upscaling the same picture repeatedly, because each pass can add new artifacts."
+  },
+  {
+   "q": "Can I remove a watermark from a picture?",
+   "a": "Only when you generated the picture yourself or own the rights to it, and the cleanest way is to regenerate it or export it from a tool or plan that does not add a watermark. Removing a watermark from someone else's picture or a stock image can violate copyright and the provider's terms, so license the image or choose a different one."
+  },
+  {
+   "q": "How should I frame the aspect ratio before upscaling?",
+   "a": "Decide the final shape first, such as 16 by 9 for video thumbnails, 1 by 1 for album covers or 9 by 16 for vertical video, and compose the picture in that shape before you upscale. Upscaling enlarges a picture but does not fix its composition, and [UP-MY-PIC](https://poe.com/UP-MY-PIC) is built to upscale art to 9 by 16."
+  },
+  {
+   "q": "Which free bots upscale or refine pictures?",
+   "a": "[UPSCALER-lite](https://poe.com/UPSCALER-lite) and [UP-MY-PIC](https://poe.com/UP-MY-PIC) upgrade pictures you already have, while [Upscaler-Pro](https://poe.com/Upscaler-Pro) and [Upscaling](https://poe.com/Upscaling) recreate the image and can add new ideas. [Creative-Upscaling](https://poe.com/Creative-Upscaling) is another option, so try more than one and keep the version that best preserves your picture."
+  },
+  {
+   "q": "Why does my upscaled picture look plastic or over sharpened?",
+   "a": "Over sharpening happens when the model adds more detail than the picture can support, which smooths skin and exaggerates edges. Use a gentler upscale, lower any strength setting the tool offers, or blend the result with the original in an editor."
+  },
+  {
+   "q": "What file format should I export for thumbnails and cover art?",
+   "a": "Keep a PNG master of the final picture and export a JPEG copy for web use, which keeps file sizes smaller. Check that any text stays readable at the small size where people will see it."
+  }
+ ],
+ "cards": "up-my-pic upscaler-lite hd-art ai-bo-banna",
+ "links": [
+  {
+   "label": "Upscaler-Pro",
+   "href": "https://poe.com/Upscaler-Pro",
+   "desc": "Upgrades images with new ideas."
+  },
+  {
+   "label": "Upscaling",
+   "href": "https://poe.com/Upscaling",
+   "desc": "Recreates your image."
+  },
+  {
+   "label": "Creative-Upscaling",
+   "href": "https://poe.com/Creative-Upscaling",
+   "desc": "Upscales art with HDR resolution."
+  },
+  {
+   "label": "YouMake AI Pics gallery",
+   "href": "p/pics",
+   "desc": "Picture bots for making the original draft."
+  }
+ ],
+ "published": false
+}

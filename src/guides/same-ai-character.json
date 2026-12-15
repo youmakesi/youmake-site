@@ -1,0 +1,62 @@
+{
+ "order": 7,
+ "slug": "same-ai-character",
+ "blog_post": "batch2/post3.html",
+ "title": "How Do I Keep the Same Character Across Multiple AI Images or Video Clips?",
+ "h1": "How Do I Keep the Same Character Across Multiple AI Images or Video Clips?",
+ "desc": "Keep one AI character recognizable across images and clips with reference images, locked seeds and a fixed written description of face and costume.",
+ "answer": "Keep a character the same by reusing three things in every generation: a reference image of the character, a fixed written description of their face and costume, and the same seed value when the tool lets you set one. Change only the scene around the character each time, so the model has nothing new to reinterpret.",
+ "faq": [
+  {
+   "q": "What is character drift and why does it happen?",
+   "a": "Character drift is when the same character looks different from one image or clip to the next, with changes in face shape, hair, clothing or age. It happens because every generation starts fresh and a short text description leaves many details open, so the model fills them in differently each time."
+  },
+  {
+   "q": "How do I use a reference image to keep a character?",
+   "a": "Attach the same reference image to every request and tell the bot to keep that character while you change the setting or action. Tools with several reference slots let you assign one slot to the character and another to the style or background, which keeps each influence separate."
+  },
+  {
+   "q": "What is a seed and how does a locked seed help?",
+   "a": "A seed is the number that sets the random starting point of a generation, and reusing it with a nearly identical prompt gives a similar result. It helps most when only a small part of the prompt changes, and not every bot exposes a seed setting, so check what your tool offers."
+  },
+  {
+   "q": "How do I write a character description that stays consistent?",
+   "a": "Write one fixed block that lists age range, hair, eyes, skin, one distinctive feature and the outfit, and paste it unchanged at the start of every prompt. Changing even a few words in the block invites the model to change the character, so edit the scene text and leave the block alone."
+  },
+  {
+   "q": "How do I keep a costume the same between scenes?",
+   "a": "Name the exact colors, materials and accessories, for example a dark green wool coat, a brown leather satchel and a silver ring, and repeat them in every prompt. Three to five concrete items work better than a loose phrase like fantasy outfit, which the model reads differently each time."
+  },
+  {
+   "q": "How can I build a character sheet first?",
+   "a": "Generate one image of the character on a plain background showing the front view, then a side view and a few facial expressions, and keep the best results as references. A plain background keeps the character's features clear, so the references carry over into new scenes."
+  },
+  {
+   "q": "How do I carry a character from images into video?",
+   "a": "Use your best image of the character as the first frame of the clip and follow the steps in the [picture to AI video guide](picture-to-ai-video). Keep the motion small, and use the last good frame of one clip as the starting picture of the next."
+  },
+  {
+   "q": "Which bots help with consistent characters?",
+   "a": "Picture bots that accept image attachments, such as [AI-Bo-Banna](https://poe.com/AI-Bo-Banna), [My-Style-Artworks](https://poe.com/My-Style-Artworks) and [Beautiful-Picture](https://poe.com/Beautiful-Picture), let you attach a reference with each request. [Images-to-Prompts](https://poe.com/Images-to-Prompts) can describe your reference so you can turn it into the fixed description block."
+  }
+ ],
+ "cards": "ai-bo-banna my-style-artworks beautiful-picture iterative-prompting octopai",
+ "links": [
+  {
+   "label": "Images-to-Prompts",
+   "href": "https://poe.com/Images-to-Prompts",
+   "desc": "Describes an uploaded picture so you can build a character block."
+  },
+  {
+   "label": "YouMake AI Pics gallery",
+   "href": "p/pics",
+   "desc": "Picture bots to compare for character work."
+  },
+  {
+   "label": "Prompt-JSON",
+   "href": "https://poe.com/Prompt-JSON",
+   "desc": "Creates a structured style prompt from your goals."
+  }
+ ],
+ "published": false
+}

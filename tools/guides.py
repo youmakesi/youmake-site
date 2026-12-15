@@ -10,13 +10,18 @@ LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 
 
 def load_guides(src):
+    """Published guides only. A guide with "published": false is checked but left out of every output."""
     out = [json.load(open(p, encoding='utf-8')) for p in glob.glob(os.path.join(src, 'guides', '*.json'))]
     out.sort(key=lambda g: g['order'])
     for g in out:
         assert 5 <= len(g['faq']) <= 8, (g['slug'], len(g['faq']))
     questions = [f['q'] for g in out for f in g['faq']] + [g['h1'] for g in out]
     assert len(questions) == len(set(questions)), 'duplicate question across guides'
-    return out
+    return [g for g in out if g.get('published', True)]
+
+
+def llms_lines(guides):
+    return '\n'.join('- [%s](https://youmake.ai/%s): %s' % (g['h1'], g['slug'], g['desc']) for g in guides)
 
 
 def href(target):

@@ -1,0 +1,72 @@
+{
+ "order": 6,
+ "slug": "better-ai-prompts",
+ "blog_post": "batch2/post2.html",
+ "title": "How Do I Write Better Prompts for AI Art and Video?",
+ "h1": "How Do I Write Better Prompts for AI Art and Video?",
+ "desc": "Write better AI art and video prompts with a repeatable structure: subject, environment, lighting, lens, framing, style and camera movement.",
+ "answer": "Build every prompt from the same parts in the same order: subject, environment, lighting, lens and framing, style, and for video the camera movement. Specific words for each part replace the guesses a model would otherwise make, which is what produces blurry, generic or distorted results.",
+ "faq": [
+  {
+   "q": "What is the best order for the parts of a prompt?",
+   "a": "Start with the subject, then the environment, the lighting, the lens and framing and the style, and put the camera movement last for video. Putting the most important element first helps because many models give early words more weight, and a fixed order makes it easy to change one part at a time."
+  },
+  {
+   "q": "How do I describe lighting so the picture looks intentional?",
+   "a": "Name the light source and its quality, such as soft window light, golden hour sun, hard side light, overcast sky or a rim light behind the subject. Lighting words change the mood more than almost any other single detail, so describe it even when the prompt is short."
+  },
+  {
+   "q": "What do lens and framing words change?",
+   "a": "Lens and framing words control how close the view feels and how the background looks, using terms such as wide angle, 35mm, 85mm portrait, macro, close up, medium shot or low angle. Models learned these terms from captioned photographs, so they steer the result even though no real camera is involved."
+  },
+  {
+   "q": "How do I write camera movement for an AI video prompt?",
+   "a": "Describe one move with a direction and a speed, such as a slow dolly in, a steady pan right or a handheld shot with slight shake, and place it after the subject and setting. One clear move per clip is easier for a video model to follow than a list of several."
+  },
+  {
+   "q": "How do I fix blurry, generic or distorted results?",
+   "a": "Change one part of the prompt at a time, starting with the part that looks wrong: add a lighting phrase for flat images, a lens phrase for a messy background, and a simpler pose for distorted hands. Comparing the result after each change shows which words actually matter."
+  },
+  {
+   "q": "What is a negative prompt and when do I need one?",
+   "a": "A negative prompt lists what you do not want, such as extra fingers, blurry text or low quality, and it is useful on tools that offer a separate field for it. [Prompt-Button](https://poe.com/Prompt-Button) turns a rambling idea into a clean prompt and also suggests a negative prompt."
+  },
+  {
+   "q": "Which bots can rewrite my prompt for me?",
+   "a": "Prompt builder bots take a rough idea and return a structured prompt: [Ai-PROMPT-Pic](https://poe.com/Ai-PROMPT-Pic) and [Art-Prompt-Guru](https://poe.com/Art-Prompt-Guru) for pictures, [Ai-PROMPT-Vid](https://poe.com/Ai-PROMPT-Vid) and [All-Video-Text](https://poe.com/All-Video-Text) for video, and [Iterative-Prompting](https://poe.com/Iterative-Prompting) for refining either one. The [Pics gallery](p/pics) shows the picture bots that use the finished prompts."
+  },
+  {
+   "q": "How can I learn from a picture I like?",
+   "a": "Upload it to a reverse prompt bot, which describes the picture in words you can study and reuse. [Images-to-Prompts](https://poe.com/Images-to-Prompts) and [Reverse-Prompts](https://poe.com/Reverse-Prompts) both do this, and the description shows which lighting, lens and style terms produce that look."
+  }
+ ],
+ "cards": "ai-prompt-pic iterative-prompting prompt-json ai-prompt-vid all-video-text",
+ "links": [
+  {
+   "label": "Art-Prompt-Guru",
+   "href": "https://poe.com/Art-Prompt-Guru",
+   "desc": "Writes text art prompts for image generators."
+  },
+  {
+   "label": "Prompt-Button",
+   "href": "https://poe.com/Prompt-Button",
+   "desc": "Creates a prompt and a negative prompt from a rough idea."
+  },
+  {
+   "label": "Expand-Prompt",
+   "href": "https://poe.com/Expand-Prompt",
+   "desc": "Builds coherent prompt snippets line by line."
+  },
+  {
+   "label": "Reverse-Prompts",
+   "href": "https://poe.com/Reverse-Prompts",
+   "desc": "Turns art into prompts from an upload or a chat."
+  },
+  {
+   "label": "YouMake AI Pics gallery",
+   "href": "p/pics",
+   "desc": "The full lineup of picture bots to try your prompts in."
+  }
+ ],
+ "published": false
+}

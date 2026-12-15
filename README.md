@@ -21,3 +21,7 @@ Static rebuild of youmake.ai (YouMake AI), replacing the Blogger site. Plain HTM
 Paths match the old Blogger URLs (/, /2026/10/wwwyoumakeai.html, /p/*.html), so no redirects are needed. Links inside pages are relative so the GitHub Pages subpath works; canonical, Open Graph and sitemap URLs use https://youmake.ai.
 
 docs/_headers sets content types for the Atom feed at /feeds/posts/default and the llms files on Cloudflare Pages. GitHub Pages ignores it, so the extensionless feed path downloads as a file on the preview; /atom.xml works everywhere.
+
+## Releasing guides
+
+A guide with "published": false in src/guides/*.json is left out of every output. python3 tools/release_next.py publishes the next one (by order), bumps the version letter, rebuilds docs/ and the upload zip, and prints the URL and matching blog post path. It prints NONE when nothing is left. tools/zipdocs.py builds the zip.

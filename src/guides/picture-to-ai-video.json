@@ -1,0 +1,72 @@
+{
+ "order": 5,
+ "slug": "picture-to-ai-video",
+ "blog_post": "batch2/post1.html",
+ "title": "How Do I Turn a Picture into an AI Video?",
+ "h1": "How Do I Turn a Picture into an AI Video?",
+ "desc": "Turn a still picture into an AI video: pick a clean starting frame, describe camera and subject motion separately, and keep the face and art style stable.",
+ "answer": "Upload a clean, well framed picture to a video tool that accepts image input, then describe only the motion you want, such as the camera move and what the subject does, because the picture already shows what everything looks like. Keep the motion small and the clip short so the face and the art style stay stable from the first frame to the last.",
+ "faq": [
+  {
+   "q": "What makes a good starting picture for image to video?",
+   "a": "A good starting picture is sharp, uncluttered and shows the whole subject with the face clearly visible and unobstructed. Leave some empty space around the subject for movement, and match the picture's shape to the video shape you want, such as widescreen or vertical, so nothing has to be cropped or stretched."
+  },
+  {
+   "q": "Should I describe the picture again in the video prompt?",
+   "a": "No, describe only what should move, because the picture already supplies the look of the subject and the setting. Repeating the picture contents can add conflicting details that the model tries to apply, which is a common cause of faces and styles changing."
+  },
+  {
+   "q": "How do I describe subject motion without changing the picture?",
+   "a": "Write one short sentence for the subject, such as a slow blink, a gentle smile or hair moving in a light breeze, and keep it separate from the sentence about the camera. Small, natural actions hold the original look better than large ones like running or turning around."
+  },
+  {
+   "q": "How do I describe the camera move for an image to video clip?",
+   "a": "Name one camera move and its speed, for example a slow push in, a gentle pan to the left or a steady locked shot. Use a single move per clip, because stacking several moves makes the model redraw more of the frame and increases the chance of drift."
+  },
+  {
+   "q": "How do I keep the face and art style from changing?",
+   "a": "Use a short clip, a front facing subject and small motion, and say in the prompt that the face and art style stay the same as the picture. If the style still drifts, shorten the clip, lower the amount of motion or start again from a higher quality version of the picture."
+  },
+  {
+   "q": "Can I animate album cover art or a product photo?",
+   "a": "Yes, but choose motion that avoids any lettering or logos, such as moving light, drifting background elements or a slow camera push. Text and fine logos tend to warp when animated, so check every frame of the result before you use it."
+  },
+  {
+   "q": "Which bots help write image to video prompts?",
+   "a": "Prompt helpers such as [Ai-PROMPT-Vid](https://poe.com/Ai-PROMPT-Vid) and [All-Video-Text](https://poe.com/All-Video-Text) turn a rough idea into a clear video prompt, and [Images-to-Prompts](https://poe.com/Images-to-Prompts) describes a picture so you know what not to repeat. [OctopAI](https://poe.com/OctopAI) makes widescreen video and accepts attachments on Poe, so you can try it with your own picture."
+  },
+  {
+   "q": "What can I do when the video flickers or morphs?",
+   "a": "Reduce the motion, simplify the prompt to one subject action and one camera move, and generate again, because each run gives a slightly different result. You can also trim the unstable seconds, or use the last good frame as the starting picture for the next clip."
+  }
+ ],
+ "cards": "ai-prompt-vid all-video-text octopai meme-movies iterative-prompting beautiful-picture",
+ "links": [
+  {
+   "label": "Images-to-Prompts",
+   "href": "https://poe.com/Images-to-Prompts",
+   "desc": "Reverse engineers a prompt from an uploaded picture."
+  },
+  {
+   "label": "PIKA-ai-prompt",
+   "href": "https://poe.com/PIKA-ai-prompt",
+   "desc": "Makes prompts for AI video bots."
+  },
+  {
+   "label": "Movie-Script-Prompt",
+   "href": "https://poe.com/Movie-Script-Prompt",
+   "desc": "Turns ideas into video prompts."
+  },
+  {
+   "label": "YouMake AI Pics gallery",
+   "href": "p/pics",
+   "desc": "Picture bots for making a starting frame."
+  },
+  {
+   "label": "Sinfinite",
+   "href": "https://perchance.org/sinfinite",
+   "desc": "Browser mascot studio with lip sync and stop motion."
+  }
+ ],
+ "published": false
+}
