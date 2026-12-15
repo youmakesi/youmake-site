@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects
+/themes /theme/ 301
+/themes/ /theme/ 301
