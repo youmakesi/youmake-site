@@ -1,34 +1,79 @@
 # YouMake AI: Super Intelligence
 
-> YouMake AI is an AI creative platform and vibe coding environment for building websites, custom applications, interactive games, and music production tools.
+> YouMake AI is an AI creative platform and vibe coding environment by Shane Alan Kanode for building websites, custom applications, art, interactive games, and music production tools.
 
-The platform provides chat based app generation where users own the code, alongside an ecosystem of specialized creative bots, web games, and agent orchestration.
+Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the platform offers a chat based app builder where users own the code, a mall of 250+ specialized Poe bots, free Perchance tools and games, open source GitHub projects, an Android app on Google Play, and the music of DroidShane.
 
 ## Core Platform
 
-* [YouMake AI Home](https://www.youmake.ai/): Main platform overview, app generator, and tool directory.
-* [YouMake App Workspace](https://app.youmake.ai/): Web application suite for building, testing, and deploying projects.
-* [YouMake AI on Poe](https://poe.com/youmakeai): Central hub and mirror for YouMake AI bots and agents.
+- [YouMake AI Home](https://youmake.ai/): Main platform overview, app builder introduction, and bot mall directory.
+- [YouMake App Workspace](https://app.youmake.ai/): Web application suite for building, testing, and deploying projects with AI.
+- [YouMake.si App](https://app.youmake.si/): Short domain for the app workspace; redirects to app.youmake.ai.
+- [YouMake AI Android App](https://play.google.com/store/apps/details?id=ai.youmake.app66265): Free Google Play app (package ai.youmake.app66265) for YouMake AI.
+- [Android App Info](https://youmake.ai/p/app.html): Site page about the YouMake AI Android app.
+- [Content and Safety Reporting](https://app.youmake.ai/report): Form to report policy violations or security concerns.
 
-## Specialized AI Agents and Bots
+## Poe Bots
 
-* [Corporate-Coder](https://poe.com/Corporate-Coder): Autonomous coding assistant for full stack software development and debugging.
-* [Tooken Lyrics Bot](https://poe.com/tooken): Songwriting and high cadence lyrics generation assistant for music production.
-* [OctopAI Vid Generator](https://poe.com/OctopAI): Prompting and generation assistant for AI video creation.
-* [ALT-text-Files](https://poe.com/ALT-text-Files): Media accessibility tool for analyzing files and generating descriptive metadata.
-* [Iterative Prompting](https://poe.com/Iterative-Prompting): Prompt engineering assistant for refining image and video generation prompts.
+- [YouMake AI on Poe](https://poe.com/youmakeai): Central hub for the 250+ YouMake AI bots and agents on Poe.
+- [Corporate-Coder](https://poe.com/Corporate-Coder): Coding assistant for full stack software development and debugging.
+- [Future-HTML](https://poe.com/Future-HTML): Coding assistant for HTML, CSS, JavaScript, and error checking.
+- [Carbonized-Code](https://poe.com/Carbonized-Code): Research and coding assistant.
+- [Tooken](https://poe.com/Tooken): Songwriting and lyrics sheet assistant for music production.
+- [OctopAI](https://poe.com/OctopAI): Prompting and generation assistant for widescreen AI video.
+- [ALT-text-Files](https://poe.com/ALT-text-Files): Accessibility tool that describes uploaded text, pictures, and videos with hashtags.
+- [Iterative-Prompting](https://poe.com/Iterative-Prompting): Prompt engineering assistant for refining image and video prompts.
+- [Art-Prompt-Guru](https://poe.com/Art-Prompt-Guru): Writes text art prompts for image generators.
+- [Music-Cover-Art](https://poe.com/Music-Cover-Art): Generates album and music cover artwork.
+- [Movie-Script-Prompt](https://poe.com/Movie-Script-Prompt): Turns ideas into video prompts.
+- [Images-to-Prompts](https://poe.com/Images-to-Prompts): Reverse engineers prompts from uploaded images.
+- [AI-Makes-Books](https://poe.com/AI-Makes-Books): Writes books or edits your documents.
+- [AI-Makes-Games](https://poe.com/AI-Makes-Games): Builds text based games from your ideas.
+- [You-Make-RPG-Books](https://poe.com/You-Make-RPG-Books): Creates role playing game books.
+- [Homeschool-Teacher](https://poe.com/Homeschool-Teacher): Teaches reading, language arts, mathematics, and science lessons.
+- [CreatAIve-Writing](https://poe.com/CreatAIve-Writing): Writing help for assignments and creative work.
+- [Sonnet-youmakeai](https://poe.com/Sonnet-youmakeai): General purpose chat assistant.
 
-## Interactive Applications and Games
+## Perchance Tools and Games
 
-* [Wormhole Wars](https://youmake.ai/games/wormholewars): Arcade space combat web game featuring dual warp systems and dynamic enemy waves.
-* [Mayan Pop](https://youmake.ai/games/mayanpop): Web based puzzle and match mechanics game.
-* [Bio Dome Maze](https://youmake.ai/games/biodomemaze): Procedural maze exploration web application.
+- [Sinfinite](https://perchance.org/sinfinite): Browser DAW and doll mascot studio with lip sync, stop motion, and playlists by DroidShane.
+- [Parrot Mode](https://perchance.org/parrot-mode): Static image voice chat that speaks replies and lets you download them.
+- [app.youmake.si on Perchance](https://perchance.org/app-youmake-si): Pre-prompted chat bots for art, coding, beats, and music games.
+- [Trouble Painters](https://perchance.org/trouble-painters): Forced landscape side scroller where Pip and Pop paint bridges across 99 labyrinths.
+- [Return to Earth](https://perchance.org/return-to-earth): RPG game master for the Seed Bearer saga from Mars, with three choices each turn.
+- [Movie Script Prompt Generator](https://perchance.org/movie-script-gen): Makes video prompts and tests frame descriptions.
+- [You Make AI Story](https://perchance.org/you-make-ai-story): Interactive story where you step in as a character and co-write with an AI storyteller.
+- [Anime Gold SI](https://perchance.org/anime-gold-si): Customize an anime avatar, then chat with the persona.
+- [Padded Art Injection](https://perchance.org/padded-art-injection): Prompt tool for Flux art with adjustable injector strength.
+- [Wormhole Wars](https://perchance.org/wormhole-wars): Arcade space game: dodge asteroids, shred target drones, and farm credits.
+- [Mayan Pop Mobile](https://perchance.org/mayan-pop-mobile): Mobile web puzzle game with match mechanics.
+- [Bio Dome Maze](https://perchance.org/bio-dome-maze): Maze escape game on Mars with skill updates and perks.
+- [Mech Shine](https://perchance.org/mech-shine): Grounded battlefield shooter with a bipedal battle mech.
 
-## Legal and Platform Feeds
+## GitHub
 
-* [Content and Safety Reporting](https://app.youmake.ai/report): Form to report policy violations or security concerns.
-* [Atom Site Feed](https://www.youmake.ai/feeds/posts/default): XML syndication feed of site updates and blog releases.
+- [youmakesi on GitHub](https://github.com/youmakesi): Open source repositories by YouMake AI.
+- [Sinfinite on GitHub Pages](https://youmakesi.github.io/sinfinite/): Hosted build of the Sinfinite mascot studio and DAW.
+- [Parrot Mode on GitHub Pages](https://youmakesi.github.io/parrot-mode/): Hosted spin-off of Sinfinite and Anime Gold SI.
+- [Padded Art Injection on GitHub Pages](https://youmakesi.github.io/padded-art-injection/): Case study on Flux dual encoder attention isolation and latent seam mixing.
+- [Flux Attention Isolation](https://youmakesi.github.io/flux-attention-isolation/): Empirical tokenizer buffer utility and case study for Flux.1.
+- [youmake-site](https://github.com/youmakesi/youmake-site): Source code of the static youmake.ai website.
+
+## DroidShane Music
+
+- [DroidShane on YouTube](https://www.youtube.com/@DroidShane): Music videos and releases from DroidShane, independent lyricist and producer.
+- [DroidShane on Slaps](https://slaps.com/DroidShane): DroidShane artist profile on Slaps, formerly $hane the pAIn.
+
+## Feeds and Site Pages
+
+- [Atom Site Feed](https://youmake.ai/atom.xml): Atom syndication feed of site updates.
+- [Legacy Feed Path](https://youmake.ai/feeds/posts/default): Same Atom feed at the former Blogger feed address.
+- [Bot Mall and Pictures](https://youmake.ai/p/pics.html): Gallery of featured YouMake AI bots.
+- [Feeds Page](https://youmake.ai/p/feeds.html): Human readable page listing the site feeds.
+- [llms.txt Page](https://youmake.ai/p/llms.html): Page describing this llms.txt file.
+- [Sitemap](https://youmake.ai/sitemap.xml): XML sitemap of site pages.
 
 ## Optional
 
-* [Art Creators Mall](https://www.youmake.ai/2026/10/wwwyoumakeai.html): Archive page and catalog covering digital creator assets.
+- [Art Creators Mall](https://youmake.ai/2026/10/wwwyoumakeai.html): Archive page and catalog covering digital creator assets and bots.
+- [YouMake AI on X](https://x.com/youmakeai): Official YouMake AI profile on X.
