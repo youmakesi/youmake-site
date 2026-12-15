@@ -316,5 +316,15 @@
   "w": 320,
   "h": 320,
   "bytes": 13790
+ },
+ "img/bots/sonnet-youmakeai.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 16342
+ },
+ "img/bots/ultimate-truthseeker.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 10196
  }
 }

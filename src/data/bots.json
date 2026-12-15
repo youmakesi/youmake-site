@@ -237,48 +237,48 @@
    "no_gallery": true
   },
   {
-   "slug": "future-html",
-   "title": "Future-HTML",
-   "desc": "This bot now uses Claude-Opus-5.5-Medium (w/o r&w) to help you code.",
-   "href": "https://poe.com/Future-HTML",
-   "group": "more",
-   "alt": "Future-HTML bot cover: white Future HTML title inside a glowing purple moon circle",
-   "no_gallery": true
-  },
-  {
-   "slug": "debrief-md",
-   "title": "Debrief.md",
-   "desc": "This bot uses Muse Spark 1.1 to make markdown blueprints for code comment and AI knowledge enforcement.",
-   "href": "https://poe.com/Debrief.md",
-   "group": "more",
-   "alt": "Debrief.md bot cover: dark robot with glowing blue eyes beside the Debrief.md title",
-   "no_gallery": true
-  },
-  {
-   "slug": "ai-shield",
-   "title": "AI-Shield",
-   "desc": "This bot now uses Claude Opus 4.7 to help you code with AI using the perchance language source.",
-   "href": "https://poe.com/AI-Shield",
-   "group": "more",
-   "alt": "AI-Shield bot cover: glowing blue and orange energy ring on black with the AI Shield title",
-   "no_gallery": true
-  },
-  {
-   "slug": "fourth-thought",
-   "title": "Fourth-Thought",
-   "desc": "This bot uses Gemini-4-Argon-High for max thinking and extra thorough output. *Web Preview*",
-   "href": "https://poe.com/Fourth-Thought",
-   "group": "more",
-   "alt": "Fourth-Thought bot cover: infographic of Gemini 4 Argon thinking levels around a glowing central core",
-   "no_gallery": true
-  },
-  {
    "slug": "trouble-painters",
    "title": "Trouble_Painters",
    "desc": "This bot now uses DeepSeek V4 Flash to create a Lost RPG.",
    "href": "https://poe.com/Trouble_Painters",
    "group": "gallery",
    "alt": "Trouble_Painters bot cover: stone temple hall with a rainbow stream and a small painter at an easel"
+  },
+  {
+   "slug": "sonnet-youmakeai",
+   "title": "Sonnet-youmakeai",
+   "desc": "This bot now uses Claude-Sonnet-5.5 to make general chat replies.",
+   "href": "https://poe.com/Sonnet-youmakeai",
+   "group": "home",
+   "alt": "Sonnet-youmakeai bot cover: glowing Sonnet youmakeai text on a rusty white sign nailed to a post on a city street",
+   "no_gallery": true
+  },
+  {
+   "slug": "our-ai-agent",
+   "title": "Our-AI-Agent",
+   "desc": "This bot uses Gemini-4-Argon-Medium to act as your personal AI agent. *Web Preview*",
+   "href": "https://poe.com/Our-AI-Agent",
+   "group": "home",
+   "alt": "Our-AI-Agent bot cover: neon circuit face profile beside the Our AI Agent title",
+   "no_gallery": true
+  },
+  {
+   "slug": "paragon-forever",
+   "title": "Paragon-Forever",
+   "desc": "This bot uses Gemini-4-Argon-Low as personal AI task agent.",
+   "href": "https://poe.com/Paragon-Forever",
+   "group": "home",
+   "alt": "Paragon-Forever bot cover: armored knight with a glowing sword in a mountain castle courtyard",
+   "no_gallery": true
+  },
+  {
+   "slug": "ultimate-truthseeker",
+   "title": "Ultimate-Truthseeker",
+   "desc": "This bot uses Grok-4.6 to find the facts without the frills.",
+   "href": "https://poe.com/Ultimate-Truthseeker",
+   "group": "home",
+   "alt": "Ultimate-Truthseeker bot cover: Ultimate-Truthseeker title over a ring of glowing blue and purple geometric shapes on black",
+   "no_gallery": true
   }
  ],
  "banners": [

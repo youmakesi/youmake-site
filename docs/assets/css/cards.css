@@ -28,3 +28,5 @@
 .argon-name{display:block;padding:8px 4px 0;font-weight:600;font-size:.95rem;overflow-wrap:anywhere}
 .argon-level{display:block;padding:2px 4px 10px;font-size:.82rem;color:var(--muted)}
 @media (max-width:480px){.argon-row{gap:8px}.argon-name{font-size:.8rem}.argon-level{font-size:.75rem}}
+/* Games: five banners fill full rows on wide screens (3 across, then 2 across) */
+@media (min-width:760px){.banners{grid-template-columns:repeat(6,minmax(0,1fr))}.banners>li{grid-column:span 2}.banners>li:nth-child(n+4){grid-column:span 3}}

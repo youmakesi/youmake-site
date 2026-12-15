@@ -66,9 +66,13 @@ def cards(group):
     return '<ul class="bots">' + ''.join(items) + '</ul>'
 
 
-def items(group):
-    """Cards of one group as bare <li> items, for placing inside an existing grid."""
-    return ''.join(card(b) for b in bots['bots'] if b['group'] == group)
+def items(names):
+    """Cards as bare <li> items, in the order given. Each name is a bot slug (a group name adds every bot in it)."""
+    by_slug = {b['slug']: b for b in bots['bots']}
+    out = []
+    for n in names.split():
+        out += [by_slug[n]] if n in by_slug else [b for b in bots['bots'] if b['group'] == n]
+    return ''.join(card(b) for b in out)
 
 
 def llms_sections():
@@ -112,7 +116,7 @@ def render(p):
     body = load('content', p['content'])
     body = re.sub(r'\{\{img src="([^"]+)" alt="([^"]*)"( eager)?\}\}', lambda m: img(m.group(1), m.group(2), eager=bool(m.group(3))), body)
     body = re.sub(r'\{\{cards ([\w-]+)\}\}', lambda m: cards(m.group(1)), body)
-    body = re.sub(r'\{\{items ([\w-]+)\}\}', lambda m: items(m.group(1)), body)
+    body = re.sub(r'\{\{items ([\w -]+)\}\}', lambda m: items(m.group(1)), body)
     body = re.sub(r'</ul><!--slot-->(.*?)<!--/slot-->', r'\1</ul>', body, flags=re.S)
     body = body.replace('{{llms_sections}}', llms_sections())
     doc = (load('partials', 'head.html') + load('partials', 'header.html') + body
