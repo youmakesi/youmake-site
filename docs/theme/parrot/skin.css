@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap");
+/*
+  Parrot Theme skin by YouMake AI (https://youmake.si), https://youmake.ai/theme/
+  Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Override stylesheet: every rule is scoped under html[data-ymai-theme="..."].
+*/
+html[data-ymai-theme="parrot"]{--bg:#ffe9a0;--panel:#fffdf2;--line:#0f3d2e;--ink:#0f3d2e;--text:#10302a;--muted:#3f5f57;--accent:#0a7a4b;--accent-hi:#d62839;--accent-2:#d62839;--radius:20px;--head:Fredoka,"Baloo 2","Trebuchet MS",system-ui,sans-serif}
+html[data-ymai-theme="parrot"] body{background:#8fe0cf linear-gradient(180deg,#ffbf3f 0,#ffe27a 240px,#d9f5c6 720px,#8fe0cf 1500px) no-repeat;color:var(--text);min-height:100vh}
+html[data-ymai-theme="parrot"] a{color:var(--accent)}
+html[data-ymai-theme="parrot"] a:hover,html[data-ymai-theme="parrot"] a:focus{color:var(--accent-hi)}
+html[data-ymai-theme="parrot"] :focus-visible{outline:3px solid #d62839;outline-offset:2px}
+html[data-ymai-theme="parrot"] .brand-text{text-align:center}
+html[data-ymai-theme="parrot"] .brand-logo{border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+html[data-ymai-theme="parrot"] .brand-title{font-family:var(--head);font-weight:700;text-transform:none;letter-spacing:.02em;color:#fffbe6;background:none;-webkit-text-fill-color:currentColor;filter:none;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 5px 0 var(--ink)}
+html[data-ymai-theme="parrot"] .brand-tagline{color:var(--ink);font-weight:600;letter-spacing:.04em}
+html[data-ymai-theme="parrot"] .site-nav a{background:var(--panel);border:3px solid var(--ink);color:var(--ink);font-weight:700;box-shadow:0 3px 0 var(--ink);transition:transform .12s,background .12s}
+html[data-ymai-theme="parrot"] .site-nav a:hover,html[data-ymai-theme="parrot"] .site-nav a:focus{color:var(--ink);transform:translateY(-2px);background:#ffd23f;border-color:var(--ink)}
+html[data-ymai-theme="parrot"] .site-nav li:nth-child(5n+1) a:hover{background:#6fd34f}
+html[data-ymai-theme="parrot"] .site-nav li:nth-child(5n+2) a:hover{background:#ffb100}
+html[data-ymai-theme="parrot"] .site-nav li:nth-child(5n+3) a:hover{background:#ff7b7b}
+html[data-ymai-theme="parrot"] .site-nav li:nth-child(5n+4) a:hover{background:#4fd6dd}
+html[data-ymai-theme="parrot"] .site-nav li:nth-child(5n+5) a:hover{background:#ff9bb8}
+html[data-ymai-theme="parrot"] .status-msg{background:var(--panel);border:3px solid var(--ink);color:var(--text);box-shadow:4px 4px 0 var(--ink)}
+html[data-ymai-theme="parrot"] .post-card,html[data-ymai-theme="parrot"] .post-full{background:var(--panel);border:3px solid var(--ink);border-radius:var(--radius);box-shadow:5px 5px 0 var(--ink)}
+html[data-ymai-theme="parrot"] .post-card{background:var(--panel) linear-gradient(90deg,#e63946 0 25%,#ff9f1c 25% 50%,#ffd23f 50% 75%,#2fb344 75%) no-repeat top/100% 9px;padding-top:26px}
+html[data-ymai-theme="parrot"] .post-full{padding:26px 20px 20px}
+html[data-ymai-theme="parrot"] .post-card .post-title,html[data-ymai-theme="parrot"] .post-full .post-title{font-family:var(--head);font-weight:700;color:var(--ink)}
+html[data-ymai-theme="parrot"] .post-card .post-title a{color:var(--ink)}
+html[data-ymai-theme="parrot"] .post-card .post-title a:hover{color:var(--accent-hi)}
+html[data-ymai-theme="parrot"] .post-meta,html[data-ymai-theme="parrot"] .post-snippet,html[data-ymai-theme="parrot"] .post-labels{color:var(--muted)}
+html[data-ymai-theme="parrot"] .read-more{background:#d62839;color:#fff!important;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-weight:700;transition:transform .12s,background .12s}
+html[data-ymai-theme="parrot"] .read-more:hover{background:#ff9f1c;color:var(--ink)!important;transform:translateY(-2px)}
+html[data-ymai-theme="parrot"] .post-body h2{color:var(--ink);font-family:var(--head);border-left:6px solid #2fb344;background:linear-gradient(90deg,#e4f8d5,rgba(228,248,213,0));padding:2px 0 2px 12px}
+html[data-ymai-theme="parrot"] .post-body h3{color:var(--accent);font-family:var(--head)}
+html[data-ymai-theme="parrot"] .post-body ol>li:before{background:#d62839;border:2px solid var(--ink);color:#fff}
+html[data-ymai-theme="parrot"] .post-body ul li::marker{color:#ff9f1c}
+html[data-ymai-theme="parrot"] .post-body blockquote{border-left:6px solid #ff9f1c;background:#fff1c4;color:var(--text);border-radius:0 12px 12px 0}
+html[data-ymai-theme="parrot"] .post-body pre,html[data-ymai-theme="parrot"] .post-body code{background:#eaf7de;border:2px solid var(--ink);color:var(--ink)}
+html[data-ymai-theme="parrot"] .post-body td,html[data-ymai-theme="parrot"] .post-body th{border:2px solid var(--ink)}
+html[data-ymai-theme="parrot"] .post-body img{border:3px solid var(--ink);border-radius:14px}
+html[data-ymai-theme="parrot"] .post-body>p:last-of-type{border-top:3px dashed var(--ink);color:var(--muted)}
+html[data-ymai-theme="parrot"] .post-labels a{background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:700}
+html[data-ymai-theme="parrot"] .post-labels a:hover{background:#ffd23f}
+html[data-ymai-theme="parrot"] .blog-pager a{background:var(--panel);border:3px solid var(--ink);color:var(--ink);box-shadow:0 3px 0 var(--ink);font-weight:700}
+html[data-ymai-theme="parrot"] .blog-pager a:hover{background:#ffd23f;color:var(--ink);border-color:var(--ink)}
+html[data-ymai-theme="parrot"] .comments{border-top:3px dashed var(--ink)}
+html[data-ymai-theme="parrot"] .comments .comment-footer{color:var(--muted)}
+html[data-ymai-theme="parrot"] .comments .comment-actions a,html[data-ymai-theme="parrot"] .comments .continue a{color:var(--accent)}
+html[data-ymai-theme="parrot"] .site-footer{border-top:3px dashed var(--ink);color:var(--ink)}
+html[data-ymai-theme="parrot"] .site-footer a{color:#0a5c3a}
+html[data-ymai-theme="parrot"] .foot-report img{border:3px solid var(--ink);border-radius:14px}
+html[data-ymai-theme="parrot"] .extras .widget{background:var(--panel);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+html[data-ymai-theme="parrot"] .ym-use-theme a{background:#1b1230;color:#e9defe!important}
+@media (max-width:420px){html[data-ymai-theme="parrot"] .post-card{padding-top:24px}
+html[data-ymai-theme="parrot"] .post-full{padding:22px 14px 16px}
+}

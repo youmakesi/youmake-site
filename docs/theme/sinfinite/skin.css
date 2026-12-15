@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap");
+/*
+  Sinfinite Theme skin by YouMake AI (https://youmake.si), https://youmake.ai/theme/
+  Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Override stylesheet: every rule is scoped under html[data-ymai-theme="..."].
+*/
+html[data-ymai-theme="sinfinite"]{--bg:#0d0716;--panel:#17102a;--line:#3b2a6e;--text:#efe9ff;--muted:#bdb2dc;--accent:#a78bfa;--accent-hi:#e9d5ff;--accent-2:#7c3aed;--gold:#ffd700;--mint:#34d399;--cyan:#06b6d4;--radius:16px;--head:"Space Grotesk","Segoe UI",system-ui,sans-serif}
+html[data-ymai-theme="sinfinite"] body{background:radial-gradient(1.5px 1.5px at 22px 38px,rgba(255,255,255,.85),rgba(255,255,255,0)) 0 0/190px 170px repeat,radial-gradient(1px 1px at 120px 100px,rgba(196,181,253,.9),rgba(196,181,253,0)) 0 0/150px 190px repeat,radial-gradient(1.5px 1.5px at 70px 140px,rgba(103,232,249,.8),rgba(103,232,249,0)) 0 0/230px 210px repeat,radial-gradient(ellipse 80% 440px at 12% 0,rgba(124,58,237,.42),rgba(13,7,22,0) 70%) no-repeat,radial-gradient(ellipse 70% 400px at 92% 30px,rgba(6,182,212,.24),rgba(13,7,22,0) 70%) no-repeat,#0d0716;color:var(--text)}
+html[data-ymai-theme="sinfinite"] a:hover,html[data-ymai-theme="sinfinite"] a:focus{color:var(--gold)}
+html[data-ymai-theme="sinfinite"] :focus-visible{outline:2px solid var(--gold)}
+html[data-ymai-theme="sinfinite"] .brand-text{text-align:center}
+html[data-ymai-theme="sinfinite"] .brand-logo{box-shadow:0 0 22px rgba(6,182,212,.55),0 0 0 2px rgba(167,139,250,.6)}
+html[data-ymai-theme="sinfinite"] .brand-title{font-family:var(--head);font-weight:700;letter-spacing:.05em;background:linear-gradient(95deg,#efe9ff 0%,#a78bfa 45%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(167,139,250,.6)) drop-shadow(0 0 26px rgba(6,182,212,.4))}
+html[data-ymai-theme="sinfinite"] .brand-tagline{color:#bfb3e3;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.72rem,3vw,.9rem)}
+html[data-ymai-theme="sinfinite"] .site-nav a{background:rgba(23,16,42,.85);border:1px solid var(--line);color:var(--text);transition:border-color .15s,box-shadow .15s,color .15s}
+html[data-ymai-theme="sinfinite"] .site-nav a:hover,html[data-ymai-theme="sinfinite"] .site-nav a:focus{border-color:var(--cyan);color:#fff;box-shadow:0 0 14px rgba(6,182,212,.45)}
+html[data-ymai-theme="sinfinite"] .status-msg{background:var(--panel);border-color:var(--line)}
+html[data-ymai-theme="sinfinite"] .post-card,html[data-ymai-theme="sinfinite"] .extras .widget{background:linear-gradient(180deg,#221641,#120b20);border:1px solid var(--line);box-shadow:0 0 0 1px rgba(167,139,250,.08),0 12px 30px rgba(0,0,0,.5);transition:border-color .2s,box-shadow .2s}
+html[data-ymai-theme="sinfinite"] .post-card:hover{border-color:#8b7cf6;box-shadow:0 0 0 1px rgba(139,124,246,.35),0 0 26px rgba(124,58,237,.45),0 12px 30px rgba(0,0,0,.5)}
+html[data-ymai-theme="sinfinite"] .post-card .post-title,html[data-ymai-theme="sinfinite"] .post-full .post-title{font-family:var(--head);font-weight:700}
+html[data-ymai-theme="sinfinite"] .post-card .post-title a:hover{color:var(--gold)}
+html[data-ymai-theme="sinfinite"] .read-more{background:linear-gradient(135deg,#7c3aed,#0e7490);color:#fff!important;font-weight:700;box-shadow:0 0 14px rgba(124,58,237,.45)}
+html[data-ymai-theme="sinfinite"] .read-more:hover{background:linear-gradient(135deg,#8b5cf6,#0891b2);box-shadow:0 0 20px rgba(6,182,212,.55)}
+html[data-ymai-theme="sinfinite"] .post-body h2{border-left:4px solid var(--cyan);font-family:var(--head);color:#fff;text-shadow:0 0 14px rgba(167,139,250,.5)}
+html[data-ymai-theme="sinfinite"] .post-body h3{color:var(--gold);font-family:var(--head)}
+html[data-ymai-theme="sinfinite"] .post-body ol>li:before{background:linear-gradient(135deg,#7c3aed,#0e7490);box-shadow:0 0 10px rgba(124,58,237,.5)}
+html[data-ymai-theme="sinfinite"] .post-body ul li::marker{color:var(--mint)}
+html[data-ymai-theme="sinfinite"] .post-body blockquote{border-left:4px solid var(--gold);background:rgba(23,16,42,.85)}
+html[data-ymai-theme="sinfinite"] .post-body pre,html[data-ymai-theme="sinfinite"] .post-body code{background:#120b20;border-color:var(--line);color:#d9f99d}
+html[data-ymai-theme="sinfinite"] .post-body img{border:1px solid var(--line);box-shadow:0 0 20px rgba(124,58,237,.35)}
+html[data-ymai-theme="sinfinite"] .post-labels a{background:rgba(23,16,42,.85);border-color:var(--line)}
+html[data-ymai-theme="sinfinite"] .post-labels a:hover{border-color:var(--cyan);color:#fff}
+html[data-ymai-theme="sinfinite"] .blog-pager a{background:rgba(23,16,42,.85);border-color:var(--line)}
+html[data-ymai-theme="sinfinite"] .blog-pager a:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 14px rgba(6,182,212,.45)}
+html[data-ymai-theme="sinfinite"] .comments{border-top:1px solid var(--line)}
+html[data-ymai-theme="sinfinite"] .comments .comment-actions a,html[data-ymai-theme="sinfinite"] .comments .continue a{color:var(--cyan)}
+html[data-ymai-theme="sinfinite"] .site-footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,rgba(167,139,250,0),#a78bfa 30%,#06b6d4 70%,rgba(6,182,212,0)) 1}
+html[data-ymai-theme="sinfinite"] .foot-report img{box-shadow:0 0 18px rgba(124,58,237,.45)}
+@media (prefers-reduced-motion:reduce){html[data-ymai-theme="sinfinite"] .post-card,html[data-ymai-theme="sinfinite"] .site-nav a{transition:none}
+}

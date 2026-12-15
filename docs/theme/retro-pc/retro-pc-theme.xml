@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<!--
+  Retro PC Theme by YouMake AI (https://youmake.si)
+  https://youmake.ai/theme/
+
+  Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+  You may share and adapt this theme, even commercially, as long as you give credit to
+  YouMake AI (youmake.si), link to the license, say if you changed it, and share any
+  adapted theme under the same license. Keep the "Retro PC Theme by YouMake AI" credit in the footer.
+-->
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:view.title.escaped/></title>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- Only added when all-head-content did not already write a description -->
+  <b:if cond='!data:blog.metaDescription'>
+    <meta expr:content='data:view.description.escaped' name='description'/>
+  </b:if>
+  <meta expr:content='data:view.isSingleItem ? "article" : "website"' property='og:type'/>
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <meta expr:content='data:view.title.escaped' name='twitter:title'/>
+  <meta expr:content='data:view.description.escaped' name='twitter:description'/>
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='data:view.featuredImage' property='og:image'/>
+    <meta expr:content='data:view.featuredImage' name='twitter:image'/>
+    <meta content='summary_large_image' name='twitter:card'/>
+  <b:else/>
+    <meta content='summary' name='twitter:card'/>
+  </b:if>
+
+
+  <!-- The one font link: Press Start 2P headings -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap' rel='stylesheet'/>
+
+
+  <b:skin><![CDATA[
+
+/* Retro PC theme: base layout and responsive rules, then the Retro PC look below. No JS libraries. */
+:root{--bg:#000;--panel:#0d0a17;--line:#2a2140;--text:#ecebf5;--muted:#b9b4cc;--accent:#a78bfa;--accent-hi:#c4b5fd;--accent-2:#7c3aed;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-width:0;background:#000 radial-gradient(ellipse 90% 380px at 50% 0,rgba(124,58,237,.30),rgba(0,0,0,0) 70%) no-repeat;color:var(--text);font:17px/1.7 var(--font);overflow-wrap:break-word}
+img,video,iframe{max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover,a:focus{color:var(--accent-hi)}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:8px 12px;z-index:100}
+.skip:focus{left:8px;top:8px}
+.section,.widget{margin:0;padding:0}
+.widget-content{margin:0}
+
+/* Header: display title and tagline */
+.site-header{max-width:960px;margin:0 auto;padding:26px 16px 8px;text-align:center}
+.brand{display:inline-flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;text-align:left;max-width:100%}
+.brand:hover{text-decoration:none}
+.brand-logo{width:56px;height:56px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 18px rgba(167,139,250,.45)}
+.brand-text{display:block;min-width:0}
+.brand-title{display:block;margin:0;font-family:Orbitron,"Audiowide","Arial Black",system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;line-height:1.1;font-size:clamp(1.45rem,6.3vw,3.3rem);color:var(--accent);background:linear-gradient(95deg,#e9e2ff 0%,#c4b5fd 28%,#a78bfa 55%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(167,139,250,.55)) drop-shadow(0 0 28px rgba(124,58,237,.45))}
+.brand-tagline{display:block;margin:6px 0 0;font-family:var(--font);font-size:clamp(.82rem,3.3vw,1.05rem);letter-spacing:.12em;color:var(--muted);font-weight:500}
+
+/* Nav */
+.site-nav{max-width:960px;margin:0 auto;padding:10px 16px 6px}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.site-nav li{margin:0}
+.site-nav a{display:inline-block;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-size:.95rem;font-weight:600}
+.site-nav a:hover,.site-nav a:focus{border-color:var(--accent);color:var(--accent-hi)}
+
+/* Main column */
+.site-main{max-width:760px;margin:0 auto;padding:22px 16px 8px}
+.status-msg{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:0 0 18px;color:var(--muted)}
+
+/* Home cards */
+.post-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 18px}
+.post-card .post-title{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.post-card .post-title a{color:var(--text);text-decoration:none}
+.post-card .post-title a:hover{color:var(--accent-hi)}
+.post-meta{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.post-snippet{color:var(--muted);margin:0 0 14px}
+.read-more{display:inline-block;background:var(--accent-2);color:#fff!important;text-decoration:none;border-radius:999px;padding:9px 18px;font-weight:600;font-size:.95rem}
+.read-more:hover{background:#6d28d9}
+
+/* Item page */
+.post-full .post-title{font-size:clamp(1.6rem,5.2vw,2.4rem);line-height:1.2;margin:6px 0 8px}
+.post-body{font-size:1.06rem;line-height:1.75}
+.post-body p{margin:0 0 1.1em}
+.post-body h2{font-size:1.4rem;line-height:1.3;margin:2em 0 .6em;padding-left:12px;border-left:4px solid var(--accent-2);color:#fff}
+.post-body h3{font-size:1.15rem;margin:1.6em 0 .5em;color:var(--accent-hi)}
+.post-body ol{list-style:none;counter-reset:step;margin:0 0 1.2em;padding:0}
+.post-body ol>li{counter-increment:step;position:relative;margin:.7em 0;padding:.1em 0 .1em 46px;min-height:32px}
+.post-body ol>li:before{content:counter(step);position:absolute;left:0;top:.05em;width:32px;height:32px;border-radius:50%;background:var(--accent-2);color:#fff;font-weight:700;font-size:.95rem;line-height:32px;text-align:center}
+.post-body ul{margin:0 0 1.2em;padding-left:1.3em}
+.post-body ul li{margin:.4em 0}
+.post-body ul li::marker{color:var(--accent)}
+.post-body blockquote{margin:1.2em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--panel);color:var(--muted)}
+.post-body pre,.post-body code{background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.9em}
+.post-body code{padding:.1em .35em}
+.post-body pre{padding:12px;overflow-x:auto}
+.post-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.post-body td,.post-body th{border:1px solid var(--line);padding:6px 10px}
+.post-body img{border-radius:10px;margin:.4em auto}
+.post-body>p:last-of-type{margin-top:2em;padding-top:1em;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.post-labels{margin:18px 0 0;font-size:.9rem;color:var(--muted)}
+.post-labels a{display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+
+/* Pager */
+.blog-pager{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:24px 0 8px}
+.blog-pager a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;max-width:100%}
+.blog-pager a:hover{border-color:var(--accent);color:var(--accent-hi)}
+.blog-pager .home-link{margin:0 auto}
+.pager-wrap{display:contents}
+.blog-pager span{max-width:100%}
+
+/* Comments */
+.comments{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}
+.comments h4{font-size:1.15rem}
+.comments dl{margin:0;padding:0}
+.comments dt{font-weight:700;margin-top:16px}
+.comments dd{margin:4px 0 0}
+.comments .comment-footer{color:var(--muted);font-size:.85rem}
+.comments iframe{border:0;width:100%;min-height:260px}
+
+/* Footer */
+.site-footer{max-width:860px;margin:36px auto 0;padding:26px 16px 56px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
+.site-footer p{margin:0 0 12px}
+.foot-links a{display:inline-block;margin:0 8px;padding:4px 2px;font-weight:600}
+.foot-tos a{white-space:nowrap;margin:0 6px}
+.foot-note{font-size:.8rem}
+.foot-report{display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.foot-report img{border-radius:12px}
+.site-footer .widget-content{text-align:center}
+.foot-credit{font-size:.85rem}
+.foot-credit a{font-weight:600}
+
+@media (min-width:700px){.post-card{padding:24px 26px}.site-main{padding-top:30px}}
+@media (max-width:480px){.site-nav ul{gap:6px}.site-nav a{padding:7px 12px;font-size:.9rem}}
+@media (max-width:420px){.brand{gap:10px}.brand-logo{width:44px;height:44px}.post-card{padding:16px}.post-body{font-size:1.02rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Built in widget markup (Attribution, comments) */
+.svg-icon-24{width:18px;height:18px;fill:currentColor;vertical-align:middle;margin-right:6px}
+.widget.Attribution .blogger{margin:0 0 8px}
+.widget.Attribution .copyright{margin:0 0 12px}
+.widget.Attribution a{font-weight:600}
+.extras{max-width:760px;margin:0 auto;padding:0 16px}
+.extras .widget{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 16px}
+.comments .comment-content,.comments .comment-body{overflow-wrap:break-word}
+.comments .comment-thread ol,.comments .comment-thread ul{list-style:none;padding-left:0}
+.comments .comment-actions a,.comments .continue a{color:var(--accent)}
+
+/* ===== Retro PC look ===== */
+/* Retro PC Theme: an original homage to a 90s desktop. Teal desktop, grey beveled windows, navy title bars, chunky buttons. No trademarked assets. */
+:root{--bg:#008080;--panel:#c0c0c0;--line:#808080;--text:#000;--muted:#303030;--accent:#0000aa;--accent-hi:#000080;--accent-2:#000080;--radius:0;--font:Tahoma,Verdana,Geneva,"DejaVu Sans",sans-serif;--head:"Press Start 2P","Courier New",monospace}
+body{background:#008080;color:#000;font:15px/1.6 var(--font)}
+a{color:#0000aa}
+a:hover,a:focus{color:#800080}
+:focus-visible{outline:1px dotted #000;outline-offset:-4px;background-color:#ffffa0}
+.brand,.site-nav a,.post-card,.post-full,.read-more,.blog-pager a,.status-msg,.site-footer,.extras .widget,.post-labels a,.comments{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;box-shadow:inset -1px -1px 0 #808080,inset 1px 1px 0 #dfdfdf}
+.site-header{padding-top:22px}
+.brand{padding:12px 18px}
+.brand-text{text-align:center}
+.brand-logo{border-radius:0;border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:none}
+.brand-title{font-family:var(--head);font-weight:400;text-transform:none;letter-spacing:0;line-height:1.35;font-size:clamp(.95rem,4.6vw,1.7rem);color:#000080;background:none;-webkit-text-fill-color:currentColor;filter:none}
+.brand-tagline{color:#000;font:13px/1.4 var(--font);letter-spacing:0;margin-top:8px}
+.site-nav a{padding:6px 18px;font-weight:700;font-size:.9rem;min-width:72px;text-align:center}
+.site-nav a:hover,.site-nav a:focus{background:#d4d0c8;color:#000}
+.site-nav a:active,.blog-pager a:active,.read-more:active{border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px 0 #808080;padding-top:7px}
+.post-card,.post-full{position:relative;padding:3px 3px 16px}
+.post-card:before,.post-full:before,.site-footer:before{content:"Post.exe";display:block;margin:0 0 12px;height:24px;padding:3px 30px 3px 8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 13px/18px var(--font);letter-spacing:.02em}
+.post-full:before{content:"Article.exe"}
+.site-footer:before{content:"About.txt";margin-bottom:14px}
+.post-card:after,.post-full:after{content:"\00d7";position:absolute;top:6px;right:7px;width:18px;height:16px;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;font:700 14px/12px var(--font);text-align:center}
+.post-card>*,.post-full>*,.site-footer>*{margin-left:14px;margin-right:14px}
+.post-card:before,.post-full:before,.site-footer:before{margin-left:0;margin-right:0}
+.post-card .post-title,.post-full .post-title{font-family:var(--head);font-weight:400;font-size:.78rem;line-height:1.7;color:#000080}
+.post-full .post-title{font-size:clamp(.85rem,3.6vw,1.2rem)}
+.post-card .post-title{margin:0 14px 6px}
+.post-card .post-title a{color:#000080}
+.post-card .post-title a:hover{color:#800080}
+.post-meta{color:#303030}
+.post-snippet,.post-body{background:#fff;color:#000;border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px 0 #404040;padding:10px 12px}
+.post-body{font-size:1rem;line-height:1.65;margin-top:6px}
+.post-body a{color:#0000cc}
+.read-more{padding:6px 20px;font-weight:700;font-size:.9rem;color:#000!important}
+.read-more:hover{background:#d4d0c8;color:#000!important}
+.post-body h2{font-family:var(--head);font-weight:400;font-size:.95rem;line-height:1.6;color:#000080;border-left:0;border-bottom:2px solid #000080;padding:0 0 6px}
+.post-body h3{color:#000080;font-family:var(--font)}
+.post-body ol>li:before{border-radius:0;background:#000080;color:#fff;font-family:var(--font)}
+.post-body ul li::marker{color:#000080}
+.post-body blockquote{background:#ffffe1;border:1px solid #000;border-left:6px solid #000080;color:#000}
+.post-body pre,.post-body code{background:#fff;border:1px solid #808080;border-radius:0;color:#000;font-family:"Courier New",monospace}
+.post-body td,.post-body th{border:1px solid #808080}
+.post-body img{border-radius:0;border:2px solid #404040}
+.post-body>p:last-of-type{border-top:1px solid #808080;color:#303030}
+.post-labels{margin:14px 14px 0}
+.post-labels a{border-radius:0;padding:2px 10px;color:#000;font-size:.8rem;font-weight:700}
+.status-msg{color:#000}
+.blog-pager a{padding:6px 16px;font-weight:700;color:#000}
+.blog-pager a:hover{background:#d4d0c8;color:#000}
+.comments{padding:12px 16px;margin-top:24px;color:#000}
+.comments .comment-footer{color:#303030}
+.comments .comment-actions a,.comments .continue a{color:#0000cc}
+.site-footer{max-width:860px;margin-top:36px;padding:3px 3px 18px;font-size:.88rem;color:#000}
+.site-footer a{color:#0000aa}
+.foot-report img{border-radius:0;border:2px solid #404040}
+.extras .widget{padding:14px}
+.ym-use-theme a{background:#1b1230;color:#e9defe!important}
+@media (max-width:420px){.brand{padding:10px 12px}.site-nav a{padding:6px 12px;min-width:0}.post-card>*,.post-full>*,.site-footer>*{margin-left:10px;margin-right:10px}}
+  
+  ]]></b:skin>
+  <b:template-skin><![CDATA[
+body#layout .site-header,body#layout .site-nav,body#layout .site-main,body#layout .site-footer,body#layout .extras{max-width:none}
+body#layout .brand-title{-webkit-text-fill-color:currentColor}
+  ]]></b:template-skin>
+</head>
+
+<body>
+<b:class cond='data:view.isHomepage' name='home-view'/>
+<b:class cond='data:view.isMultipleItems' name='list-view'/>
+<b:class cond='data:view.isSingleItem' name='item-view'/>
+<a class='skip' href='#main-content'>Skip to content</a>
+
+<header class='site-header'>
+  <b:section class='header' id='header' name='Header' showaddelement='no'>
+    <b:widget id='Header1' locked='true' title='Blog Header' type='Header' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='displayUrl'/>
+        <b:widget-setting name='useImage'>false</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main' var='this'>
+        <a class='brand' expr:href='data:blog.homepageUrl' expr:title='data:title + &quot; home&quot;'>
+          <b:if cond='data:useImage and data:sourceUrl'>
+            <img class='brand-logo' expr:alt='data:title' expr:src='data:sourceUrl' height='56' width='56'/>
+          </b:if>
+          <span class='brand-text'>
+            <b:if cond='data:view.isSingleItem'>
+              <span class='brand-title'><data:title/></span>
+            <b:else/>
+              <h1 class='brand-title'><data:title/></h1>
+            </b:if>
+            <b:if cond='data:description'>
+              <span class='brand-tagline'><data:description/></span>
+            </b:if>
+          </span>
+        </a>
+      </b:includable>
+    </b:widget>
+  </b:section>
+</header>
+
+<nav aria-label='Main' class='site-nav'>
+  <b:section class='nav' id='nav' name='Navigation' showaddelement='no'>
+    <b:widget id='LinkList1' locked='true' title='Navigation' type='LinkList' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='sorting'>NONE</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main' var='this'>
+        <ul>
+          <b:if cond='data:links.empty'>
+            <li><a expr:href='data:blog.homepageUrl'>Home</a></li>
+          <b:else/>
+            <b:loop values='data:links' var='link'>
+              <li><a expr:href='data:link.target'><data:link.name/></a></li>
+            </b:loop>
+          </b:if>
+        </ul>
+      </b:includable>
+    </b:widget>
+  </b:section>
+</nav>
+
+<main class='site-main' id='main-content'>
+  <b:section class='main' id='main' name='Main' showaddelement='no'>
+    <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+        <b:widget-setting name='showAuthor'>false</b:widget-setting>
+        <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+        <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+        <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+        <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+        <b:widget-setting name='showLabels'>true</b:widget-setting>
+        <b:widget-setting name='showLocation'>false</b:widget-setting>
+        <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+        <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+        <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      </b:widget-settings>
+
+      <b:includable id='main' var='this'>
+        <b:if cond='data:view.isError'>
+          <div class='status-msg'><data:navMessage/></div>
+        <b:else/>
+          <b:if cond='data:navMessage and data:view.isMultipleItems'>
+            <div class='status-msg'><data:navMessage/></div>
+          </b:if>
+          <b:if cond='data:posts.empty'>
+            <p class='status-msg'><data:messages.theresNothingHere/></p>
+          </b:if>
+          <div class='blog-posts hfeed'>
+            <b:loop values='data:posts' var='post'>
+              <b:if cond='data:view.isSingleItem'>
+                <b:include data='post' name='postFull'/>
+              <b:else/>
+                <b:include data='post' name='postCard'/>
+              </b:if>
+            </b:loop>
+          </div>
+          <b:include name='pager'/>
+        </b:if>
+      </b:includable>
+
+      <b:includable id='postCard' var='post'>
+        <article class='post hentry post-card'>
+          <h2 class='post-title entry-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+          <b:include data='post' name='postMeta'/>
+          <p class='post-snippet'><data:post.snippets.short/></p>
+          <p class='post-more'><a class='read-more' expr:href='data:post.url' expr:title='data:post.title'>Read more</a></p>
+        </article>
+      </b:includable>
+
+      <b:includable id='postFull' var='post'>
+        <article class='post hentry post-full'>
+          <header class='post-head'>
+            <h1 class='post-title entry-title'><data:post.title/></h1>
+            <b:include cond='data:view.isPost' data='post' name='postMeta'/>
+          </header>
+          <div class='post-body entry-content'><data:post.body/></div>
+          <div class='post-labels'>
+            <b:loop values='data:post.labels' var='label'>
+              <a expr:href='data:label.url' rel='tag'><data:label.name/></a>
+            </b:loop>
+          </div>
+          <b:include cond='data:post.allowComments' data='post' name='commentPicker'/>
+        </article>
+      </b:includable>
+
+      <b:includable id='postMeta' var='post'>
+        <p class='post-meta'>
+          <time class='published' expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+        </p>
+      </b:includable>
+
+      <b:includable id='pager'>
+        <nav aria-label='Pagination' class='blog-pager' id='blog-pager'>
+          <b:if cond='data:newerPageUrl'>
+            <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' rel='prev'><data:messages.newerPosts/></a>
+          </b:if>
+          <a class='home-link' expr:href='data:blog.homepageUrl'>Home</a>
+          <b:if cond='data:olderPageUrl'>
+            <a class='blog-pager-older-link' expr:href='data:olderPageUrl' rel='next'><data:messages.olderPosts/></a>
+          </b:if>
+        </nav>
+      </b:includable>
+    </b:widget>
+  </b:section>
+</main>
+
+<div class='extras'>
+  <!-- Empty on purpose: Layout, Add a Gadget lands here -->
+  <b:section class='extras-section' id='extras' name='Extra gadgets' preferred='yes' showaddelement='yes'/>
+</div>
+
+<footer class='site-footer'>
+  <b:section class='footer' id='footer' name='Footer' showaddelement='no'>
+    <b:widget id='Attribution1' locked='true' title='' type='Attribution' version='2' visible='true'>
+    </b:widget>
+  </b:section>
+  <p class='foot-credit'>Retro PC Theme by <a href='https://youmake.si' rel='noopener' target='_blank'>YouMake AI (youmake.si)</a>, <a href='https://creativecommons.org/licenses/by-sa/4.0/' rel='license noopener' target='_blank'>CC BY-SA 4.0</a></p>
+</footer>
+
+</body>
+</html>
