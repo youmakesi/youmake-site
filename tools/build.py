@@ -52,7 +52,7 @@ def cards(group):
     plain = group.endswith('-plain')
     group = group.replace('-plain', '')
     if group == 'gallery':
-        sel = [b for b in bots['bots'] if not b.get('video') and not b.get('no_gallery')]
+        sel = [b for b in bots['bots'] if b.get('pics')]
         return '<ul class="gallery">' + ''.join(
             '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (esc(b['href']), img('img/bots/%s.webp' % b['slug'], b['alt']))
             for b in sel) + '</ul>'

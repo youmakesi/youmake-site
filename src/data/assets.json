@@ -326,5 +326,70 @@
   "w": 320,
   "h": 320,
   "bytes": 10196
+ },
+ "img/bots/painterly.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 20134
+ },
+ "img/bots/dream-wow.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 38478
+ },
+ "img/bots/beautiful-photos.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 20998
+ },
+ "img/bots/pro-pics.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 11020
+ },
+ "img/bots/sfumato.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 9556
+ },
+ "img/bots/anime-100.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 12388
+ },
+ "img/bots/stain-glass-pane.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 33438
+ },
+ "img/bots/studio-lighting.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 5500
+ },
+ "img/bots/ai-makes-art.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 17688
+ },
+ "img/bots/music-cover-art.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 31308
+ },
+ "img/bots/my-style-artworks.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 31404
+ },
+ "img/bots/unfilled-page.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 14420
+ },
+ "img/bots/hd-art.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 22718
  }
 }

@@ -35,6 +35,15 @@
    "sponsored": true
   },
   {
+   "slug": "meme-movies",
+   "title": "Meme-Movies",
+   "desc": "This bot now uses Sora-2-Pro to make AI video.",
+   "href": "https://poe.com/Meme-Movies",
+   "group": "top",
+   "alt": "Meme-Movies bot cover: brown bull standing in a green field under a cloudy sky",
+   "no_gallery": true
+  },
+  {
    "slug": "corporate-coder",
    "title": "Corporate-Coder",
    "desc": "Claude Opus 5.5 Max Reasoning Coder ⌨️",
@@ -56,7 +65,8 @@
    "desc": "This bot now uses Nano Banana Pro 🍌 to make beautiful HD artworks...",
    "href": "https://poe.com/AI-Bo-Banna",
    "group": "featured",
-   "alt": "AI-Bo-Banna bot cover: neon-ringed badge with bananas and the words AI Bo Banna"
+   "alt": "AI-Bo-Banna bot cover: neon-ringed badge with bananas and the words AI Bo Banna",
+   "pics": true
   },
   {
    "slug": "all-video-text",
@@ -96,7 +106,8 @@
    "desc": "Grok Imagine Image Bubble Generator.",
    "href": "https://poe.com/Bubble-Morph",
    "group": "featured",
-   "alt": "Water bottle labeled youmake.ai surrounded by glowing soap bubbles"
+   "alt": "Water bottle labeled youmake.ai surrounded by glowing soap bubbles",
+   "pics": true
   },
   {
    "slug": "beautiful-picture",
@@ -104,7 +115,35 @@
    "desc": "Nano-Banana-2 AI image generator...",
    "href": "https://poe.com/Beautiful-Picture",
    "group": "featured",
-   "alt": "Smiling woman in a park holding a wooden sign that reads Beautiful Picture"
+   "alt": "Smiling woman in a park holding a wooden sign that reads Beautiful Picture",
+   "pics": true
+  },
+  {
+   "slug": "pro-pics",
+   "title": "Pro-Pics",
+   "desc": "This bot now uses FLUX-2-Pro to make Professional Pictures.",
+   "href": "https://poe.com/Pro-Pics",
+   "group": "featured",
+   "alt": "Pro-Pics bot cover: glowing pink diamond badge with the Pro Pics title",
+   "pics": true
+  },
+  {
+   "slug": "sfumato",
+   "title": "Sfumato",
+   "desc": "This bot now uses Nano Banana 2 Lite 🍌 to make Renaissance style artworks.",
+   "href": "https://poe.com/Sfumato",
+   "group": "featured",
+   "alt": "Sfumato bot cover: Renaissance style portrait of a woman with the Sfumato title",
+   "pics": true
+  },
+  {
+   "slug": "anime-100",
+   "title": "Anime-100",
+   "desc": "This bot now uses Nano Banana 2 Lite 🍌 to make perfect Anime pictures.",
+   "href": "https://poe.com/Anime-100",
+   "group": "featured",
+   "alt": "Anime-100 bot cover: cute anime style yellow cat on a beach with the Anime 100 title",
+   "pics": true
   },
   {
    "slug": "coloring-book-page",
@@ -112,7 +151,8 @@
    "desc": "Nano Banana 2 Lite, coloring pages, unfilled...",
    "href": "https://poe.com/Coloringbook-Page",
    "group": "featured",
-   "alt": "Coloring Book Page bot cover: black line-art unicorn on a white page inside a violet neon frame"
+   "alt": "Coloring Book Page bot cover: black line-art unicorn on a white page inside a violet neon frame",
+   "pics": true
   },
   {
    "slug": "double-devoid",
@@ -120,7 +160,8 @@
    "desc": "This bot now uses Nano Banana 2 Lite 🍌 to make double-exposure art...",
    "href": "https://poe.com/Double-Devoid",
    "group": "featured",
-   "alt": "Double-Devoid bot cover: head silhouette filled with a glowing night city skyline"
+   "alt": "Double-Devoid bot cover: head silhouette filled with a glowing night city skyline",
+   "pics": true
   },
   {
    "slug": "flickerfly",
@@ -136,7 +177,8 @@
    "desc": "This bot now uses Nano Banana 2 🍌 to make your images explode with glitter...",
    "href": "https://poe.com/Glitter-Glitch",
    "group": "featured",
-   "alt": "Glitter-Glitch bot cover: cyberpunk figure holding a Glitter-Glitch sign in a neon city"
+   "alt": "Glitter-Glitch bot cover: cyberpunk figure holding a Glitter-Glitch sign in a neon city",
+   "pics": true
   },
   {
    "slug": "iterative-prompting",
@@ -160,7 +202,53 @@
    "desc": "This bot now uses Seedream-5.0-Lite to help you make darker artworks @ 2560x1920 resolution...",
    "href": "https://poe.com/Midnight-Mode",
    "group": "featured",
-   "alt": "Midnight-Mode bot cover: blue neon script title on black"
+   "alt": "Midnight-Mode bot cover: blue neon script title on black",
+   "pics": true
+  },
+  {
+   "slug": "stain-glass-pane",
+   "title": "Stain-Glass-Pane",
+   "desc": "This bot now uses FLUX-2-Dev to make ornate glass artworks.",
+   "href": "https://poe.com/Stain-Glass-Pane",
+   "group": "featured",
+   "alt": "Stain-Glass-Pane bot cover: stained glass window with red roses and the Stain Glass Pane title",
+   "pics": true
+  },
+  {
+   "slug": "studio-lighting",
+   "title": "Studio-Lighting",
+   "desc": "This bot now uses FLUX-2-Flex to make quality artworks.",
+   "href": "https://poe.com/Studio-Lighting",
+   "group": "featured",
+   "alt": "Studio-Lighting bot cover: dark studio backdrop with warm spotlights and the Studio Lighting title",
+   "pics": true
+  },
+  {
+   "slug": "ai-makes-art",
+   "title": "AI-Makes-Art",
+   "desc": "This bot now uses GPT-Image-2.6-Flare to make HDR artworks.",
+   "href": "https://poe.com/AI-Makes-Art",
+   "group": "featured",
+   "alt": "AI-Makes-Art bot cover: black raven on a rock with the AI Makes Art title",
+   "pics": true
+  },
+  {
+   "slug": "music-cover-art",
+   "title": "Music-Cover-Art",
+   "desc": "This bot now uses FLUX-2-Dev to make album artworks.",
+   "href": "https://poe.com/Music-Cover-Art",
+   "group": "featured",
+   "alt": "Music-Cover-Art bot cover: miniature music studio seen from above with the Music Cover Art title",
+   "pics": true
+  },
+  {
+   "slug": "my-style-artworks",
+   "title": "My-Style-Artworks",
+   "desc": "This bot now uses Nano Banana 3 🍌 to make any style HD artwork.",
+   "href": "https://poe.com/My-Style-Artworks",
+   "group": "featured",
+   "alt": "My-Style-Artworks bot cover: colorful fantasy character among giant mushrooms with the My Style Artworks title",
+   "pics": true
   },
   {
    "slug": "prompt-json",
@@ -184,7 +272,8 @@
    "desc": "This bot uses Nano Banana 2 Lite 🍌 to make Renaissance style artworks...",
    "href": "https://poe.com/Sfumato-Chiaroscuro",
    "group": "featured",
-   "alt": "Sfumato-Chiaroscuro bot cover: Renaissance-style portrait of a woman in soft shadow"
+   "alt": "Sfumato-Chiaroscuro bot cover: Renaissance-style portrait of a woman in soft shadow",
+   "pics": true
   },
   {
    "slug": "text-magician",
@@ -200,7 +289,8 @@
    "desc": "This bot uses Nano Banana 2 Lite to help upscale your current art to 9:16...",
    "href": "https://poe.com/UP-MY-PIC",
    "group": "featured",
-   "alt": "UP-MY-PIC bot cover: swirling dark vortex over a city skyline with the title UP MY PIC"
+   "alt": "UP-MY-PIC bot cover: swirling dark vortex over a city skyline with the title UP MY PIC",
+   "pics": true
   },
   {
    "slug": "upscaler-lite",
@@ -208,7 +298,8 @@
    "desc": "This bot now uses Nano-Banana 2 Lite 🍌 to upgrade your art...",
    "href": "https://poe.com/UPSCALER-lite",
    "group": "featured",
-   "alt": "UPSCALER lite bot cover: metal badge with a blue star and the words Upscaler lite max performance"
+   "alt": "UPSCALER lite bot cover: metal badge with a blue star and the words Upscaler lite max performance",
+   "pics": true
   },
   {
    "slug": "whisper-ai",
@@ -216,16 +307,8 @@
    "desc": "Uses FLUX Kontext Max make enchanting fairytale art...",
    "href": "https://poe.com/Whisper-AI",
    "group": "featured",
-   "alt": "Whisper-AI bot cover: woman in a winged fairy costume holding a Whisper-AI sign at night"
-  },
-  {
-   "slug": "meme-movies",
-   "title": "Meme-Movies",
-   "desc": "This bot now uses Sora-2-Pro to make AI video.",
-   "href": "https://poe.com/Meme-Movies",
-   "group": "more",
-   "alt": "Meme-Movies bot cover: brown bull standing in a green field under a cloudy sky",
-   "no_gallery": true
+   "alt": "Whisper-AI bot cover: woman in a winged fairy costume holding a Whisper-AI sign at night",
+   "pics": true
   },
   {
    "slug": "marz-barz-rap",
@@ -279,6 +362,52 @@
    "group": "home",
    "alt": "Ultimate-Truthseeker bot cover: Ultimate-Truthseeker title over a ring of glowing blue and purple geometric shapes on black",
    "no_gallery": true
+  },
+  {
+   "slug": "painterly",
+   "title": "Painterly",
+   "desc": "This bot now uses FLUX-Kontext-Max to make Modern Painterly-style artworks!",
+   "href": "https://poe.com/Painterly",
+   "group": "pics",
+   "alt": "Painterly bot cover: sad clown with red curly hair and the Painterly title",
+   "pics": true
+  },
+  {
+   "slug": "dream-wow",
+   "title": "Dream-Wow",
+   "desc": "This bot now uses Seedream-5.0-Lite to wow your art into a dream.",
+   "href": "https://poe.com/Dream-Wow",
+   "group": "pics",
+   "alt": "Dream-Wow bot cover: colorful dreamlike cityscape with flowers and the Dream Wow title",
+   "pics": true
+  },
+  {
+   "slug": "beautiful-photos",
+   "title": "Beautiful-Photos",
+   "desc": "This bot now uses Nano Banana 2 Lite 🍌 to make beautiful photos.",
+   "href": "https://poe.com/Beautiful-Photos",
+   "group": "pics",
+   "alt": "Beautiful-Photos bot cover: mountain lake landscape at sunset with the Beautiful Photos title",
+   "pics": true
+  },
+  {
+   "slug": "unfilled-page",
+   "title": "Unfilled-Page",
+   "desc": "This bot now uses Nano Banana 2 Lite 🍌 to start your sketch idea.",
+   "href": "https://poe.com/Unfilled-Page",
+   "group": "pics",
+   "alt": "Unfilled-Page bot cover: black line drawing of a dog on a white page with the Unfilled Page title",
+   "pics": true,
+   "no_gallery": false
+  },
+  {
+   "slug": "hd-art",
+   "title": "HD-Art",
+   "desc": "This bot now uses FLUX-2-Dev to make HD Art pics.",
+   "href": "https://poe.com/HD-Art",
+   "group": "pics",
+   "alt": "HD-Art bot cover: golden HD Art sign on an ornate gate against a blue sky",
+   "pics": true
   }
  ],
  "banners": [
