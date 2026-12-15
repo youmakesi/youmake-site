@@ -217,6 +217,68 @@
    "href": "https://poe.com/Whisper-AI",
    "group": "featured",
    "alt": "Whisper-AI bot cover: woman in a winged fairy costume holding a Whisper-AI sign at night"
+  },
+  {
+   "slug": "meme-movies",
+   "title": "Meme-Movies",
+   "desc": "This bot now uses Sora-2-Pro to make AI video.",
+   "href": "https://poe.com/Meme-Movies",
+   "group": "more",
+   "alt": "Meme-Movies bot cover: brown bull standing in a green field under a cloudy sky",
+   "no_gallery": true
+  },
+  {
+   "slug": "marz-barz-rap",
+   "title": "Marz-Barz-Rap",
+   "desc": "This bot now uses Claude-Opus-4.7 to help polish lyrics.",
+   "href": "https://poe.com/Marz-Barz-Rap",
+   "group": "more",
+   "alt": "Marz-Barz-Rap bot cover: purple illustrated face with a speech bubble of text",
+   "no_gallery": true
+  },
+  {
+   "slug": "future-html",
+   "title": "Future-HTML",
+   "desc": "This bot now uses Claude-Opus-5.5-Medium (w/o r&w) to help you code.",
+   "href": "https://poe.com/Future-HTML",
+   "group": "more",
+   "alt": "Future-HTML bot cover: white Future HTML title inside a glowing purple moon circle",
+   "no_gallery": true
+  },
+  {
+   "slug": "debrief-md",
+   "title": "Debrief.md",
+   "desc": "This bot uses Muse Spark 1.1 to make markdown blueprints for code comment and AI knowledge enforcement.",
+   "href": "https://poe.com/Debrief.md",
+   "group": "more",
+   "alt": "Debrief.md bot cover: dark robot with glowing blue eyes beside the Debrief.md title",
+   "no_gallery": true
+  },
+  {
+   "slug": "ai-shield",
+   "title": "AI-Shield",
+   "desc": "This bot now uses Claude Opus 4.7 to help you code with AI using the perchance language source.",
+   "href": "https://poe.com/AI-Shield",
+   "group": "more",
+   "alt": "AI-Shield bot cover: glowing blue and orange energy ring on black with the AI Shield title",
+   "no_gallery": true
+  },
+  {
+   "slug": "fourth-thought",
+   "title": "Fourth-Thought",
+   "desc": "This bot uses Gemini-4-Argon-High for max thinking and extra thorough output. *Web Preview*",
+   "href": "https://poe.com/Fourth-Thought",
+   "group": "more",
+   "alt": "Fourth-Thought bot cover: infographic of Gemini 4 Argon thinking levels around a glowing central core",
+   "no_gallery": true
+  },
+  {
+   "slug": "trouble-painters",
+   "title": "Trouble_Painters",
+   "desc": "This bot now uses DeepSeek V4 Flash to create a Lost RPG.",
+   "href": "https://poe.com/Trouble_Painters",
+   "group": "gallery",
+   "alt": "Trouble_Painters bot cover: stone temple hall with a rainbow stream and a small painter at an easel"
   }
  ],
  "banners": [

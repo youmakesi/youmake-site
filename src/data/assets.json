@@ -261,5 +261,40 @@
   "w": 32,
   "h": 32,
   "bytes": 1756
+ },
+ "img/bots/meme-movies.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 14082
+ },
+ "img/bots/marz-barz-rap.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 25586
+ },
+ "img/bots/future-html.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 16330
+ },
+ "img/bots/debrief-md.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 14050
+ },
+ "img/bots/ai-shield.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 19646
+ },
+ "img/bots/fourth-thought.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 16756
+ },
+ "img/bots/trouble-painters.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 21646
  }
 }

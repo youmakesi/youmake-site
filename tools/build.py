@@ -52,7 +52,7 @@ def cards(group):
     plain = group.endswith('-plain')
     group = group.replace('-plain', '')
     if group == 'gallery':
-        sel = [b for b in bots['bots'] if not b.get('video')]
+        sel = [b for b in bots['bots'] if not b.get('video') and not b.get('no_gallery')]
         return '<ul class="gallery">' + ''.join(
             '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (esc(b['href']), img('img/bots/%s.webp' % b['slug'], b['alt']))
             for b in sel) + '</ul>'
@@ -64,6 +64,11 @@ def cards(group):
             if bn['after'] == b['slug']:
                 items.append(banner(bn))
     return '<ul class="bots">' + ''.join(items) + '</ul>'
+
+
+def items(group):
+    """Cards of one group as bare <li> items, for placing inside an existing grid."""
+    return ''.join(card(b) for b in bots['bots'] if b['group'] == group)
 
 
 def llms_sections():
@@ -107,6 +112,7 @@ def render(p):
     body = load('content', p['content'])
     body = re.sub(r'\{\{img src="([^"]+)" alt="([^"]*)"( eager)?\}\}', lambda m: img(m.group(1), m.group(2), eager=bool(m.group(3))), body)
     body = re.sub(r'\{\{cards ([\w-]+)\}\}', lambda m: cards(m.group(1)), body)
+    body = re.sub(r'\{\{items ([\w-]+)\}\}', lambda m: items(m.group(1)), body)
     body = re.sub(r'</ul><!--slot-->(.*?)<!--/slot-->', r'\1</ul>', body, flags=re.S)
     body = body.replace('{{llms_sections}}', llms_sections())
     doc = (load('partials', 'head.html') + load('partials', 'header.html') + body
