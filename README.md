@@ -11,6 +11,7 @@ Static rebuild of youmake.ai (YouMake AI), replacing the Blogger site. Plain HTM
     src/partials/   head, header, footer, chat, gate
     src/content/    one body file per page
     tools/build.py  renders src/ into docs/
+    src/guides/     one JSON file per question-matched guide page (question, answer, FAQ items, tool links), rendered by tools/guides.py
     docs/           the published site (HTML, assets, atom.xml, sitemap.xml, robots.txt, llms.txt, llm.txt, 404.html)
 
 ## Build

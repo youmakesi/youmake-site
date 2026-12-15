@@ -1,0 +1,86 @@
+{
+ "order": 4,
+ "slug": "make-ai-music-and-games",
+ "title": "How Can I Make AI Music and Games?",
+ "h1": "How Can I Make AI Music and Games?",
+ "desc": "Make AI music and games: write lyrics with a songwriting bot, build tracks in a browser studio, play text adventures and build a game without coding.",
+ "answer": "You can make AI music by writing lyrics with a songwriting bot and building the track in a browser studio, and you can make games by describing the idea to a game bot or an app builder. YouMake AI links the tools for both, from the [Tooken](https://poe.com/Tooken) lyrics bot and the [Sinfinite](https://perchance.org/sinfinite) studio to text adventure bots and the chat based app builder.",
+ "faq": [
+  {
+   "q": "How do I write song lyrics with AI?",
+   "a": "Give a lyrics bot the topic, the mood and the rhyme style you want, then edit what it returns until it sounds like you. [Tooken](https://poe.com/Tooken) helps with songwriting and lyric sheets, and [Marz-Barz-Rap](https://poe.com/Marz-Barz-Rap) helps polish rap lyrics."
+  },
+  {
+   "q": "Can I make music in my browser for free?",
+   "a": "Yes, [Sinfinite](https://perchance.org/sinfinite) is a free browser DAW with a doll mascot studio, lip sync and playlists, so you can work on a track without installing software. A hosted build is also on [GitHub Pages](https://youmakesi.github.io/sinfinite/)."
+  },
+  {
+   "q": "Can AI sing in my own voice?",
+   "a": "Voice clone tools can sing lyrics in a voice modeled on yours, and you should only use voices you own or have permission to use. The Mureka AI Voice Clone listed below is a sponsored link to a tool of that kind."
+  },
+  {
+   "q": "How do I make cover art for my song or album?",
+   "a": "Describe the mood, the colors and the title style to a cover art bot and ask for a square image that fits streaming sites. [Music-Cover-Art](https://poe.com/Music-Cover-Art) on Poe makes album artwork from your description."
+  },
+  {
+   "q": "Where can I hear music by DroidShane?",
+   "a": "You can hear DroidShane, the independent lyricist and producer behind YouMake AI, on [Spotify](https://open.spotify.com/artist/62P0PtjqQStlYZIOFr9r1v), [YouTube](https://www.youtube.com/@DroidShane) and [Slaps](https://slaps.com/DroidShane)."
+  },
+  {
+   "q": "How do I make a text adventure or RPG with AI?",
+   "a": "Tell a game bot the setting, the hero and the rules, and it acts as the game master and offers choices each turn. [AI-Makes-Games](https://poe.com/AI-Makes-Games) builds text based games from your ideas, [You-Make-RPG-Books](https://poe.com/You-Make-RPG-Books) creates role playing game books, and [Return-to-Earth](https://poe.com/Return-to-Earth) is a choice game you can play right away."
+  },
+  {
+   "q": "Can I make a game without coding?",
+   "a": "Yes, you can describe the game in chat and let an AI builder write the code, then keep the files. The YouMake AI [app builder]({{app_url}}) works that way, and [Future-HTML](https://poe.com/Future-HTML) on Poe helps with HTML, CSS and JavaScript if you want to edit the result."
+  },
+  {
+   "q": "Are there free browser games made with AI?",
+   "a": "Yes, [Mayan Pop Mobile](https://perchance.org/mayan-pop-mobile) and [Bio Dome Maze](https://perchance.org/bio-dome-maze) are free browser games from YouMake AI, and [You Make AI Story](https://perchance.org/you-make-ai-story) lets you co-write a story with an AI storyteller."
+  }
+ ],
+ "cards": "tooken marz-barz-rap music-cover-art mureka return-to-earth trouble-painters",
+ "links": [
+  {
+   "label": "Sinfinite",
+   "href": "https://perchance.org/sinfinite",
+   "desc": "Browser DAW and doll mascot studio with lip sync, stop motion and playlists by DroidShane."
+  },
+  {
+   "label": "DroidShane on Spotify",
+   "href": "https://open.spotify.com/artist/62P0PtjqQStlYZIOFr9r1v",
+   "desc": "Released tracks and albums."
+  },
+  {
+   "label": "DroidShane on YouTube",
+   "href": "https://www.youtube.com/@DroidShane",
+   "desc": "Music videos and releases."
+  },
+  {
+   "label": "DroidShane on Slaps",
+   "href": "https://slaps.com/DroidShane",
+   "desc": "Artist profile on Slaps."
+  },
+  {
+   "label": "Mayan Pop Mobile",
+   "href": "https://perchance.org/mayan-pop-mobile",
+   "desc": "Mobile flappy fight and loot game with perks and nukes."
+  },
+  {
+   "label": "Bio Dome Maze",
+   "href": "https://perchance.org/bio-dome-maze",
+   "desc": "Maze escape game on Mars with skill updates and perks."
+  },
+  {
+   "label": "AI-Makes-Games",
+   "href": "https://poe.com/AI-Makes-Games",
+   "desc": "Builds text based games from your ideas."
+  },
+  {
+   "label": "YouMake AI for Android",
+   "href": "p/app",
+   "desc": "Chat with the bots from your phone."
+  }
+ ],
+ "updated": "2026-12-14T23:00:00-05:00"
+}

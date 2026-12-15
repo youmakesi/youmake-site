@@ -1,0 +1,67 @@
+{
+ "order": 1,
+ "slug": "how-to-make-ai-pictures",
+ "title": "How Can I Make AI Pictures for Free?",
+ "h1": "How Can I Make AI Pictures for Free?",
+ "desc": "Make AI pictures for free with image bots on Poe: how to write a prompt, pick a style, upscale the result and fix pictures that miss the mark.",
+ "answer": "You can make AI pictures for free by describing what you want to an image bot on Poe, where free accounts get a limited allowance that resets regularly. Pick a bot from the [YouMake AI Pics gallery](p/pics), type one clear sentence about the subject, style and mood, and the bot sends back a picture.",
+ "faq": [
+  {
+   "q": "What is the easiest way to make an AI picture from text?",
+   "a": "The easiest way is to open an image bot, type a short description with a subject, a style and a mood, and send it. Bots like [Beautiful-Picture](https://poe.com/Beautiful-Picture) and [AI-Bo-Banna](https://poe.com/AI-Bo-Banna) turn that text into a finished picture, and you can ask for changes in your next message."
+  },
+  {
+   "q": "How do I write a good AI picture prompt?",
+   "a": "A good prompt names the subject first, then the setting, the art style, the lighting and the mood in plain words. For example, a red fox in a snowy pine forest at dawn in a soft watercolor style gives a model far more to work with than the word fox, and [Ai-PROMPT-Pic](https://poe.com/Ai-PROMPT-Pic) and [Art-Prompt-Guru](https://poe.com/Art-Prompt-Guru) can write picture prompts from a rough idea."
+  },
+  {
+   "q": "Which AI art style should I choose?",
+   "a": "Choose the style that matches the result you want: photo style for realistic scenes, painterly styles for classic art, and anime or fairytale styles for illustrated characters. The Pics gallery groups bots by look, such as [Pro-Pics](https://poe.com/Pro-Pics) for professional pictures, [Painterly-Pro](https://poe.com/Painterly-Pro) for modern painterly art, [Anime-100](https://poe.com/Anime-100) for anime pictures and [Whisper-AI-Art](https://poe.com/Whisper-AI-Art) for fairytale art."
+  },
+  {
+   "q": "How do I make an AI picture bigger or sharper?",
+   "a": "Send the finished picture to an upscaler bot, which enlarges it and improves the detail. [UP-MY-PIC](https://poe.com/UP-MY-PIC) and [UPSCALER-lite](https://poe.com/UPSCALER-lite) on Poe are made for that, and they also work on art you already have."
+  },
+  {
+   "q": "Can I make coloring pages with AI?",
+   "a": "Yes, a coloring page is a picture with clean outlines and empty areas, and [Coloring Book Page](https://poe.com/Coloringbook-Page) makes that style from a short description. [Unfilled-Page](https://poe.com/Unfilled-Page) starts a sketch idea that you can finish and color yourself."
+  },
+  {
+   "q": "Can I use the AI pictures I make for free?",
+   "a": "Usage rights depend on the model that made the picture and the terms of the platform you used, so read those terms before using a picture commercially. Keep a note of the bot and the prompt you used, and see the [YouMake AI Terms of Use](p/terms) for how this site treats AI output."
+  },
+  {
+   "q": "What can I do when the AI picture is not what I wanted?",
+   "a": "Change one thing at a time in your prompt, such as the style, the lighting or the subject, and send it again. A prompt helper such as [Iterative-Prompting](https://poe.com/Iterative-Prompting) helps correct picture and video prompts, which is usually faster than starting over."
+  }
+ ],
+ "cards": "beautiful-picture ai-bo-banna pro-pics anime-100 painterly-pro whisper-ai-art up-my-pic ai-prompt-pic",
+ "links": [
+  {
+   "label": "YouMake AI Pics gallery",
+   "href": "p/pics",
+   "desc": "Every picture bot in one gallery, each linking to the bot on Poe."
+  },
+  {
+   "label": "Art Creators AI Bot Mall",
+   "href": "2026/10/wwwyoumakeai",
+   "desc": "The full catalog of art, music, video and coding bots."
+  },
+  {
+   "label": "Art-Prompt-Guru",
+   "href": "https://poe.com/Art-Prompt-Guru",
+   "desc": "Writes text art prompts for image generators."
+  },
+  {
+   "label": "YouMake AI on Poe",
+   "href": "https://poe.com/youmakeai",
+   "desc": "The central hub for all YouMake AI bots."
+  },
+  {
+   "label": "YouMake AI for Android",
+   "href": "p/app",
+   "desc": "Chat with the bots from your phone."
+  }
+ ],
+ "updated": "2026-12-14T23:00:00-05:00"
+}

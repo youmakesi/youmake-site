@@ -1,0 +1,66 @@
+{
+ "order": 2,
+ "slug": "ai-lip-sync-video-guide",
+ "title": "How Do I Get an AI Video to Come Out with Lip Syncing?",
+ "h1": "How Do I Get an AI Video to Come Out with Lip Syncing?",
+ "desc": "Get lip syncing right in an AI video: what to prepare, how to prompt a talking character, why mouths drift, and which tools to try.",
+ "answer": "Start with a clear voice recording or script and a front-facing character, then use a lip sync tool or a video model that supports speech so the mouth movement follows the audio. On this site, [Sinfinite](https://perchance.org/sinfinite) is a free browser studio with a lip syncing mascot, and the video bots on Poe can create clips to go with it.",
+ "faq": [
+  {
+   "q": "What is AI lip sync?",
+   "a": "AI lip sync is a technique that moves a character's mouth to match spoken or sung audio, so the face looks like it is producing the sound. Some tools animate a still picture or a mascot to an audio track, while some video models generate the speaking face and the voice together."
+  },
+  {
+   "q": "What do I need before I make a lip syncing AI video?",
+   "a": "You need clear audio with little background noise, a character whose face is visible and front-facing, and a short script or lyric so the clip stays brief. Clean audio matters most, because the tool times the mouth shapes to the sounds it hears."
+  },
+  {
+   "q": "Should I make the audio or the video first?",
+   "a": "Make the audio first when you want the mouth to match exact words, because most lip sync tools take a finished voice track and animate the face to it. If you use a video model that creates speech itself, write the spoken line inside your video prompt instead."
+  },
+  {
+   "q": "How do I write a prompt for an AI video of someone talking?",
+   "a": "Describe the character, the camera framing, the setting and the exact line they say, and keep the camera steady with the face in view. Prompt helpers such as [Ai-PROMPT-Vid](https://poe.com/Ai-PROMPT-Vid) and [All-Video-Text](https://poe.com/All-Video-Text) build video prompts from a rough idea, and [OctopAI](https://poe.com/OctopAI) and [Meme-Movies](https://poe.com/Meme-Movies) can generate the video."
+  },
+  {
+   "q": "Why does the mouth not match the voice in my AI video?",
+   "a": "Mismatched mouths usually come from noisy audio, a face that is turned away or covered, or a clip that is too long for the tool to track. Try cleaner audio, a front-facing face and shorter clips of a few sentences, then join the clips afterward."
+  },
+  {
+   "q": "How do I make a lip syncing mascot for my music?",
+   "a": "Open [Sinfinite](https://perchance.org/sinfinite), a browser studio from DroidShane with a doll mascot, lip sync, stop motion and playlists, and build your performer there without installing anything. The studio also has a hosted build on [GitHub Pages](https://youmakesi.github.io/sinfinite/)."
+  },
+  {
+   "q": "Can an AI character sing my lyrics?",
+   "a": "Yes, some tools can sing written lyrics or clone a voice, and you should only use a voice you have the right to use. [Tooken](https://poe.com/Tooken) helps write and organize lyrics, and the Mureka voice clone listed below, which is an ad, can sing as you."
+  },
+  {
+   "q": "How do I make a picture talk?",
+   "a": "Use a tool that speaks text over a still image, such as [Parrot Mode](https://perchance.org/parrot-mode), a static image voice chat that speaks its replies aloud and lets you download them. It is a quick way to hear a character answer without making a full video."
+  }
+ ],
+ "cards": "octopai meme-movies ai-prompt-vid all-video-text tooken mureka",
+ "links": [
+  {
+   "label": "Sinfinite",
+   "href": "https://perchance.org/sinfinite",
+   "desc": "Browser DAW and doll mascot studio with lip sync, stop motion and playlists by DroidShane."
+  },
+  {
+   "label": "Parrot Mode",
+   "href": "https://perchance.org/parrot-mode",
+   "desc": "Static image voice chat that speaks replies and lets you download them."
+  },
+  {
+   "label": "Movie-Script-Prompt",
+   "href": "https://poe.com/Movie-Script-Prompt",
+   "desc": "Turns ideas into video prompts."
+  },
+  {
+   "label": "YouMake AI on Poe",
+   "href": "https://poe.com/youmakeai",
+   "desc": "The central hub for all YouMake AI bots."
+  }
+ ],
+ "updated": "2026-12-14T23:00:00-05:00"
+}

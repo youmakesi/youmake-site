@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Build the static site from src/ into docs/. Usage: python3 tools/build.py"""
-import json, re, html, os, shutil
+import json, re, html, os, shutil, sys
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import guides as guide_mod
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -15,6 +18,8 @@ def load(*p):
 
 site = json.loads(load('data', 'site.json'))
 pages = json.loads(load('data', 'pages.json'))
+guides = guide_mod.load_guides(SRC)
+pages += [guide_mod.page_entry(g) for g in guides]
 bots = json.loads(load('data', 'bots.json'))
 assets = json.loads(load('data', 'assets.json'))
 LLMS = load('data', 'llms.txt')
@@ -99,6 +104,8 @@ def jsonld(p):
         elif k == 'webpage':
             graph.append({'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': p['title'],
                           'description': p['desc'], 'isPartOf': {'@id': BASE + '/#website'}, 'inLanguage': 'en'})
+        elif k == 'faq':
+            graph.append(guide_mod.faq_graph(p, url, BASE))
         elif k == 'blogposting':
             graph.append({'@type': 'BlogPosting', '@id': url + '#article', 'mainEntityOfPage': {'@id': url + '#webpage'},
                           'headline': p['title'], 'description': p['desc'], 'image': [BASE + '/' + site['og_image']],
@@ -122,7 +129,8 @@ def render(p):
     article = ''
     if p['og_type'] == 'article':
         article = '<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">\n' % (p['published'], p['updated'])
-    body = load('content', p['content'])
+    body = p['body'] if p.get('body') else load('content', p['content'])
+    body = re.sub(r'\{\{guide_links(?: ([\w-]+))?\}\}', lambda m: guide_mod.guide_links(guides, m.group(1)), body)
     body = re.sub(r'\{\{img src="([^"]+)" alt="([^"]*)"( eager)?\}\}', lambda m: img(m.group(1), m.group(2), eager=bool(m.group(3))), body)
     body = re.sub(r'\{\{cards ([\w-]+)\}\}', lambda m: cards(m.group(1)), body)
     body = re.sub(r'\{\{items ([\w -]+)\}\}', lambda m: items(m.group(1)), body)

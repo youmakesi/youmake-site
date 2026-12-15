@@ -1,0 +1,66 @@
+{
+ "order": 3,
+ "slug": "how-does-ai-work",
+ "title": "How Does AI Work?",
+ "h1": "How Does AI Work?",
+ "desc": "A plain-language explanation of how AI works: how models are made, what AI does, how chatbots and picture models respond, and why they make mistakes.",
+ "answer": "AI works by learning patterns from large collections of examples, such as text, pictures and audio, and then using those patterns to predict a useful response to new input. A chatbot predicts the words of a reply one piece at a time, and a picture model turns a text description into an image.",
+ "faq": [
+  {
+   "q": "How is AI made?",
+   "a": "AI is made by training a model, which is a large mathematical system, on huge collections of examples while adjusting its internal numbers to reduce its mistakes. After training, developers test the model, add safety rules and release it as an app or a bot."
+  },
+  {
+   "q": "What does AI do?",
+   "a": "AI finds patterns in data and uses them to write text, make pictures, recognize speech, translate languages, recommend items and answer questions. It does not understand the world the way a person does, so its output is a prediction that you should review."
+  },
+  {
+   "q": "How does an AI chatbot know what to say?",
+   "a": "A chatbot predicts the most likely next piece of text, one step at a time, based on your message and the patterns it learned during training. That is why a clear, specific message usually gets a better reply than a vague one."
+  },
+  {
+   "q": "How does AI make pictures from words?",
+   "a": "Most image models start from random noise and remove it step by step, guided by your text description, until a picture that matches the words appears. They learned how words and visuals relate by training on many captioned images."
+  },
+  {
+   "q": "Why does AI sometimes get things wrong?",
+   "a": "AI predicts likely answers rather than looking up verified facts, so it can state something false with confidence. Check important facts against a trusted source, and give the bot clear context to reduce errors."
+  },
+  {
+   "q": "What is a prompt and why does it matter?",
+   "a": "A prompt is the instruction or question you give an AI, and its wording shapes the answer you get back. Specific prompts that state the goal, the format and the style work better than vague ones."
+  },
+  {
+   "q": "Is AI the same as machine learning?",
+   "a": "Machine learning is the part of AI where computers learn patterns from data instead of following hand-written rules, and today's chatbots and image models are built with it. AI is the wider field, which also includes older rule-based systems."
+  },
+  {
+   "q": "How can I try AI myself?",
+   "a": "The quickest way is to chat with a bot: open the [YouMake AI bot mall](2026/10/wwwyoumakeai) or the [Android app](p/app), pick a bot for your goal and send it a message. [Sonnet-youmakeai](https://poe.com/Sonnet-youmakeai) is a general chat assistant if you are not sure where to begin."
+  }
+ ],
+ "cards": "sonnet-youmakeai ultimate-truthseeker beautiful-picture corporate-coder tooken",
+ "links": [
+  {
+   "label": "Art Creators AI Bot Mall",
+   "href": "2026/10/wwwyoumakeai",
+   "desc": "The full catalog of art, music, video and coding bots."
+  },
+  {
+   "label": "YouMake AI for Android",
+   "href": "p/app",
+   "desc": "Chat with the bots from your phone."
+  },
+  {
+   "label": "YouMake AI on Poe",
+   "href": "https://poe.com/youmakeai",
+   "desc": "The central hub for all YouMake AI bots."
+  },
+  {
+   "label": "YouMake AI Terms of Use",
+   "href": "p/terms",
+   "desc": "How this site treats AI output."
+  }
+ ],
+ "updated": "2026-12-14T23:00:00-05:00"
+}
