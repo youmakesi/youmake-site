@@ -80,6 +80,15 @@ def llms_sections():
     return '<ul class="link-list">' + ''.join('<li>%s</li>' % esc(h) for h in heads) + '</ul>'
 
 
+def clean_url(path):
+    """Cloudflare Pages serves .html files at the clean URL (the .html URL 308-redirects), so public URLs drop .html."""
+    if path.endswith('/index.html'):
+        path = path[:-len('index.html')]
+    elif path.endswith('.html'):
+        path = path[:-len('.html')]
+    return BASE + path
+
+
 def jsonld(p):
     J = site['jsonld']
     url = BASE + p['path']
@@ -124,7 +133,7 @@ def render(p):
            + load('partials', 'chat.html') + load('partials', 'footer.html') + load('partials', 'end.html'))
     vals = {
         'page_scripts': scripts, 'article_meta': article, 'base_tag': base_tag,
-        'title': esc(p['title']), 'desc': esc(p['desc']), 'canonical': BASE + p['path'] if p['path'] != '/404.html' else BASE + '/',
+        'title': esc(p['title']), 'desc': esc(p['desc']), 'canonical': clean_url(p['path']) if p['path'] != '/404.html' else BASE + '/',
         'robots': p['robots'], 'og_type': p['og_type'], 'og_image': BASE + '/' + site['og_image'],
         'og_image_alt': esc(site['og_image_alt']), 'twitter': site['twitter'], 'jsonld': jsonld(p),
         'ga_id': site['ga_id'], 'ga_hosts': ','.join(site['ga_hosts']), 'v': site['version'],
@@ -168,7 +177,7 @@ def sitemap():
         if p['key'] == '404' or 'noindex' in p['robots']:
             continue
         lm = p.get('updated', today)[:10]
-        rows.append('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (BASE, p['path'], lm))
+        rows.append('<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (clean_url(p['path']), lm))
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n'
 
 
