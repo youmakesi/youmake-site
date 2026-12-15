@@ -19,6 +19,7 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 - [How Do I Get an AI Video to Come Out with Lip Syncing?](https://youmake.ai/ai-lip-sync-video-guide): Get lip syncing right in an AI video: what to prepare, how to prompt a talking character, why mouths drift, and which tools to try.
 - [How Does AI Work?](https://youmake.ai/how-does-ai-work): A plain-language explanation of how AI works: how models are made, what AI does, how chatbots and picture models respond, and why they make mistakes.
 - [How Can I Make AI Music and Games?](https://youmake.ai/make-ai-music-and-games): Make AI music and games: write lyrics with a songwriting bot, build tracks in a browser studio, play text adventures and build a game without coding.
+- [How Do I Turn a Picture into an AI Video?](https://youmake.ai/picture-to-ai-video): Turn a still picture into an AI video: pick a clean starting frame, describe camera and subject motion separately, and keep the face and art style stable.
 - [YouMake AI Blog](https://ymai-app.blogspot.com/): The YouMake AI blog on Blogger, with articles about AI pictures, video, music, games and tools.
 
 ## Poe Bots
