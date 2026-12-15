@@ -1,12 +1,12 @@
 // Home page: fill the rotating Featured bots slots with a random pick from assets/pool.json on every load.
-// Pinned and never replaced: the mascot card, OctopAI, Tooken Lyrics Bot, Corporate-Coder, and the Watch video card.
+// Pinned and never replaced: Tooken Lyrics Bot, OctopAI, the third-slot Mureka affiliate ad card, Corporate-Coder, and the Watch video card.
 // The hardcoded cards in the HTML stay as the no-JS and crawler fallback.
 (function () {
   var root = document.documentElement;
   function reveal() { root.classList.remove('ym-pool'); }
   var list = document.querySelector('section[aria-labelledby="featured"] ul.bots');
   if (!list || !window.fetch) { reveal(); return; }
-  var PINNED = { octopai: 1, tooken: 1, 'corporate-coder': 1 };
+  var PINNED = { octopai: 1, tooken: 1, mureka: 1, 'corporate-coder': 1 };
   var slots = [].filter.call(list.children, function (li) {
     return li.classList.contains('bot') && !li.classList.contains('bot-video') && !PINNED[li.getAttribute('data-bot')];
   });
@@ -74,7 +74,7 @@
         if (!it || typeof it.name !== 'string' || !safeUrl(it.url)) return false;
         var key = it.url.toLowerCase().replace(/\/$/, '');
         var handle = key.split('/').pop();
-        if (seen[key] || PINNED[handle] || key === 'https://perchance.org/sinfinite') return false;
+        if (seen[key] || PINNED[handle] || key === 'https://perchance.org/sinfinite' || /mureka\.ai/.test(key)) return false;
         seen[key] = 1;
         return true;
       });
