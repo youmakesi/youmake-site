@@ -55,7 +55,7 @@
   RA.games.tictactoe = {
     title: "Tic-Tac-Toe",
     create: function (h) {
-      var S = { b: ["","","","","","","","",""], turn: "X", mode: "hard", over: false, win: null, score: { X: 0, O: 0, D: 0 }, cur: 4, hover: -1, placed: {}, winT: 0, timer: 0, raf: 0, thinking: false };
+      var S = { b: ["","","","","","","","",""], turn: "X", mode: "easy", over: false, win: null, score: { X: 0, O: 0, D: 0 }, cur: 4, hover: -1, placed: {}, winT: 0, timer: 0, raf: 0, thinking: false };
       var cv = RA.canvas(420, 420, "Tic-Tac-Toe board. Arrow keys move, Enter or Space places a mark, number keys 1 to 9 pick a square, N starts a new game.");
       var sc = RA.el("div", "ra-score");
       var sX = RA.el("span"), sO = RA.el("span"), sD = RA.el("span");

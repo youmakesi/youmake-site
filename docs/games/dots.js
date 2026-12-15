@@ -71,7 +71,7 @@
   RA.games.dots = {
     title: "Dots and Boxes",
     create: function (h) {
-      var Z = { mode: "hard", n: 4, s: null, over: false, hover: null, cur: { r: 0, c: 0 }, armed: false, timer: 0, raf: 0, flash: {}, busy: false };
+      var Z = { mode: "easy", n: 4, s: null, over: false, hover: null, cur: { r: 0, c: 0 }, armed: false, timer: 0, raf: 0, flash: {}, busy: false };
       var cv = RA.canvas(420, 420, "Dots and Boxes board. Arrow keys move between dots. Hold Shift with an arrow key, or press Space and then an arrow key, to draw a line. N starts a new game.");
       var sc = RA.el("div", "ra-score"), s1 = RA.el("span"), s2 = RA.el("span");
       sc.appendChild(s1); sc.appendChild(s2);
