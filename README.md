@@ -25,3 +25,7 @@ docs/_headers sets content types for the Atom feed at /feeds/posts/default and t
 ## Releasing guides
 
 A guide with "published": false in src/guides/*.json is left out of every output. python3 tools/release_next.py publishes the next one (by order), bumps the version letter, rebuilds docs/ and the upload zip, and prints the URL and matching blog post path. It prints NONE when nothing is left. tools/zipdocs.py builds the zip.
+
+## Retro AIrcade (/games/)
+
+Hand-built static page in docs/games/ (index.html, games.css, games.js, tictactoe.js, dots.js, connect.js, mascot.svg); it is not rendered from src/. tools/build.py keeps /theme/ and /games/ in the sitemap (EXTRA_PAGES), and the header nav link comes from src/partials/header.html, with the home page button in src/content/home.html. Games are vanilla canvas modules with WebAudio sound (mute toggle saved in localStorage).

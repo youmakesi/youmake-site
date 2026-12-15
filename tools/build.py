@@ -179,6 +179,10 @@ def atom():
                                        post['published'], post['updated'], esc(post['desc']))
 
 
+# Hand-built static pages that live only in docs/ (not rendered from src/): keep them in the sitemap.
+EXTRA_PAGES = [('/theme/', '2026-12-15'), ('/games/', '2026-12-15')]
+
+
 def sitemap():
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     rows = []
@@ -187,6 +191,8 @@ def sitemap():
             continue
         lm = p.get('updated', today)[:10]
         rows.append('<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (clean_url(p['path']), lm))
+    for path, lm in EXTRA_PAGES:
+        rows.append('<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (BASE + path, lm))
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n'
 
 
