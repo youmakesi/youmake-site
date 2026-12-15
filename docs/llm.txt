@@ -2,7 +2,7 @@
 
 > YouMake AI is an AI creative platform and vibe coding environment by Shane Alan Kanode for building websites, custom applications, art, interactive games, and music production tools.
 
-Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the platform offers a chat based app builder where users own the code, a mall of 250+ specialized Poe bots, free Perchance tools and games, open source GitHub projects, an Android app on Google Play, and the music of DroidShane.
+Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the platform offers a chat based app builder where users own the code, a mall of 250+ specialized Poe bots, free Perchance games and story tools, open source GitHub projects, an Android app on Google Play, and the music of DroidShane.
 
 ## Core Platform
 
@@ -38,17 +38,9 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 
 - [Sinfinite](https://perchance.org/sinfinite): Browser DAW and doll mascot studio with lip sync, stop motion, and playlists by DroidShane.
 - [Parrot Mode](https://perchance.org/parrot-mode): Static image voice chat that speaks replies and lets you download them.
-- [app.youmake.si on Perchance](https://perchance.org/app-youmake-si): Pre-prompted chat bots for art, coding, beats, and music games.
-- [Trouble Painters](https://perchance.org/trouble-painters): Forced landscape side scroller where Pip and Pop paint bridges across 99 labyrinths.
-- [Return to Earth](https://perchance.org/return-to-earth): RPG game master for the Seed Bearer saga from Mars, with three choices each turn.
-- [Movie Script Prompt Generator](https://perchance.org/movie-script-gen): Makes video prompts and tests frame descriptions.
 - [You Make AI Story](https://perchance.org/you-make-ai-story): Interactive story where you step in as a character and co-write with an AI storyteller.
-- [Anime Gold SI](https://perchance.org/anime-gold-si): Customize an anime avatar, then chat with the persona.
-- [Padded Art Injection](https://perchance.org/padded-art-injection): Prompt tool for Flux art with adjustable injector strength.
-- [Wormhole Wars](https://perchance.org/wormhole-wars): Arcade space game: dodge asteroids, shred target drones, and farm credits.
-- [Mayan Pop Mobile](https://perchance.org/mayan-pop-mobile): Mobile web puzzle game with match mechanics.
+- [Mayan Pop Mobile](https://perchance.org/mayan-pop-mobile): Mobile flappy fight and loot game with perks and nukes.
 - [Bio Dome Maze](https://perchance.org/bio-dome-maze): Maze escape game on Mars with skill updates and perks.
-- [Mech Shine](https://perchance.org/mech-shine): Grounded battlefield shooter with a bipedal battle mech.
 
 ## GitHub
 
