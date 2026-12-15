@@ -301,5 +301,20 @@
   "w": 640,
   "h": 357,
   "bytes": 67154
+ },
+ "img/google-play-badge-en.png": {
+  "w": 646,
+  "h": 250,
+  "bytes": 4904
+ },
+ "img/bots/paragon-forever.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 23614
+ },
+ "img/bots/our-ai-agent.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 13790
  }
 }

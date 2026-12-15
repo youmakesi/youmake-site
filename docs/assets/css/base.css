@@ -46,4 +46,9 @@ h2{font-size:1.35rem;margin-top:2rem}
 .report img{border-radius:12px}
 /* App page: buttons match the banner width, one at each edge, equal size */
 .cta-row-app{justify-content:space-between;flex-wrap:nowrap;max-width:530px;margin-left:auto;margin-right:auto}
-.cta-row-app .btn{flex:1 1 0;max-width:calc(50% - 5px);box-sizing:border-box;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+/* App page: official Google Play badge (646x250 file, art 564x168 inside 41px padding) on the left, web app button on the right */
+.cta-row-app{align-items:center}
+.cta-row-app .btn{flex:0 1 auto;box-sizing:border-box;text-align:center;display:inline-flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap}
+.cta-row-app .play-badge{display:block;flex:0 0 auto;line-height:0;margin-left:calc(48px * 250 / 168 * -41 / 250)}
+.cta-row-app .play-badge img{display:block;width:auto;height:calc(48px * 250 / 168);max-width:none}
+.trademark{font-size:.78rem}
