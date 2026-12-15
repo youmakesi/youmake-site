@@ -91,7 +91,7 @@ def clean_url(path):
 
 def jsonld(p):
     J = site['jsonld']
-    url = BASE + p['path']
+    url = clean_url(p['path'])
     graph = [J['org'], J['founder'], J['website']]
     for k in p['jsonld']:
         if k == 'app':
@@ -157,7 +157,7 @@ def write(rel, text):
 
 def atom():
     post = [p for p in pages if p['key'] == 'post'][0]
-    url = BASE + post['path']
+    url = clean_url(post['path'])
     return ('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
             '<title>YouMake AI: Super Intelligence</title>\n<subtitle>Vibe coding platform and AI bot mall</subtitle>\n'
             '<link href="%s/atom.xml" rel="self" type="application/atom+xml"/>\n<link href="%s/" rel="alternate" type="text/html"/>\n'

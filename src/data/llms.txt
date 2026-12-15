@@ -10,7 +10,7 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 - [YouMake App Workspace](https://app.youmake.ai/): Web application suite for building, testing, and deploying projects with AI.
 - [YouMake.si App](https://app.youmake.si/): Short domain for the app workspace; redirects to app.youmake.ai.
 - [YouMake AI Android App](https://play.google.com/store/apps/details?id=ai.youmake.app66265): Free Google Play app (package ai.youmake.app66265) for YouMake AI.
-- [Android App Info](https://youmake.ai/p/app.html): Site page about the YouMake AI Android app.
+- [Android App Info](https://youmake.ai/p/app): Site page about the YouMake AI Android app.
 - [Content and Safety Reporting](https://app.youmake.ai/report): Form to report policy violations or security concerns.
 
 ## Poe Bots
@@ -61,12 +61,12 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 
 - [Atom Site Feed](https://youmake.ai/atom.xml): Atom syndication feed of site updates.
 - [Legacy Feed Path](https://youmake.ai/feeds/posts/default): Same Atom feed at the former Blogger feed address.
-- [Bot Mall and Pictures](https://youmake.ai/p/pics.html): Gallery of featured YouMake AI bots.
-- [Feeds Page](https://youmake.ai/p/feeds.html): Human readable page listing the site feeds.
-- [llms.txt Page](https://youmake.ai/p/llms.html): Page describing this llms.txt file.
+- [Bot Mall and Pictures](https://youmake.ai/p/pics): Gallery of featured YouMake AI bots.
+- [Feeds Page](https://youmake.ai/p/feeds): Human readable page listing the site feeds.
+- [llms.txt Page](https://youmake.ai/p/llms): Page describing this llms.txt file.
 - [Sitemap](https://youmake.ai/sitemap.xml): XML sitemap of site pages.
 
 ## Optional
 
-- [Art Creators Mall](https://youmake.ai/2026/10/wwwyoumakeai.html): Archive page and catalog covering digital creator assets and bots.
+- [Art Creators Mall](https://youmake.ai/2026/10/wwwyoumakeai): Archive page and catalog covering digital creator assets and bots.
 - [YouMake AI on X](https://x.com/youmakeai): Official YouMake AI profile on X.
