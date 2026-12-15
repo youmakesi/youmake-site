@@ -111,6 +111,36 @@
   ]
  },
  {
+  "key": "terms",
+  "out": "p/terms.html",
+  "path": "/p/terms.html",
+  "depth": 1,
+  "content": "terms.html",
+  "og_type": "website",
+  "robots": "index,follow",
+  "title": "Terms of Use | YouMake AI",
+  "desc": "Terms of Use for YouMake AI: acceptance, acceptable use, AI output disclaimer, content reporting, third-party services, intellectual property and governing law.",
+  "h1": "Terms of Use",
+  "jsonld": [
+   "webpage"
+  ]
+ },
+ {
+  "key": "privacy",
+  "out": "p/privacy.html",
+  "path": "/p/privacy.html",
+  "depth": 1,
+  "content": "privacy.html",
+  "og_type": "website",
+  "robots": "index,follow",
+  "title": "Privacy Policy | YouMake AI",
+  "desc": "Privacy Policy for YouMake AI and its Android app: what information is handled, cookies and local storage, third-party services, children, retention and deletion requests.",
+  "h1": "Privacy Policy",
+  "jsonld": [
+   "webpage"
+  ]
+ },
+ {
   "key": "404",
   "out": "404.html",
   "path": "/404.html",
