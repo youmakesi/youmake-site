@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Share+Tech+Mono&display=swap");
+/*
+  Spaceship Cockpit Theme skin by YouMake AI (https://youmake.si), https://youmake.ai/theme/
+  Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Override stylesheet: every rule is scoped under html[data-ymai-theme="..."].
+*/
+html[data-ymai-theme="cockpit"]{--bg:#03090d;--panel:#07141b;--line:#1d5566;--text:#d9f3fa;--muted:#8fb4c0;--accent:#22d3ee;--accent-hi:#a5f3fc;--accent-2:#0e7490;--amber:#ffb020;--green:#4ade80;--radius:2px;--head:Orbitron,"Arial Narrow",system-ui,sans-serif;--mono:"Share Tech Mono",ui-monospace,"DejaVu Sans Mono",Consolas,monospace}
+html[data-ymai-theme="cockpit"] body{background:radial-gradient(120% 520px at 50% -40px,rgba(14,116,144,.30),rgba(3,9,13,0) 70%) no-repeat,repeating-linear-gradient(180deg,rgba(34,211,238,.035) 0 1px,rgba(34,211,238,0) 1px 4px),#03090d;color:var(--text);min-height:100vh;position:relative}
+html[data-ymai-theme="cockpit"] body:before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(34,211,238,0) 0 calc(7vw - 1px),rgba(34,211,238,.10) calc(7vw - 1px) 7vw);animation:ck-streaks 3.4s linear infinite}
+html[data-ymai-theme="cockpit"] body:after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 72% 68% at 50% 50%,rgba(3,9,13,0) 55%,rgba(0,0,0,.75) 100%),linear-gradient(90deg,rgba(34,211,238,0) 0 46%,rgba(34,211,238,.22) 46% 54%,rgba(34,211,238,0) 54%) 0 0/100% 100% no-repeat;mask-image:linear-gradient(180deg,#000 0 330px,rgba(0,0,0,0) 560px);-webkit-mask-image:linear-gradient(180deg,#000 0 330px,rgba(0,0,0,0) 560px)}
+@keyframes ck-streaks{from{background-position:0 0}to{background-position:0 640px}}
+@keyframes ck-blink{0%,55%{opacity:1}56%,100%{opacity:.2}}
+@keyframes ck-sweep{to{transform:rotate(360deg)}}
+@keyframes ck-flicker{0%,100%{opacity:1}50%{opacity:.72}}
+html[data-ymai-theme="cockpit"] .site-header{position:relative;isolation:isolate;max-width:960px;margin:18px auto 0;padding:48px 16px 34px;border:1px solid var(--line);border-bottom:2px solid var(--accent);clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 100%,0 100%);background:radial-gradient(1.5px 1.5px at 20px 30px,rgba(220,247,255,.9),rgba(220,247,255,0)) 0 0/170px 150px,radial-gradient(1px 1px at 90px 110px,rgba(165,243,252,.8),rgba(165,243,252,0)) 0 0/210px 190px,radial-gradient(2px 2px at 140px 60px,rgba(255,200,120,.75),rgba(255,200,120,0)) 0 0/260px 230px,#02060a;box-shadow:inset 0 -30px 60px rgba(0,0,0,.6),0 0 30px rgba(34,211,238,.18);animation:ck-drift 14s linear infinite;background-size:170px 150px,210px 190px,260px 230px,auto}
+@keyframes ck-drift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 150px,0 190px,0 230px,0 0}}
+html[data-ymai-theme="cockpit"] .site-header:before{content:"";position:absolute;top:0;left:0;width:50%;height:100%;z-index:-1;pointer-events:none;background:conic-gradient(from 200deg at 100% 100%,rgba(74,222,128,0) 0 300deg,rgba(74,222,128,.10) 340deg,rgba(74,222,128,.32) 360deg);transform-origin:100% 100%;animation:ck-sweep 7s linear infinite;opacity:.7}
+html[data-ymai-theme="cockpit"] .site-header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(34,211,238,.16) 0 1px,rgba(34,211,238,0) 1px 44px),repeating-linear-gradient(0deg,rgba(34,211,238,.14) 0 1px,rgba(34,211,238,0) 1px 22px);mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000)}
+html[data-ymai-theme="cockpit"] .brand{position:relative;background:rgba(2,10,14,.62);border:1px solid var(--line);padding:14px 26px 16px;box-shadow:0 0 0 1px rgba(34,211,238,.08),0 0 22px rgba(34,211,238,.15)}
+html[data-ymai-theme="cockpit"] .brand-text{text-align:center}
+html[data-ymai-theme="cockpit"] .brand-logo{border-radius:50%;box-shadow:0 0 0 2px var(--accent),0 0 16px rgba(34,211,238,.55)}
+html[data-ymai-theme="cockpit"] .brand-title{font-family:var(--head);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(1.25rem,5.4vw,2.7rem);color:#a5f3fc;background:none;-webkit-text-fill-color:currentColor;filter:none;text-shadow:0 0 10px rgba(34,211,238,.75),0 0 26px rgba(34,211,238,.35)}
+html[data-ymai-theme="cockpit"] .brand-tagline{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:clamp(.72rem,2.8vw,.92rem);color:var(--amber);text-shadow:0 0 8px rgba(255,176,32,.5)}
+html[data-ymai-theme="cockpit"] .site-nav{position:relative;padding-top:16px}
+html[data-ymai-theme="cockpit"] .site-nav:before{content:"SYS OK";position:absolute;top:-2px;right:6px;padding:0 10px 0 20px;font:11px/1.6 var(--mono);letter-spacing:.18em;color:var(--green);background:radial-gradient(circle at 8px 50%,var(--green) 0 3px,rgba(74,222,128,0) 4px);animation:ck-blink 2.4s steps(1,end) infinite}
+html[data-ymai-theme="cockpit"] .site-nav ul{gap:0}
+html[data-ymai-theme="cockpit"] .site-nav li{margin:3px}
+html[data-ymai-theme="cockpit"] .site-nav a{border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);background:#0a1c25;border:1px solid var(--line);color:#b9f1fb;font-family:var(--mono);font-size:1rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px}
+html[data-ymai-theme="cockpit"] .site-nav a:hover,html[data-ymai-theme="cockpit"] .site-nav a:focus{border-color:var(--accent);color:#fff;background:#0f2c39;box-shadow:inset 0 -2px 0 var(--accent)}
+html[data-ymai-theme="cockpit"] .status-msg{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0;color:var(--muted);font-family:var(--mono)}
+html[data-ymai-theme="cockpit"] .post-card,html[data-ymai-theme="cockpit"] .post-full,html[data-ymai-theme="cockpit"] .extras .widget{position:relative;background:linear-gradient(180deg,rgba(10,28,37,.96),rgba(5,15,20,.96));border:1px solid var(--line);border-radius:0;box-shadow:inset 0 0 24px rgba(34,211,238,.07),0 0 14px rgba(34,211,238,.14);padding-top:30px}
+html[data-ymai-theme="cockpit"] .post-card{background:linear-gradient(180deg,rgba(10,28,37,.96),rgba(5,15,20,.96)) padding-box}
+html[data-ymai-theme="cockpit"] .post-card:before,html[data-ymai-theme="cockpit"] .post-full:before,html[data-ymai-theme="cockpit"] .site-footer:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(var(--accent),var(--accent)) left top/22px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) left top/2px 22px no-repeat,linear-gradient(var(--accent),var(--accent)) right top/22px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) right top/2px 22px no-repeat,linear-gradient(var(--accent),var(--accent)) left bottom/22px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) left bottom/2px 22px no-repeat,linear-gradient(var(--accent),var(--accent)) right bottom/22px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) right bottom/2px 22px no-repeat;opacity:.95}
+html[data-ymai-theme="cockpit"] .post-card:after,html[data-ymai-theme="cockpit"] .post-full:after{content:"";position:absolute;top:14px;right:16px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:-16px 0 0 var(--amber),-32px 0 0 var(--accent),0 0 8px var(--green);animation:ck-blink 3.2s steps(1,end) infinite}
+html[data-ymai-theme="cockpit"] .post-full{padding:32px 22px 20px}
+html[data-ymai-theme="cockpit"] .post-card .post-title,html[data-ymai-theme="cockpit"] .post-full .post-title{font-family:var(--head);font-weight:800;letter-spacing:.04em;color:#d9f8ff;font-size:1.15rem;line-height:1.45}
+html[data-ymai-theme="cockpit"] .post-full .post-title{font-size:clamp(1.3rem,4.4vw,2rem)}
+html[data-ymai-theme="cockpit"] .post-card .post-title a{color:#d9f8ff}
+html[data-ymai-theme="cockpit"] .post-card .post-title a:hover{color:var(--accent)}
+html[data-ymai-theme="cockpit"] .post-meta{font-family:var(--mono);color:var(--amber);letter-spacing:.06em;font-size:.95rem}
+html[data-ymai-theme="cockpit"] .post-snippet{color:#b7d5de}
+html[data-ymai-theme="cockpit"] .read-more{border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);background:rgba(34,211,238,.14);border:1px solid var(--accent);color:#a5f3fc!important;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 22px;box-shadow:0 0 12px rgba(34,211,238,.25)}
+html[data-ymai-theme="cockpit"] .read-more:hover{background:rgba(34,211,238,.32);color:#fff!important;box-shadow:0 0 18px rgba(34,211,238,.5)}
+html[data-ymai-theme="cockpit"] .post-body{color:#e2f4f9}
+html[data-ymai-theme="cockpit"] .post-body h2{font-family:var(--head);font-weight:800;letter-spacing:.05em;color:#a5f3fc;border-left:4px solid var(--amber);padding-left:12px;text-shadow:0 0 10px rgba(34,211,238,.4)}
+html[data-ymai-theme="cockpit"] .post-body h3{font-family:var(--head);font-weight:700;letter-spacing:.04em;color:var(--green)}
+html[data-ymai-theme="cockpit"] .post-body a{color:var(--accent)}
+html[data-ymai-theme="cockpit"] .post-body ol>li:before{border-radius:0;background:transparent;border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);box-shadow:0 0 8px rgba(255,176,32,.3)}
+html[data-ymai-theme="cockpit"] .post-body ul li::marker{color:var(--green)}
+html[data-ymai-theme="cockpit"] .post-body blockquote{border-left:4px solid var(--green);background:rgba(10,28,37,.9);color:#cfe9f0;border-radius:0}
+html[data-ymai-theme="cockpit"] .post-body pre,html[data-ymai-theme="cockpit"] .post-body code{background:#04101a;border:1px solid var(--line);border-radius:0;color:#9df5c4;font-family:var(--mono)}
+html[data-ymai-theme="cockpit"] .post-body td,html[data-ymai-theme="cockpit"] .post-body th{border:1px solid var(--line)}
+html[data-ymai-theme="cockpit"] .post-body th{color:var(--amber);font-family:var(--mono)}
+html[data-ymai-theme="cockpit"] .post-body img{border-radius:0;border:1px solid var(--accent);box-shadow:0 0 14px rgba(34,211,238,.3)}
+html[data-ymai-theme="cockpit"] .post-body>p:last-of-type{border-top:1px dashed var(--line);color:var(--muted)}
+html[data-ymai-theme="cockpit"] .post-labels a{border-radius:0;border:1px solid var(--line);color:var(--amber);font-family:var(--mono);background:rgba(5,15,20,.8)}
+html[data-ymai-theme="cockpit"] .post-labels a:hover{border-color:var(--amber);color:#ffd58a}
+html[data-ymai-theme="cockpit"] .blog-pager a{border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);background:#0a1c25;border:1px solid var(--line);color:#b9f1fb;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
+html[data-ymai-theme="cockpit"] .blog-pager a:hover{border-color:var(--accent);color:#fff;box-shadow:inset 0 -2px 0 var(--accent)}
+html[data-ymai-theme="cockpit"] .comments{border-top:1px dashed var(--line);color:var(--text)}
+html[data-ymai-theme="cockpit"] .comments h4{font-family:var(--head);letter-spacing:.06em;color:#a5f3fc}
+html[data-ymai-theme="cockpit"] .comments .comment-footer{color:var(--muted);font-family:var(--mono)}
+html[data-ymai-theme="cockpit"] .comments .comment-actions a,html[data-ymai-theme="cockpit"] .comments .continue a{color:var(--accent)}
+html[data-ymai-theme="cockpit"] .site-footer{position:relative;background:linear-gradient(180deg,rgba(10,28,37,.96),rgba(5,15,20,.96));border:1px solid var(--line);border-radius:0;padding:40px 20px 26px;margin-top:44px;box-shadow:inset 0 0 24px rgba(34,211,238,.07),0 0 14px rgba(34,211,238,.14);color:#b7d5de;font-family:var(--mono)}
+html[data-ymai-theme="cockpit"] .site-footer a{color:var(--accent)}
+html[data-ymai-theme="cockpit"] .foot-report img{border-radius:0;border:1px solid var(--line)}
+html[data-ymai-theme="cockpit"] .ym-use-theme a{background:#1b1230;color:#e9defe!important}
+@media (max-width:420px){html[data-ymai-theme="cockpit"] .post-card{padding-left:16px;padding-right:16px}
+html[data-ymai-theme="cockpit"] .post-full{padding:30px 14px 16px}
+html[data-ymai-theme="cockpit"] .site-header{padding-top:38px}
+html[data-ymai-theme="cockpit"] .post-card .post-title{padding-right:44px}
+}
+@media (prefers-reduced-motion:reduce){html[data-ymai-theme="cockpit"] body:before,html[data-ymai-theme="cockpit"] .site-header,html[data-ymai-theme="cockpit"] .site-header:before,html[data-ymai-theme="cockpit"] .post-card:after,html[data-ymai-theme="cockpit"] .post-full:after,html[data-ymai-theme="cockpit"] .site-nav:before{animation:none}
+html[data-ymai-theme="cockpit"] .site-header:before{transform:rotate(40deg)}
+}

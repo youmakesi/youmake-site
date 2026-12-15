@@ -10,7 +10,8 @@
     { id: "parrot", label: "Parrot" },
     { id: "sinfinite", label: "Sinfinite" },
     { id: "retro-pc", label: "Retro PC" },
-    { id: "italian", label: "Italian" }
+    { id: "italian", label: "Italian" },
+    { id: "cockpit", label: "Cockpit" }
   ];
   var script = document.currentScript;
   var BASE = "https://youmake.ai/theme/";
