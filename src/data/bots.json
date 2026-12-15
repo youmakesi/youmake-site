@@ -408,6 +408,33 @@
    "group": "pics",
    "alt": "HD-Art bot cover: golden HD Art sign on an ornate gate against a blue sky",
    "pics": true
+  },
+  {
+   "slug": "text-magician",
+   "title": "Text-Magician",
+   "desc": "Uses Gemini-3.5-Flash to create simplified prompts from text ideas or art uploads.",
+   "href": "https://poe.com/Text-Magician",
+   "group": "home",
+   "alt": "Text-Magician bot cover: wizard in a violet hat conjuring glowing letters",
+   "no_gallery": true
+  },
+  {
+   "slug": "you-make-ai-language",
+   "title": "You-Make-Ai-Language",
+   "desc": "Uses Gemini-3.5-Flash to create // TEXT {JSON} from uploads and translates Perchance AI prompts.",
+   "href": "https://poe.com/You-Make-Ai-Language",
+   "group": "home",
+   "alt": "You-Make-Ai-Language bot cover: glowing blue digital city with the YOU-MAKE //Ai-Language title",
+   "no_gallery": true
+  },
+  {
+   "slug": "ai-coder-thingy",
+   "title": "Ai-Coder-Thingy",
+   "desc": "Uses Gemini-3.5-Flash to generate prompt art text or reverse-describe uploaded files into simplified {JSON}.",
+   "href": "https://poe.com/Ai-Coder-Thingy",
+   "group": "home",
+   "alt": "Ai-Coder-Thingy bot cover: glowing blue holographic hand over a dark digital background with the Ai-Coder-Thingy title",
+   "no_gallery": true
   }
  ],
  "banners": [

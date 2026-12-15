@@ -391,5 +391,15 @@
   "w": 320,
   "h": 320,
   "bytes": 22718
+ },
+ "img/bots/you-make-ai-language.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 31006
+ },
+ "img/bots/ai-coder-thingy.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 13118
  }
 }
