@@ -119,12 +119,30 @@
    "pics": true
   },
   {
+   "slug": "whisper-ai-art",
+   "title": "Whisper-AI-Art",
+   "desc": "Uses FLUX-2-Pro to make enchanting fairytale art.",
+   "href": "https://poe.com/Whisper-AI-Art",
+   "group": "pics",
+   "alt": "Whisper-AI-Art bot cover: woman in a sparkling blue gown holding a glowing Whisper-AI sign in a starry forest",
+   "pics": true
+  },
+  {
    "slug": "pro-pics",
    "title": "Pro-Pics",
    "desc": "This bot now uses FLUX-2-Pro to make Professional Pictures.",
    "href": "https://poe.com/Pro-Pics",
    "group": "featured",
    "alt": "Pro-Pics bot cover: glowing pink diamond badge with the Pro Pics title",
+   "pics": false
+  },
+  {
+   "slug": "painterly-pro",
+   "title": "Painterly-Pro",
+   "desc": "Uses FLUX-2-Pro to make Modern Painterly-style art.",
+   "href": "https://poe.com/Painterly-Pro",
+   "group": "pics",
+   "alt": "Painterly-Pro bot cover: woman in a yellow sweater holding a wooden PAINTERLY sign",
    "pics": true
   },
   {
@@ -134,6 +152,15 @@
    "href": "https://poe.com/Sfumato",
    "group": "featured",
    "alt": "Sfumato bot cover: Renaissance style portrait of a woman with the Sfumato title",
+   "pics": false
+  },
+  {
+   "slug": "everyday-people",
+   "title": "Everyday-People",
+   "desc": "Uses FLUX-2-Flex to make anime forest scenes.",
+   "href": "https://poe.com/Everyday-People",
+   "group": "pics",
+   "alt": "Everyday-People bot cover: two anime figures in a sunlit forest holding an Everyday People sign",
    "pics": true
   },
   {
@@ -143,7 +170,7 @@
    "href": "https://poe.com/Anime-100",
    "group": "featured",
    "alt": "Anime-100 bot cover: cute anime style yellow cat on a beach with the Anime 100 title",
-   "pics": true
+   "pics": false
   },
   {
    "slug": "coloring-book-page",
@@ -206,12 +233,30 @@
    "pics": true
   },
   {
+   "slug": "dystopai",
+   "title": "DystopAi",
+   "desc": "Uses FLUX-2-Pro to make Dystopian futuristic art.",
+   "href": "https://poe.com/DystopAi",
+   "group": "pics",
+   "alt": "DystopAi bot cover: small robot holding a sign reading DystopAi on a rainy neon street",
+   "pics": true
+  },
+  {
    "slug": "stain-glass-pane",
    "title": "Stain-Glass-Pane",
    "desc": "This bot now uses FLUX-2-Dev to make ornate glass artworks.",
    "href": "https://poe.com/Stain-Glass-Pane",
    "group": "featured",
    "alt": "Stain-Glass-Pane bot cover: stained glass window with red roses and the Stain Glass Pane title",
+   "pics": false
+  },
+  {
+   "slug": "anime-gold",
+   "title": "Anime-Gold",
+   "desc": "Uses FLUX-2-Dev to make anime art.",
+   "href": "https://poe.com/Anime-Gold",
+   "group": "pics",
+   "alt": "Anime-Gold bot cover: blonde anime girl holding a wooden Anime Gold sign",
    "pics": true
   },
   {
@@ -221,7 +266,7 @@
    "href": "https://poe.com/Studio-Lighting",
    "group": "featured",
    "alt": "Studio-Lighting bot cover: dark studio backdrop with warm spotlights and the Studio Lighting title",
-   "pics": true
+   "pics": false
   },
   {
    "slug": "ai-makes-art",

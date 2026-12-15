@@ -401,5 +401,30 @@
   "w": 320,
   "h": 320,
   "bytes": 13118
+ },
+ "img/bots/whisper-ai-art.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 17522
+ },
+ "img/bots/painterly-pro.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 16382
+ },
+ "img/bots/everyday-people.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 24820
+ },
+ "img/bots/dystopai.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 15348
+ },
+ "img/bots/anime-gold.webp": {
+  "w": 320,
+  "h": 320,
+  "bytes": 19570
  }
 }
