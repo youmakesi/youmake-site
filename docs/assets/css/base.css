@@ -44,3 +44,6 @@ h2{font-size:1.35rem;margin-top:2rem}
 .play{font-weight:700}
 .report{display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
 .report img{border-radius:12px}
+/* App page: buttons match the banner width, one at each edge, equal size */
+.cta-row-app{justify-content:space-between;flex-wrap:nowrap;max-width:530px;margin-left:auto;margin-right:auto}
+.cta-row-app .btn{flex:1 1 0;max-width:calc(50% - 5px);box-sizing:border-box;text-align:center;display:inline-flex;align-items:center;justify-content:center}

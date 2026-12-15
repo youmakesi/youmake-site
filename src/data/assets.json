@@ -296,5 +296,10 @@
   "w": 320,
   "h": 320,
   "bytes": 21646
+ },
+ "img/app-banner-ocean.webp": {
+  "w": 640,
+  "h": 357,
+  "bytes": 67154
  }
 }
