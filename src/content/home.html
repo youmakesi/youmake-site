@@ -21,15 +21,13 @@
 
   <section aria-labelledby="featured">
     <h2 id="featured">Featured bots</h2>
-    {{cards top-plain}}
-  </section>
-
-  <section aria-labelledby="video">
-    <h2 id="video">Watch</h2>
-    <button class="yt" type="button" data-yt="0Ys-WDEJUW4" aria-label="Play the YouMake AI video on YouTube">
-      {{img src="img/yt-0Ys-WDEJUW4.webp" alt="Video thumbnail for the YouMake AI YouTube short"}}
-      <span class="yt-play" aria-hidden="true"></span>
-    </button>
+    {{cards top-plain}}<!--slot--><li class="bot bot-video">
+      <button class="yt" type="button" data-yt="0Ys-WDEJUW4" aria-label="Play the DroidShane Crazy (Remix) video on YouTube">
+        {{img src="img/yt-0Ys-WDEJUW4.webp" alt="Video thumbnail for the DroidShane Crazy (Remix) YouTube short"}}
+        <span class="yt-play" aria-hidden="true"></span>
+      </button>
+      <span class="bot-text"><h3 class="bot-title">Watch</h3><span class="bot-desc">DroidShane, Crazy (Remix) 🎬</span></span>
+    </li><!--/slot-->
   </section>
 
   <section aria-labelledby="games">

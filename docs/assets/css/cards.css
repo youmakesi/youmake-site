@@ -19,3 +19,4 @@
 .bot.swiping{transition:none}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c1530;border:1px solid var(--accent-2);padding:8px 14px;border-radius:999px;z-index:40}
 .toast button{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer}
+.bot-video .yt{width:100%;border-radius:0}.bot-video .yt img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.bot-video .yt-frame{width:100%;height:auto;aspect-ratio:9/16;border-radius:0}

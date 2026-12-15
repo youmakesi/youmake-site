@@ -107,6 +107,7 @@ def render(p):
     body = load('content', p['content'])
     body = re.sub(r'\{\{img src="([^"]+)" alt="([^"]*)"( eager)?\}\}', lambda m: img(m.group(1), m.group(2), eager=bool(m.group(3))), body)
     body = re.sub(r'\{\{cards ([\w-]+)\}\}', lambda m: cards(m.group(1)), body)
+    body = re.sub(r'</ul><!--slot-->(.*?)<!--/slot-->', r'\1</ul>', body, flags=re.S)
     body = body.replace('{{llms_sections}}', llms_sections())
     doc = (load('partials', 'head.html') + load('partials', 'header.html') + body
            + (load('partials', 'gate.html') if p.get('gate') else '')
