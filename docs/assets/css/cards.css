@@ -30,3 +30,5 @@
 @media (max-width:480px){.argon-row{gap:8px}.argon-name{font-size:.8rem}.argon-level{font-size:.75rem}}
 /* Games: five banners fill full rows on wide screens (3 across, then 2 across) */
 @media (min-width:760px){.banners{grid-template-columns:repeat(6,minmax(0,1fr))}.banners>li{grid-column:span 2}.banners>li:nth-child(n+4){grid-column:span 3}}
+/* Pool cards without a working image keep the square media area */
+.bot-noimg{display:block;width:100%;aspect-ratio:1/1;background:var(--panel)}

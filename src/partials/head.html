@@ -38,6 +38,9 @@
 <script src="{{root}}assets/js/chat.js?v={{v}}" defer></script>
 <script src="{{root}}assets/js/media.js?v={{v}}" defer></script>
 <script src="{{root}}assets/js/fresh-home.js?v={{v}}" defer></script>
+<script>if(location.pathname==="/"||/\/index\.html$/.test(location.pathname))document.documentElement.classList.add("ym-pool");</script>
+<style>.ym-pool section[aria-labelledby="featured"] ul.bots{visibility:hidden}</style>
+<script src="{{root}}assets/js/pool-home.js?v={{v}}" defer></script>
 {{page_scripts}}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
