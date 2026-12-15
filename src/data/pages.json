@@ -152,5 +152,20 @@
   "desc": "This page does not exist on YouMake AI. Go to the home page or the AI bot mall.",
   "h1": "Page not found",
   "jsonld": []
+ },
+ {
+  "key": "site-map",
+  "out": "p/site-map.html",
+  "path": "/p/site-map.html",
+  "depth": 1,
+  "content": "site-map.html",
+  "og_type": "website",
+  "robots": "index,follow",
+  "title": "Site Map | YouMake AI",
+  "desc": "A human-readable site map of youmake.ai: home, the app, Pics, Retro AIrcade, guides, the Bot Mall, themes, policy pages and links across the YouMake network.",
+  "h1": "Site Map",
+  "jsonld": [
+   "webpage"
+  ]
  }
 ]

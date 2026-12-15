@@ -116,6 +116,65 @@ def jsonld(p):
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
 
 
+
+def site_map():
+    """Human-readable site map: grouped <details> sections built from the page data, so new guides appear automatically."""
+    by_key = {p['key']: p for p in pages}
+
+    def rel(path):
+        path = path[1:] if path.startswith('/') else path
+        if path.endswith('/index.html'):
+            path = path[:-len('index.html')]
+        elif path.endswith('.html'):
+            path = path[:-len('.html')]
+        return '{{root}}' + path
+
+    def li(href, label, ext=False, note=''):
+        attrs = ' target="_blank" rel="noopener"' if ext else ''
+        return '<li><a href="%s"%s>%s</a>%s</li>' % (esc(href) if not href.startswith('{{') else href, attrs, esc(label), note)
+
+    def section(title, items, open_=False):
+        return ('  <details class="sm-group"%s>\n    <summary>%s <span class="sm-count">(%d)</span></summary>\n'
+                '    <ul class="link-list">\n      %s\n    </ul>\n  </details>\n') % (
+            ' open' if open_ else '', esc(title), len(items), '\n      '.join(items))
+
+    def page_li(key, label=None):
+        p = by_key[key]
+        return li(rel(p['path']), label or p['h1'])
+
+    out = ['<div class="site-map-groups">']
+    out.append(section('Home', [page_li('home', 'YouMake AI Home')], True))
+    out.append(section('App', [page_li('app', 'YouMake AI for Android')]))
+    out.append(section('Pics', [page_li('pics', 'YouMake AI Pics: AI Art Gallery')]))
+    out.append(section('Retro AIrcade', [li('{{root}}games/', 'Retro AIrcade: Tic-Tac-Toe, Dots and Boxes, Connect the Dots')]))
+    out.append(section('Guides', [li(rel(p['path']), p['h1']) for p in pages if p['key'].startswith('guide-')]))
+    out.append(section('Bot Mall', [page_li('post', 'AI Bot Mall: Art, Music, Code and Game Helper Bots')]))
+    themes = [('ymai-blog', 'YMAI Blog Theme'), ('parrot', 'Parrot Theme'), ('sinfinite', 'Sinfinite Theme'),
+              ('retro-pc', 'Retro PC Theme'), ('italian', 'Italian Theme'), ('cockpit', 'Spaceship Cockpit Theme')]
+    out.append(section('Themes', [li('{{root}}theme/', 'YouMake AI Themes gallery')] +
+                       [li('{{root}}theme/#' + a, n) for a, n in themes]))
+    p_keys = ['app', 'pics', 'feeds', 'llms', 'privacy', 'terms', 'affiliate', 'site-map']
+    p_items = [page_li(k) for k in p_keys if k in by_key]
+    p_items += [li(rel(p['path']), p['h1']) for p in pages
+                if p['path'].startswith('/p/') and p['key'] not in p_keys]
+    out.append(section('Site pages', p_items))
+    out.append(section('Blog', [li('https://ymai-app.blogspot.com/', 'YouMake AI Blog (Blogger)', True)]))
+    out.append(section('Elsewhere in the YouMake network', [
+        li(site['play_url'], 'YouMake AI app on Google Play', True),
+        li('https://ymai-app.blogspot.com/', 'YouMake AI Blog (Blogger)', True),
+        li('https://poe.com/youmakeai', 'YouMake AI on Poe', True),
+        li('https://poe.com/Future-HTML', 'Future-HTML Coder Assistant on Poe', True),
+        li(site['report_url'], 'Report content or a safety concern', True),
+        li('https://poe.com/pages/privacy', 'Poe Privacy', True),
+        li('https://facebook.com/policies_center/', 'Meta TOS', True),
+        li('https://openai.com/policies/terms-of-use/', 'OpenAI TOS', True),
+        li('https://stability.ai/tos-api-ds', 'Stability AI TOS', True),
+        li('https://bfl.ai/legal/terms-of-service', 'BFL/Flux TOS', True),
+    ]))
+    out.append('</div>\n')
+    return ''.join(out)
+
+
 def render(p):
     root = '' if p['depth'] == 0 else '../' * max(p['depth'], 0)
     base_tag = ''
@@ -137,6 +196,8 @@ def render(p):
     body = re.sub(r'\{\{items ([\w -]+)\}\}', lambda m: items(m.group(1)), body)
     body = re.sub(r'</ul><!--slot-->(.*?)<!--/slot-->', r'\1</ul>', body, flags=re.S)
     body = body.replace('{{llms_sections}}', llms_sections())
+    if '{{site_map}}' in body:
+        body = body.replace('{{site_map}}', site_map())
     doc = (load('partials', 'head.html') + load('partials', 'header.html') + body
            + (load('partials', 'gate.html') if p.get('gate') else '')
            + load('partials', 'chat.html') + load('partials', 'footer.html') + load('partials', 'end.html'))

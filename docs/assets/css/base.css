@@ -51,3 +51,10 @@ h2{font-size:1.35rem;margin-top:2rem}
 .cta-row-app .play-badge{display:block;flex:0 0 auto;line-height:0;margin-left:calc(48px * 250 / 168 * -41 / 250)}
 .cta-row-app .play-badge img{display:block;width:auto;height:calc(48px * 250 / 168);max-width:none}
 .trademark{font-size:.78rem}
+.site-map-groups{margin:18px 0}
+.sm-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0}
+.sm-group summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:1.05rem;list-style-position:inside}
+.sm-group summary:hover{color:var(--accent)}
+.sm-group .sm-count{color:var(--muted);font-weight:400;font-size:.9rem}
+.sm-group .link-list{margin:0;padding:0 16px 12px 40px}
+.sm-group[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
