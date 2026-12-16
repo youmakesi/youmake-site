@@ -1,6 +1,7 @@
 /* YouMake AI Blogger theme switcher. CC BY-SA 4.0, YouMake AI (youmake.si).
    Adds thin pill buttons to #ymai-theme-switcher. A click sets html[data-ymai-theme], lazy-loads
-   /theme/<folder>/skin.css and remembers the choice in localStorage. Original clears it. No reload.
+   /theme/<folder>/skin.css and remembers the choice in localStorage. Original is stored as "original". No reload.
+   On ymai-app.blogspot.com a visitor with no saved choice gets Retro PC.
    A "Refresh list" button sits on the same row, right-justified. It loads a fresh copy of this script with a
    cache-busting ?v= (this file is cached for 4 hours) so new themes show up right away.
    Optional: data-target="#some-iframe" on the container previews the choice inside a same-origin iframe
@@ -28,9 +29,18 @@
   var NOTE = window.__ymaiSwitcherNote;
   try { delete window.__ymaiSwitcherBust; delete window.__ymaiSwitcherNote; } catch (e) { window.__ymaiSwitcherBust = ""; window.__ymaiSwitcherNote = undefined; }
 
+  // ymai-app.blogspot.com shows Retro PC when the visitor has not picked a theme. Elsewhere (the theme gallery) the
+  // default stays Original. Picking Original stores "original" so that choice is kept over the default.
+  var FALLBACK = "";
+  try { if (/(^|\.)ymai-app\.blogspot\.com$/i.test(location.hostname)) FALLBACK = "retro-pc"; } catch (e) {}
   function valid(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id && id) return true; return false; }
-  function saved() { try { var v = localStorage.getItem(KEY) || ""; return valid(v) ? v : ""; } catch (e) { return ""; } }
-  function save(id) { try { if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch (e) {} }
+  function saved() {
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch (e) { v = null; }
+    if (v === "original") return "";
+    return valid(v) ? v : FALLBACK;
+  }
+  function save(id) { try { localStorage.setItem(KEY, id || "original"); } catch (e) {} }
 
   function loadSkin(doc, id) {
     var lid = "ymai-skin-" + id, old = doc.getElementById(lid);
