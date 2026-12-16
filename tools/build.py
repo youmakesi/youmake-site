@@ -158,10 +158,10 @@ def site_map():
     p_items += [li(rel(p['path']), p['h1']) for p in pages
                 if p['path'].startswith('/p/') and p['key'] not in p_keys]
     out.append(section('Site pages', p_items))
-    out.append(section('Blog', [li('https://blogs.youmake.ai/', 'YouMake AI Blog (Blogger)', True)]))
+    out.append(section('Blog', [li('http://blogs.youmake.ai/', 'YouMake AI Blog (Blogger)', True)]))
     out.append(section('Elsewhere in the YouMake network', [
         li(site['play_url'], 'YouMake AI app on Google Play', True),
-        li('https://blogs.youmake.ai/', 'YouMake AI Blog (Blogger)', True),
+        li('http://blogs.youmake.ai/', 'YouMake AI Blog (Blogger)', True),
         li('https://poe.com/youmakeai', 'YouMake AI on Poe', True),
         li('https://poe.com/Future-HTML', 'Future-HTML Coder Assistant on Poe', True),
         li(site['report_url'], 'Report content or a safety concern', True),
