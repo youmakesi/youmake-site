@@ -32,7 +32,7 @@
   // ymai-app.blogspot.com shows Retro PC when the visitor has not picked a theme. Elsewhere (the theme gallery) the
   // default stays Original. Picking Original stores "original" so that choice is kept over the default.
   var FALLBACK = "";
-  try { if (/(^|\.)ymai-app\.blogspot\.com$/i.test(location.hostname)) FALLBACK = "retro-pc"; } catch (e) {}
+  try { if (/(^|\.)(ymai-app\.blogspot\.com|blogs\.youmake\.ai)$/i.test(location.hostname)) FALLBACK = "retro-pc"; } catch (e) {}
   function valid(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id && id) return true; return false; }
   function saved() {
     var v = null;

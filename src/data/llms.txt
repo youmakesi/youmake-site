@@ -16,7 +16,7 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 ## Guides
 
 {{guides_llms}}
-- [YouMake AI Blog](https://ymai-app.blogspot.com/): The YouMake AI blog on Blogger, with articles about AI pictures, video, music, games and tools.
+- [YouMake AI Blog](https://blogs.youmake.ai/): The YouMake AI blog on Blogger, with articles about AI pictures, video, music, games and tools.
 
 ## Poe Bots
 
