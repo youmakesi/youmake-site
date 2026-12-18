@@ -58,3 +58,18 @@ h2{font-size:1.35rem;margin-top:2rem}
 .sm-group .sm-count{color:var(--muted);font-weight:400;font-size:.9rem}
 .sm-group .link-list{margin:0;padding:0 16px 12px 40px}
 .sm-group[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+
+/* PWA installer button (hidden by default; shown on eligible browsers) */
+.pwa-wrap{position:relative;display:inline-flex;align-items:center;margin-left:auto}
+.pwa-wrap[hidden],.pwa-ios-tip[hidden]{display:none!important}
+.pwa-btn{display:inline-flex;align-items:center;gap:4px;background:transparent;border:0;padding:4px 2px;cursor:pointer;color:#39d353;font:900 1.05rem/1 var(--font);letter-spacing:.04em;white-space:nowrap}
+.pwa-btn:hover,.pwa-btn:focus-visible{opacity:.88;outline:2px solid #39d353;outline-offset:3px;border-radius:6px}
+.pwa-label{color:#39d353;font-weight:900}
+.pwa-pin{display:block;width:18px;height:22px;flex:0 0 auto}
+.pwa-ios-tip{position:absolute;right:0;top:calc(100% + 8px);z-index:200;width:240px;max-width:calc(100vw - 32px);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 30px 10px 12px;color:var(--text);font-size:.86rem;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.65)}
+.pwa-ios-close{position:absolute;top:4px;right:6px;background:transparent;border:0;color:var(--muted);font-size:1.1rem;line-height:1;padding:4px;cursor:pointer}
+.pwa-ios-close:hover{color:var(--text)}
+@media (max-width:720px){
+  .site-header .nav{order:3;flex:1 0 100%}
+  .site-header .pwa-wrap{order:2}
+}

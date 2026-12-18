@@ -31,7 +31,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="YouMake AI" href="../atom.xml">
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
-<link rel="stylesheet" href="../assets/css/base.css?v=20261214u">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261218a">
 <link rel="stylesheet" href="../assets/css/cards.css?v=20261214u">
 <link rel="stylesheet" href="../assets/css/widgets.css?v=20261214u">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://youmake.ai/#organization","name":"YouMake AI","alternateName":["YouMake.si","CrumpleNews dba YouMake AI"],"url":"https://youmake.ai/","logo":{"@type":"ImageObject","url":"https://youmake.ai/assets/icons/icon-512.png","width":512,"height":512},"foundingDate":"2023","founder":{"@id":"https://youmake.ai/#founder"},"sameAs":["https://x.com/youmakeai","https://poe.com/youmakeai","https://app.youmake.si/","https://play.google.com/store/apps/details?id=ai.youmake.app66265","https://www.quora.com/profile/YouMake-AI-Super-Intelligence","https://github.com/youmakesi"]},{"@type":"Person","@id":"https://youmake.ai/#founder","name":"Shane Alan Kanode","jobTitle":"Founder","worksFor":{"@id":"https://youmake.ai/#organization"},"sameAs":["https://github.com/youmakesi"]},{"@type":"WebSite","@id":"https://youmake.ai/#website","url":"https://youmake.ai/","name":"YouMake AI","description":"Vibe coding platform and AI bot mall for building websites, apps, art, music and games.","publisher":{"@id":"https://youmake.ai/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://youmake.ai/p/affiliate#webpage","url":"https://youmake.ai/p/affiliate","name":"YouMake AI Affiliate Page","description":"Affiliate and partner information for YouMake AI. Details are not published yet; this page is a placeholder until they are added.","isPartOf":{"@id":"https://youmake.ai/#website"},"inLanguage":"en"}]}</script>
@@ -42,6 +42,7 @@
 <script>if(location.pathname==="/"||/\/index\.html$/.test(location.pathname))document.documentElement.classList.add("ym-pool");</script>
 <style>.ym-pool section[aria-labelledby="featured"] ul.bots{visibility:hidden}</style>
 <script src="../assets/js/pool-home.js?v=20261214u" defer></script>
+<script src="../assets/js/pwa.js?v=20261218a" data-root="../" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,6 +56,20 @@
     <a href=".././#guides">Guides</a>
     <a href="http://blogs.youmake.ai/" target="_blank" rel="noopener">Blog</a>
   </nav>
+  <div class="pwa-wrap" id="ym-pwa-wrap" hidden>
+    <button type="button" class="pwa-btn" id="ym-pwa-install" aria-label="Install YouMake AI app" title="Install YouMake AI">
+      <span class="pwa-label">PWA</span>
+      <svg class="pwa-pin" width="18" height="22" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+        <path d="M12 16v10" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="12" cy="8.5" r="7" fill="#ef4444"/>
+        <circle cx="9.8" cy="6.2" r="2.2" fill="#fca5a5" opacity="0.8"/>
+      </svg>
+    </button>
+    <div class="pwa-ios-tip" id="ym-pwa-ios-tip" role="status" aria-live="polite" hidden>
+      <span class="pwa-ios-text">To install: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</span>
+      <button type="button" class="pwa-ios-close" id="ym-pwa-ios-close" aria-label="Dismiss install hint">&times;</button>
+    </div>
+  </div>
 </header>
 <main id="main" class="wrap narrow">
   <h1>YouMake AI Affiliate Page</h1>
