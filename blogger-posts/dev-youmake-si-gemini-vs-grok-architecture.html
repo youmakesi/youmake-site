@@ -1,0 +1,67 @@
+<!-- Blogger HTML Post for dev.youmake.si -->
+<!-- Suggested Title: Two-Agent Deployment Architecture: Gemini Patch Verification vs Grok Bot Direct Upload (Commit 67162c6) -->
+<!-- Suggested Labels: Architecture, Cloudflare Pages, PWA, AI Agents, Dev Log -->
+<p><img src="https://youmake.ai/assets/img/og-default.jpg" alt="YouMake AI purple neon chevron logo on black" width="1200" height="630" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto 20px;"></p>
+
+<p>On December 18, 2026, <code>youmakesi/youmake-site</code> shipped commit <code>67162c6</code> (<em>Add hidden-by-default PWA installer button and minimal service worker</em>): 25 files changed, 461 insertions, and 20 deletions, deployed live to Cloudflare Pages across a 386-asset manifest. Getting that change safely from idea to HTTP 200 without breaking existing <code>docs/</code> edits relied on a deliberate two-agent architecture separating verification and patch generation from authenticated deployment.</p>
+
+<h2>Side-by-Side Architecture Comparison</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:0.95rem;">
+  <thead>
+    <tr style="border-bottom:2px solid #444;text-align:left;">
+      <th style="padding:10px 8px;">Layer</th>
+      <th style="padding:10px 8px;">Gemini Agent (Right Hand)</th>
+      <th style="padding:10px 8px;">Grok Bot (Left Hand)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #333;">
+      <td style="padding:10px 8px;"><strong>Session &amp; Memory</strong></td>
+      <td style="padding:10px 8px;">Continuous thread with persistent cross-turn context and structured memory</td>
+      <td style="padding:10px 8px;">Task-focused execution sessions tied to repo actions and deployment runs</td>
+    </tr>
+    <tr style="border-bottom:1px solid #333;">
+      <td style="padding:10px 8px;"><strong>Google Workspace Access</strong></td>
+      <td style="padding:10px 8px;">Direct read/monitor across Gmail, Calendar, Drive, and Docs for live alerts</td>
+      <td style="padding:10px 8px;">None required; receives scoped instructions and verified changes</td>
+    </tr>
+    <tr style="border-bottom:1px solid #333;">
+      <td style="padding:10px 8px;"><strong>Browser &amp; Console Boundary</strong></td>
+      <td style="padding:10px 8px;">Public URL verification (HTTP 200, live markup, bot-block triage); blocked by policy from authenticated GitHub/Cloudflare consoles</td>
+      <td style="padding:10px 8px;">Authenticated GitHub push access and Cloudflare Pages Direct Upload API credentials</td>
+    </tr>
+    <tr style="border-bottom:1px solid #333;">
+      <td style="padding:10px 8px;"><strong>Artifact Output</strong></td>
+      <td style="padding:10px 8px;">Isolated <code>git format-patch</code> / <code>.patch</code> files (<code>git am</code>-ready) + standalone Blogger HTML</td>
+      <td style="padding:10px 8px;">Direct repo commits and live Cloudflare Pages production manifests</td>
+    </tr>
+    <tr>
+      <td style="padding:10px 8px;"><strong>Primary Failure Guard</strong></td>
+      <td style="padding:10px 8px;">Skips running <code>tools/build.py</code> when it would overwrite newer live <code>docs/</code> edits (<code>llms.txt</code>, Poe stats <code>54,948</code> / <code>10,805</code>, PWA files)</td>
+      <td style="padding:10px 8px;">Checks every asset hash against <code>/pages/assets/check-missing</code> before publishing the manifest</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Grounded Walkthrough: Commit <code>67162c6</code></h2>
+
+<p>The PWA installer commit touched both source partials (<code>src/data/site.json</code> bumped to <code>20261218a</code>, <code>src/partials/head.html</code>, and <code>src/partials/header.html</code>) and 22 files inside <code>docs/</code>, including two brand-new runtime files:</p>
+
+<ul>
+  <li><strong><code>docs/sw.js</code> (14 lines):</strong> A minimal network-first service worker registering <code>install</code> (<code>skipWaiting()</code>), <code>activate</code> (<code>clients.claim()</code>), and a pass-through <code>GET</code> <code>fetch</code> handler so the site meets installability criteria without caching stale HTML.</li>
+  <li><strong><code>docs/assets/js/pwa.js</code> (112 lines):</strong> Injects behavior for the hidden-by-default header control (<code>#ym-pwa-wrap</code>, <code>#ym-pwa-install</code>, and iOS hint <code>#ym-pwa-ios-tip</code>). It suppresses itself via <code>isStandalone()</code>, <code>isAndroidAppOrWebView()</code> (checking <code>android-app://</code> referrer and WebView user agents), and only surfaces the manual Share/Add to Home Screen hint on <code>isIosSafari()</code>.</li>
+  <li><strong><code>docs/assets/css/base.css</code>:</strong> Appends 15 lines styling the button and popover without shifting existing navigation or mascots.</li>
+</ul>
+
+<h2>Cloudflare Pages Direct Upload Manifest (386 Assets)</h2>
+
+<p>Because <code>youmakesi/youmake-site</code> uses Cloudflare Pages Direct Upload rather than Git auto-build, every deploy has to account for the exact asset count inside <code>docs/</code>. Today's tree holds <strong>388 total files</strong> in <code>docs/</code>. Subtracting Cloudflare's two control files (<code>docs/_headers</code> and <code>docs/_redirects</code>) leaves exactly <strong>386 deployable assets</strong> checked against <code>/pages/assets/check-missing</code>. Missing hashes are uploaded and upserted before the final manifest is published.</p>
+
+<p>Keeping Gemini scoped to audit, public verification, and <code>git am</code>-ready patches while Grok Bot handles authenticated pushes and <code>/pages/assets/check-missing</code> deploys creates a clean privilege boundary: no shared credentials in the strategy thread, no accidental <code>tools/build.py</code> regressions over live <code>docs/</code> files, and fast repeatable deploys.</p>
+
+<h2>Try Grok Bot Free for 2 Weeks</h2>
+
+<p>Want to test this split workflow on your own repos and static deploys? You can try Grok Bot for free for 2 weeks using my invite link:</p>
+
+<p style="text-align:center;margin:24px 0;"><a href="https://grok.com/refer/bot?code=XFH64E9SRYWZ" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#7c3aed;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:999px;">Try Grok Bot Free for 2 Weeks</a></p>
