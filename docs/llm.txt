@@ -21,7 +21,8 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 - [How Can I Make AI Music and Games?](https://youmake.ai/make-ai-music-and-games): Make AI music and games: write lyrics with a songwriting bot, build tracks in a browser studio, play text adventures and build a game without coding.
 - [How Do I Turn a Picture into an AI Video?](https://youmake.ai/picture-to-ai-video): Turn a still picture into an AI video: pick a clean starting frame, describe camera and subject motion separately, and keep the face and art style stable.
 - [How Do I Write Better Prompts for AI Art and Video?](https://youmake.ai/better-ai-prompts): Write better AI art and video prompts with a repeatable structure: subject, environment, lighting, lens, framing, style and camera movement.
-- [YouMake AI Blog](http://blogs.youmake.ai/): The YouMake AI blog on Blogger, with articles about AI pictures, video, music, games and tools.
+- [YouMake AI Blog](https://blogs.youmake.ai/): The YouMake AI blog on Blogger, with articles about AI pictures, video, music, games and tools.
+- [YouMake AI Developers Blog](https://dev.youmake.si/): Technical build logs and architecture writeups for YouMake AI apps and games.
 
 ## Poe Bots
 
@@ -46,6 +47,9 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 
 ## Perchance Tools and Games
 
+- [Retro AIrcade](https://youmake.ai/games/): Playable directory of free browser games and creative tools from YouMake AI.
+- [The Dollz Realm](https://perchance.org/dollz-realm): Revival of Shane's 2000 pixel doll maker with modern touch drag and drop and family safe AI styling.
+- [California Path](https://perchance.org/california-path): Oregon Trail style pioneer survival game starting in West Virginia's Kanawha Valley with horses, AI milestone scenes, and Wikipedia lookup.
 - [Sinfinite](https://perchance.org/sinfinite): Browser DAW and doll mascot studio with lip sync, stop motion, and playlists by DroidShane.
 - [Parrot Mode](https://perchance.org/parrot-mode): Static image voice chat that speaks replies and lets you download them.
 - [You Make AI Story](https://perchance.org/you-make-ai-story): Interactive story where you step in as a character and co-write with an AI storyteller.
@@ -59,6 +63,8 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 - [Parrot Mode on GitHub Pages](https://youmakesi.github.io/parrot-mode/): Hosted spin-off of Sinfinite and Anime Gold SI.
 - [Padded Art Injection on GitHub Pages](https://youmakesi.github.io/padded-art-injection/): Case study on Flux dual encoder attention isolation and latent seam mixing.
 - [Flux Attention Isolation](https://youmakesi.github.io/flux-attention-isolation/): Empirical tokenizer buffer utility and case study for Flux.1.
+- [The Dollz Realm on GitHub Pages](https://youmakesi.github.io/dollz-realm/): Hosted build of The Dollz Realm pixel doll maker and dap.js engine.
+- [California Path on GitHub Pages](https://youmakesi.github.io/california-path/): Hosted build of the California Path frontier survival game.
 - [youmake-site](https://github.com/youmakesi/youmake-site): Source code of the static youmake.ai website.
 
 ## DroidShane Music
@@ -66,6 +72,7 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 - [DroidShane on Spotify](https://open.spotify.com/artist/62P0PtjqQStlYZIOFr9r1v): DroidShane artist page on Spotify with released tracks and albums.
 - [DroidShane on YouTube](https://www.youtube.com/@DroidShane): Music videos and releases from DroidShane, independent lyricist and producer.
 - [DroidShane on Slaps](https://slaps.com/DroidShane): DroidShane artist profile on Slaps, formerly $hane the pAIn.
+- [DroidShane on X](https://x.com/droidshane): Official music and project updates from DroidShane.
 
 ## Feeds and Site Pages
 
