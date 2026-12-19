@@ -75,6 +75,18 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 - [DroidShane on Slaps](https://slaps.com/DroidShane): DroidShane artist profile on Slaps, formerly $hane the pAIn.
 - [DroidShane on X](https://x.com/droidshane): Official music and project updates from DroidShane.
 
+## Guides and Tutorials
+
+- [Right Hand and Left Hand: How I Run a Solo Site From My Phone With Two AI Agents](https://blogs.youmake.ai/2026/12/right-hand-and-left-hand-how-i-run-solo.html): How Shane splits solo YouMake AI workflows across two AI agents from a phone to keep audits, code pushes, and deploys focused.
+- [The Dollz Realm Returns on Retro AIrcade](https://blogs.youmake.ai/2026/12/the-dollz-realm-returns-on-retro-aircade.html): Launch post covering the revival of the 2000 pixel drag and drop doll maker on Retro AIrcade for modern phones.
+- [AI Tape Deck and Brain Library Are Ready to Play](https://blogs.youmake.ai/2026/12/ai-tape-deck-and-brain-library-are.html): Introduction to the retro cassette player where you load AI persona brain tapes such as Left Tenut, Tooken, or Owl-Knowledge to chat.
+- [How Do I Write Better Prompts for AI Art and Video?](https://blogs.youmake.ai/2026/12/how-do-i-write-better-prompts-for-ai.html): Structured guide to writing repeatable AI art and video prompts covering subject, setting, lighting, framing, style, and one camera move.
+- [How Do I Turn a Picture into an AI Video?](https://blogs.youmake.ai/2026/12/how-do-i-turn-picture-into-ai-video.html): Walkthrough for animating a clean still image by prompting gentle movement while keeping the face and art style stable.
+- [How Can I Make AI Music and Games?](https://blogs.youmake.ai/2026/12/how-can-i-make-ai-music-and-games.html): Beginner guide to writing lyrics and arranging AI music tracks or building playable games with AI bots and coding assistants.
+- [How Does AI Work?](https://blogs.youmake.ai/2026/12/how-does-ai-work.html): Plain-language explanation of how AI models learn statistical patterns from example data to generate text, pictures, and other outputs.
+- [How Do I Get an AI Video to Come Out with Lip Syncing?](https://blogs.youmake.ai/2026/12/how-do-i-get-ai-video-to-come-out-with.html): Practical guide to preparing clear voice audio and a visible mouth so audio-driven AI video tools produce cleaner lip syncing.
+- [How Can I Make AI Pictures for Free?](https://blogs.youmake.ai/2026/12/how-can-i-make-ai-pictures-for-free.html): Starter guide to creating free AI pictures with image bots on Poe while navigating daily or monthly generation limits.
+
 ## Feeds and Site Pages
 
 - [Atom Site Feed](https://youmake.ai/atom.xml): Atom syndication feed of site updates.
