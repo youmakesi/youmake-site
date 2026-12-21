@@ -149,20 +149,52 @@ function registrableDomain(hostname) {
   return lastTwo;
 }
 
+// rdap.org sits behind Cloudflare bot protection that intermittently answers
+// Cloudflare Workers subrequests with 403, so the authoritative registry is
+// resolved from the IANA bootstrap file first; rdap.org is only a fallback.
+let rdapBootstrapCache = null;
+async function rdapBaseForTld(tld, signal) {
+  if (!rdapBootstrapCache || Date.now() - rdapBootstrapCache.at > 24 * 3600 * 1000) {
+    try {
+      const r = await fetch("https://data.iana.org/rdap/dns.json", { signal, headers: { "Accept": "application/json", "User-Agent": "YouMakeChecker/1.0 (+https://youmake.ai)" } });
+      if (r.ok) {
+        const data = JSON.parse(await readCapped(r, 512 * 1024));
+        const map = {};
+        for (const [tlds, urls] of (data.services || [])) for (const t of tlds) if (urls && urls.length) map[String(t).toLowerCase()] = urls.find((u) => /^https:/i.test(u)) || urls[0];
+        rdapBootstrapCache = { at: Date.now(), map };
+      } else { try { await r.body?.cancel(); } catch { /* ignore */ } }
+    } catch { /* fall through to rdap.org */ }
+  }
+  return rdapBootstrapCache ? rdapBootstrapCache.map[tld] || null : null;
+}
+
+async function rdapLookup(url, signal) {
+  const res = await fetch(url, {
+    headers: { "Accept": "application/rdap+json", "User-Agent": "YouMakeChecker/1.0 (+https://youmake.ai)" },
+    redirect: "follow",
+    signal,
+  });
+  if (!res.ok) { try { await res.body?.cancel(); } catch { /* ignore */ } return null; }
+  return JSON.parse(await readCapped(res, 256 * 1024));
+}
+
 async function getDomainAge(hostname) {
   const rootDomain = registrableDomain(hostname);
   if (!rootDomain) return null;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), RDAP_TIMEOUT_MS);
   try {
-    const res = await fetch("https://rdap.org/domain/" + encodeURIComponent(rootDomain), {
-      headers: { "Accept": "application/rdap+json", "User-Agent": "YouMakeChecker/1.0 (+https://youmake.ai)" },
-      redirect: "follow",
-      signal: ctrl.signal,
-    });
-    if (!res.ok) { try { await res.body?.cancel(); } catch { /* ignore */ } return null; }
-    const data = JSON.parse(await readCapped(res, 256 * 1024));
-    const events = Array.isArray(data && data.events) ? data.events : [];
+    const tld = rootDomain.split(".").pop();
+    let data = null;
+    const base = await rdapBaseForTld(tld, ctrl.signal);
+    if (base) {
+      try { data = await rdapLookup(base.replace(/\/+$/, "") + "/domain/" + encodeURIComponent(rootDomain), ctrl.signal); } catch { data = null; }
+    }
+    if (!data && !ctrl.signal.aborted) {
+      try { data = await rdapLookup("https://rdap.org/domain/" + encodeURIComponent(rootDomain), ctrl.signal); } catch { data = null; }
+    }
+    if (!data) return null;
+    const events = Array.isArray(data.events) ? data.events : [];
     let ev = null;
     for (const action of ["registration", "registered", "created"]) {
       ev = events.find((e) => e && String(e.eventAction || "").toLowerCase() === action && e.eventDate);
