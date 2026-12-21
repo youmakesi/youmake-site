@@ -10,7 +10,7 @@
   window.__ymBridgeBooted = true;
 
   var VERSION = "20261221a";
-  var CHECKER_VERSION = "20261221e";
+  var CHECKER_VERSION = "20261221f";
   var self = document.currentScript;
   var BASE = "https://youmake.ai";
   try {

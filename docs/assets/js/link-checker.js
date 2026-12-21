@@ -223,7 +223,51 @@
       return new TextDecoder("utf-8").decode(bytes);
     } catch { return ""; }
   }
+  // Outside Perchance (no root.superFetch), the browser cannot read other
+  // sites' pages because of CORS. The youmake.ai Pages Function
+  // /api/check-fetch reads public http(s) pages server-side and returns
+  // JSON { ok, status, finalUrl, contentType, text }.
+  function checkFetchProxyBase() {
+    try {
+      const h = location.hostname.toLowerCase();
+      if (h === "youmake.ai" || h === "www.youmake.ai" || h === "youmake-site-git.pages.dev" || h.endsWith(".youmake-site-git.pages.dev")) return "/api/check-fetch";
+    } catch { /* fall through */ }
+    return "https://youmake.ai/api/check-fetch";
+  }
+  function hasSuperFetch() { return !!(window.root && typeof root.superFetch === "function"); }
+  function isCrossOriginUrl(url) {
+    try { return new URL(url, location.href).origin !== location.origin; } catch { return false; }
+  }
+  async function fetchViaCheckProxy(url, timeoutMs) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs || 12000);
+    try {
+      const r = await fetch(checkFetchProxyBase() + "?url=" + encodeURIComponent(url), { signal: ctrl.signal, credentials: "omit", cache: "no-store" });
+      let data = null;
+      try { data = JSON.parse(await r.text()); } catch { data = null; }
+      if (!data || typeof data !== "object") return { ok: false, status: 0, text: "", finalUrl: url, error: "Proxy returned no JSON (HTTP " + r.status + ")" };
+      return {
+        ok: !!data.ok, status: Number(data.status) || 0, text: typeof data.text === "string" ? data.text : "",
+        finalUrl: data.finalUrl || url, contentType: data.contentType || "", binary: !!data.binary,
+        proxyStatus: r.status, error: data.error ? String(data.error) : undefined,
+      };
+    } catch (e) {
+      return { ok: false, status: 0, text: "", finalUrl: url, error: String(e && e.message || e) };
+    } finally { clearTimeout(timer); }
+  }
+
   async function fetchTextViaSuper(url, timeoutMs) {
+    const direct = await fetchTextDirect(url, timeoutMs);
+    // No Perchance superFetch and the browser could not read it (status 0 =
+    // CORS/network failure): read it through the youmake.ai server proxy.
+    if (!hasSuperFetch() && direct.status === 0 && isCrossOriginUrl(url)) {
+      const proxied = await fetchViaCheckProxy(url, 12000);
+      if (proxied.proxyStatus && proxied.proxyStatus < 500 && !(proxied.proxyStatus === 403 && /^Blocked:/.test(proxied.error || ""))) return proxied;
+      if (proxied.status !== 0 || proxied.text) return proxied;
+    }
+    return direct;
+  }
+  async function fetchTextDirect(url, timeoutMs) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs || 25000);
     try {
@@ -520,6 +564,12 @@
       } catch (e) {
         last = { ok: false, status: 0, text: "", error: String(e && e.message || e) };
       } finally { clearTimeout(timer); }
+    }
+    // Outside Perchance, another site's llms.txt is usually unreadable from the
+    // browser (CORS). Fall back to the youmake.ai server proxy.
+    if (!hasSuper && last.status === 0 && isCrossOriginUrl(url)) {
+      const proxied = await fetchViaCheckProxy(url, 10000);
+      if (proxied.proxyStatus) last = { ok: proxied.ok, status: proxied.status, text: proxied.text };
     }
     return last;
   }
