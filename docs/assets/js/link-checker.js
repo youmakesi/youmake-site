@@ -503,12 +503,33 @@
     return base;
   }
 
+  async function fetchLlmsText(url) {
+    const hasSuper = !!(window.root && typeof root.superFetch === "function");
+    const attempts = hasSuper ? [true, false] : [false];
+    let last = { ok: false, status: 0, text: "" };
+    for (const useSuper of attempts) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 9000);
+      try {
+        const fn = useSuper ? root.superFetch : fetch;
+        const r = await fn(url, { signal: ctrl.signal, credentials: "omit" });
+        const text = await r.text();
+        last = { ok: r.ok, status: r.status, text };
+        const t = (text || "").trim();
+        if (r.ok && t && t.length >= 15 && !t.startsWith("<") && !/^(404|not found)/i.test(t)) return last;
+      } catch (e) {
+        last = { ok: false, status: 0, text: "", error: String(e && e.message || e) };
+      } finally { clearTimeout(timer); }
+    }
+    return last;
+  }
+
   async function fetchLlmsInfo(origin) {
     const paths = ["/llms.txt", "/llm.txt"];
     const files = [];
     for (const p of paths) {
       const url = origin + p;
-      const res = await fetchTextViaSuper(url, 9000);
+      const res = await fetchLlmsText(url);
       const text = (res.text || "").trim();
       if (!res.ok || !text || text.length < 15 || text.startsWith("<") || /^(404|not found)/i.test(text)) continue;
       files.push({ path: p, url, text: text.slice(0, 60000), size: text.length });
@@ -801,7 +822,13 @@
       factsText,
       "</FACTS>"
     ].join("\n");
-    const result = await root.generateText({ instruction });
+    const aiRoot = (typeof root !== "undefined") ? root : ((typeof window !== "undefined") ? window.root : null);
+    if (!aiRoot || typeof aiRoot.generateText !== "function") {
+      const err = new Error("AI reader (generateText) is not available on this host");
+      err.aiUnavailable = true;
+      throw err;
+    }
+    const result = await aiRoot.generateText({ instruction });
     const raw = String(result.text || result || "");
     const start = raw.indexOf("{"), end = raw.lastIndexOf("}");
     if (start < 0 || end <= start) throw new Error("AI returned unparseable summary");
@@ -818,6 +845,7 @@
       adult: obj.adult === true,
       adultEvidence: clean(obj.adultEvidence, 160),
       category: ["safe", "unverified", "mature_adult", "security_risk", "scam_block"].includes(obj.category) ? obj.category : (obj.adult === true ? "mature_adult" : "unverified"),
+      categoryExplicit: ["safe", "unverified", "mature_adult", "security_risk", "scam_block"].includes(obj.category),
       categoryEvidence: clean(obj.categoryEvidence || obj.adultEvidence, 160),
       language: clean(obj.language, 60) || "English",
       source: "ai"
@@ -834,7 +862,7 @@
       where: facts.url || facts.hostname || "See source link.",
       why: facts.topics ? ("Topics: " + facts.topics) : "Not stated in the source.",
       how: facts.release && facts.release !== "none" ? ("Latest release: " + facts.release) : "Not stated in the source.",
-      adult: false, adultEvidence: "", category: "unverified", categoryEvidence: "", language: "English (auto summary)",
+      adult: false, adultEvidence: "", category: "unavailable", categoryEvidence: "", language: "English (auto summary)",
       source: "auto"
     };
   }
@@ -897,6 +925,13 @@
   // the deterministic evidence ceiling still governs how high it can climb.
   function applyAiCategory(res, summaryObj) {
     if (!summaryObj) return res;
+    // AI reader absent (e.g. youmake.ai outside Perchance) or failed: the auto
+    // fallback summary is NOT an AI "unverified" classification, so it never
+    // applies the 2/5 security cap. Deterministic red-flag checks still stand.
+    if (summaryObj.source !== "ai") {
+      res.signals.push({ status: "unknown", label: "AI classification", detail: "AI reader unavailable on this host, so no AI classification was applied. The rating comes from the deterministic signal checks only (no AI penalty)." });
+      return res;
+    }
     const cat = summaryObj.category || "unverified";
     const ev = trimText(summaryObj.categoryEvidence || summaryObj.adultEvidence || "", 160);
     if (cat === "mature_adult" || summaryObj.adult) {
@@ -927,7 +962,7 @@
       }
       return res;
     }
-    if (cat === "unverified" && res.kind !== "github") {
+    if (cat === "unverified" && summaryObj.categoryExplicit !== false && res.kind !== "github") {
       res.signals.push({ status: "unknown", label: "AI classification: unverified", detail: "AI reader could not confidently identify what this is or who operates it from the fetched evidence, so it is capped at 2/5 — unverified evidence does not earn a caution pass." + (ev ? " Evidence: “" + ev + "”" : "") });
       if (res.score > 2) {
         res.score = 2;
