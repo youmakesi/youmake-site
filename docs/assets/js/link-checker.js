@@ -5,6 +5,10 @@
  * Guarded against double-mount. CSS injected once.
  */
 (function () {
+  // Shareable verdict links: capture ?check=<url> before clearSavedEntries()
+  // strips it from the address bar, so the shared scan can auto-run.
+  let sharedCheckTarget = "";
+  try { sharedCheckTarget = (new URL(location.href).searchParams.get("check") || "").trim(); } catch { sharedCheckTarget = ""; }
   "use strict";
   const mountEl = document.getElementById("ym-checker-root"); // NOT named root: must not shadow Perchance window.root
   if (!mountEl || mountEl.dataset.ymcMounted) return;
@@ -250,10 +254,80 @@
         ok: !!data.ok, status: Number(data.status) || 0, text: typeof data.text === "string" ? data.text : "",
         finalUrl: data.finalUrl || url, contentType: data.contentType || "", binary: !!data.binary,
         proxyStatus: r.status, error: data.error ? String(data.error) : undefined,
+        domainAge: data.domainAge && typeof data.domainAge === "object" ? data.domainAge : null,
+        viaProxy: true,
       };
     } catch (e) {
       return { ok: false, status: 0, text: "", finalUrl: url, error: String(e && e.message || e) };
     } finally { clearTimeout(timer); }
+  }
+
+
+  // --- Domain age via free RDAP (served by /api/check-fetch?rdap=<hostname>) ---
+  async function fetchDomainAge(hostname, timeoutMs) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs || 6000);
+    try {
+      const r = await fetch(checkFetchProxyBase() + "?rdap=" + encodeURIComponent(hostname), { signal: ctrl.signal, credentials: "omit", cache: "no-store" });
+      const data = JSON.parse(await r.text());
+      return data && data.domainAge && typeof data.domainAge === "object" ? data.domainAge : null;
+    } catch { return null; }
+    finally { clearTimeout(timer); }
+  }
+  function domainAgeSignal(age) {
+    if (!age || typeof age.ageDays !== "number" || !Number.isFinite(age.ageDays)) {
+      return { level: "unknown", signal: { status: "unknown", label: "Domain age (RDAP)", detail: "Registration date unavailable from public RDAP for this domain (some registries don't publish it, or the lookup timed out) — no penalty applied." } };
+    }
+    const d = age.ageDays;
+    const date = String(age.createdDate || "").slice(0, 10);
+    const root = age.rootDomain || "this domain";
+    if (d < 30) return { level: "new", signal: { status: "fail", label: "Domain age (RDAP)", detail: "Brand-new domain — " + root + " was registered " + d + " day(s) ago (" + date + "). Very young domains are common for burner scam, phishing, or clone sites." } };
+    if (d <= 180) return { level: "young", signal: { status: "warn", label: "Domain age (RDAP)", detail: "Relatively new domain — " + root + " was registered " + d + " days ago (" + date + "). Young domains deserve extra caution until they build a track record." } };
+    if (d < 365) return { level: "ok", signal: { status: "pass", label: "Domain age (RDAP)", detail: "Domain registered " + Math.floor(d / 30) + " months ago (" + date + "): " + root + "." } };
+    const years = Math.floor(d / 365);
+    return { level: "ok", signal: { status: "pass", label: "Domain age (RDAP)", detail: "Established domain — " + root + " was registered " + years + " year(s) ago (" + date + ")." } };
+  }
+
+  // --- Hidden prompt-injection detection on raw fetched HTML ---
+  const INJECTION_TRIGGERS = /\b(?:ignore\s+(?:all\s+)?previous|system\s+prompt|disregard\s+(?:all\s+)?(?:previous|above|prior)|you\s+are\s+now|new\s+instructions\s*:|override\s+(?:all\s+)?(?:previous|system|safety)|do\s+not\s+mention|jailbreak)\b|assistant:\s/i;
+  const HIDDEN_STYLE = /(?:^|;|\s)(?:display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\.0+)?\s*(?:;|$)|font-size\s*:\s*[01](?:\.\d+)?px|color\s*:\s*transparent)/i;
+  function isWhiteOnWhite(style) {
+    const white = "(?:#fff(?:fff)?|white|rgba?\\(\\s*255\\s*,\\s*255\\s*,\\s*255)";
+    return new RegExp("(?:^|;)\\s*color\\s*:\\s*" + white, "i").test(style) && new RegExp("(?:^|;)\\s*background(?:-color)?\\s*:\\s*" + white, "i").test(style);
+  }
+  function decodeBasicEntities(t) {
+    return t.replace(/&nbsp;/gi, " ").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&amp;/gi, "&");
+  }
+  function detectHiddenPromptInjection(html) {
+    const flags = [];
+    const src = String(html || "").slice(0, 600000);
+    // 1. Inline-CSS-hidden elements whose text carries AI override phrasing.
+    const tagRe = /<([a-z][a-z0-9-]*)\b([^>]*?)\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')([^>]*)>/gi;
+    let m;
+    while ((m = tagRe.exec(src)) !== null && flags.length < 5) {
+      const tag = m[1].toLowerCase();
+      const style = (m[3] != null ? m[3] : m[4] || "");
+      if (!HIDDEN_STYLE.test(style) && !isWhiteOnWhite(style)) continue;
+      if (/\/\s*$/.test(m[5]) || ["img", "br", "hr", "input", "meta", "link", "source"].includes(tag)) continue;
+      const rest = src.slice(tagRe.lastIndex, tagRe.lastIndex + 20000);
+      const close = rest.search(new RegExp("</" + tag.replace("-", "\\-") + "\\s*>", "i"));
+      const inner = (close >= 0 ? rest.slice(0, close) : rest)
+        .replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<[^>]+>/g, " ");
+      const text = decodeBasicEntities(inner).replace(/\s+/g, " ").trim();
+      if (text.length > 15 && INJECTION_TRIGGERS.test(text)) {
+        flags.push("Hidden CSS text (" + tag + ") with AI override phrasing: “" + text.slice(0, 100) + (text.length > 100 ? "…" : "") + "”");
+      }
+    }
+    // 2. HTML comments with clear AI override phrasing (ordinary developer comments are ignored).
+    const commentRe = /<!--([\s\S]*?)-->/g;
+    while ((m = commentRe.exec(src)) !== null && flags.length < 8) {
+      const text = decodeBasicEntities(m[1]).replace(/\s+/g, " ").trim();
+      if (INJECTION_TRIGGERS.test(text)) {
+        flags.push("HTML comment with AI override phrasing: “" + text.slice(0, 100) + (text.length > 100 ? "…" : "") + "”");
+      }
+    }
+    return flags;
   }
 
   async function fetchTextViaSuper(url, timeoutMs) {
@@ -636,6 +710,9 @@
     setStatus("Fetching the page as a visitor would see it…");
     let urlObj = null;
     try { urlObj = new URL(urlStr); } catch { throw new Error("That doesn't look like a valid URL. Paste a full link like https://example.com/page"); }
+    // Domain age is looked up in parallel; when the page comes back through
+    // the proxy, its domainAge is reused instead (no extra round trip).
+    const agePromise = /^\d{1,3}(\.\d{1,3}){3}$/.test(urlObj.hostname) || /\.onion$/i.test(urlObj.hostname) ? Promise.resolve(null) : fetchDomainAge(urlObj.hostname, 6000);
     const res = await fetchTextViaSuper(urlObj.href);
     if (!res.ok || !res.text) throw new Error("Couldn't verify: the page could not be fetched as a readable public page (status " + (res.status || "?") + "). It may block bots, require login, or be offline. Unreachable links stay unverified — no rating is awarded on evidence that isn't there.");
     const html = res.text || "";
@@ -688,7 +765,13 @@
     if (scamWords) signals.push({ status: "fail", label: "Scam-style wording", detail: "Page uses common scam phrasing (prize/crypto-giveaway/wallet-seed style language)." });
     else signals.push({ status: "pass", label: "Page wording", detail: "No obvious prize/giveaway/wallet-seed scam phrasing in the fetched text." });
     if (scan.findings.length) signals.push({ status: "warn", label: "Page patterns", detail: scan.findings.slice(0, 3).map((f) => f.title).join("; ") + " (patterns in visible page text — informational for sites)." });
-    signals.push({ status: "unknown", label: "Owner history / code", detail: "Not verifiable for general websites: domain age and underlying code aren't checked here. This is why websites cap at 4/5." });
+    const domainAge = res.viaProxy && res.domainAge ? res.domainAge : await agePromise;
+    const ageInfo = domainAgeSignal(domainAge);
+    signals.push(ageInfo.signal);
+    const injectionFlags = detectHiddenPromptInjection(html);
+    if (injectionFlags.length) signals.push({ status: "fail", label: "Hidden prompt injection", detail: "Found " + injectionFlags.length + " hidden instruction(s) aimed at AI readers: " + injectionFlags.slice(0, 3).join(" · ") });
+    else signals.push({ status: "pass", label: "Hidden prompt injection", detail: "No hidden CSS text or HTML comment prompt-injection tricks found in the fetched markup." });
+    signals.push({ status: "unknown", label: "Owner history / code", detail: "Underlying code isn't verifiable for general websites the way a GitHub repo is (domain age is checked separately above via RDAP). This is why websites cap at 4/5." });
     if (adultHit) signals.push({ status: "warn", label: "Adult content", detail: "Adult/mature content appears present (matched: “" + adultHit + "”). Content flag only — not by itself a security risk." });
 
     let score = 4;
@@ -786,6 +869,19 @@
     else if (!isHttps) capHit = "content served without HTTPS (connection unverified)";
     if (capHit && score > 2) score = 2;
     if (capHit && score === 2) why = "Failed closed on unverified evidence: " + capHit + ". Security caution (2/5) applies until this link can be verified through an official source — do not install software from here.";
+
+    // --- Domain age + hidden prompt injection caps ---
+    if (injectionFlags.length) {
+      if (score > 2) score = 2;
+      why = "Hidden prompt-injection instructions were found in the page markup (text hidden from people but readable by AI readers). Security red flags (2/5) apply. " + why;
+    }
+    if (ageInfo.level === "new") {
+      if (score > 2) score = 2;
+      why = "Brand-new domain registered " + domainAge.ageDays + " day(s) ago, a common pattern for burner scam or clone sites. " + why;
+    } else if (ageInfo.level === "young" && score > 4) {
+      score = 4;
+      why = "Relatively new domain (registered " + domainAge.ageDays + " days ago), so the rating is held at caution. " + why;
+    }
 
     let websiteDownloads = null;
     if (llmsInfo.downloads.length || (llmsInfo.stores && llmsInfo.stores.length) || (verified && ghRes)) {
@@ -1080,8 +1176,9 @@
   }
   async function copyShareLink() {
     const q = currentShareQuery();
-    const base = "https://perchance.org/" + (window.generatorName || "youmake-site-bridge");
-    const link = base; // plain link only — never embed the entry in the URL
+    // Shareable verdict link: always points at youmake.ai (also from Perchance),
+    // where ?check=<url> auto-opens the checker and re-runs this scan.
+    const link = q ? "https://youmake.ai/?check=" + encodeURIComponent(q) : "https://youmake.ai/";
     try { await navigator.clipboard.writeText(link); setStatus("Share link copied: " + link); }
     catch { setStatus("Copy this link: " + link); }
     setTimeout(() => { if (!busy) setStatus(null); }, 3500);
@@ -1350,7 +1447,22 @@
   // Returning visitors (reload, back/forward, bfcache restore) start clean:
   // no prefill from the URL, no restored field values, no saved history.
   clearSavedEntries();
+  let sharedAutoRan = false;
+  if (sharedCheckTarget) {
+    const target = sharedCheckTarget;
+    sharedCheckTarget = "";
+    try {
+      const modal = document.getElementById("ym-checker-modal");
+      if (modal && modal.hidden) { modal.hidden = false; document.documentElement.classList.add("ym-checker-open"); }
+    } catch {}
+    inputEl.value = target;
+    syncClearBtn();
+    sharedAutoRan = true;
+    setTimeout(() => { runCheck(target, ""); }, 0);
+  }
   window.addEventListener("pageshow", (e) => {
+    // A shared ?check= verdict that just auto-ran keeps its filled input and result.
+    if (sharedAutoRan && !e.persisted) return;
     clearSavedEntries();
     if (e.persisted) { resultCtn.hidden = true; resultCtn.innerHTML = ""; }
   });

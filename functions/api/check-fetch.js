@@ -129,6 +129,58 @@ async function fetchChecked(startUrl, signal) {
   return { error: "too many redirects" };
 }
 
+// --- Free RDAP domain age (rdap.org bootstrap router, no API key) ---
+// GET /api/check-fetch?rdap=<hostname> returns { ok, domainAge }.
+// GET /api/check-fetch?url=... also includes domainAge, looked up in parallel
+// with the page fetch so outside-site checks need no extra round trip.
+const RDAP_TIMEOUT_MS = 4000;
+const TWO_PART_SUFFIXES = new Set(["co.uk", "com.au", "org.uk", "co.jp", "com.br", "co.nz", "co.in", "gov.uk", "ac.uk"]);
+
+function registrableDomain(hostname) {
+  let host = String(hostname || "").trim().toLowerCase().replace(/\.+$/, "");
+  try { host = new URL("http://" + host).hostname.toLowerCase().replace(/\.+$/, ""); } catch { return null; }
+  if (!host || !/^[a-z0-9.-]+$/.test(host) || host.includes("..")) return null;
+  if (rejectReason(new URL("https://" + host + "/"))) return null;
+  if (parseIpv4(host)) return null;
+  const parts = host.replace(/^www\./, "").split(".");
+  if (parts.length < 2) return null;
+  const lastTwo = parts.slice(-2).join(".");
+  if (TWO_PART_SUFFIXES.has(lastTwo)) return parts.length >= 3 ? parts.slice(-3).join(".") : null;
+  return lastTwo;
+}
+
+async function getDomainAge(hostname) {
+  const rootDomain = registrableDomain(hostname);
+  if (!rootDomain) return null;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), RDAP_TIMEOUT_MS);
+  try {
+    const res = await fetch("https://rdap.org/domain/" + encodeURIComponent(rootDomain), {
+      headers: { "Accept": "application/rdap+json", "User-Agent": "YouMakeChecker/1.0 (+https://youmake.ai)" },
+      redirect: "follow",
+      signal: ctrl.signal,
+    });
+    if (!res.ok) { try { await res.body?.cancel(); } catch { /* ignore */ } return null; }
+    const data = JSON.parse(await readCapped(res, 256 * 1024));
+    const events = Array.isArray(data && data.events) ? data.events : [];
+    let ev = null;
+    for (const action of ["registration", "registered", "created"]) {
+      ev = events.find((e) => e && String(e.eventAction || "").toLowerCase() === action && e.eventDate);
+      if (ev) break;
+    }
+    if (!ev) return null;
+    const createdMs = Date.parse(ev.eventDate);
+    if (!Number.isFinite(createdMs)) return null;
+    const ageDays = Math.floor((Date.now() - createdMs) / 86400000);
+    if (ageDays < 0) return null;
+    return { rootDomain, createdDate: ev.eventDate, ageDays };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: { ...CORS, "Cache-Control": "no-store", "Access-Control-Max-Age": "86400" } });
 }
@@ -136,6 +188,10 @@ export async function onRequestOptions() {
 export async function onRequestGet({ request }) {
   try {
     const reqUrl = new URL(request.url);
+    if (reqUrl.searchParams.has("rdap") && !reqUrl.searchParams.get("url")) {
+      const domainAge = await getDomainAge(reqUrl.searchParams.get("rdap"));
+      return json({ ok: true, domainAge });
+    }
     const raw = reqUrl.searchParams.get("url");
     if (!raw) return json({ ok: false, status: 0, error: "Missing url parameter" }, 400);
     let target;
@@ -143,21 +199,23 @@ export async function onRequestGet({ request }) {
     const reason = rejectReason(target);
     if (reason) return blocked(reason);
 
+    const agePromise = getDomainAge(target.hostname);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
     try {
       const out = await fetchChecked(target, ctrl.signal);
+      const domainAge = await agePromise;
       if (out.blockedRedirect) return blocked("redirect to a disallowed address (" + out.blockedRedirect + ")");
-      if (out.error) return json({ ok: false, status: 0, finalUrl: target.href, error: out.error });
+      if (out.error) return json({ ok: false, status: 0, finalUrl: target.href, error: out.error, domainAge });
       const r = out.response;
       const contentType = r.headers.get("Content-Type") || "";
       const finalUrl = r.url || out.finalUrl || target.href;
       if (isBinaryType(contentType)) {
         try { await r.body?.cancel(); } catch { /* ignore */ }
-        return json({ ok: r.ok, status: r.status, finalUrl, contentType, text: "", binary: true });
+        return json({ ok: r.ok, status: r.status, finalUrl, contentType, text: "", binary: true, domainAge });
       }
       const text = await readCapped(r, MAX_TEXT_BYTES);
-      return json({ ok: r.ok, status: r.status, finalUrl, contentType, text });
+      return json({ ok: r.ok, status: r.status, finalUrl, contentType, text, domainAge });
     } catch (e) {
       const timedOut = e && (e.name === "AbortError" || ctrl.signal.aborted);
       return json({ ok: false, status: 0, finalUrl: target.href, error: timedOut ? "Timed out after " + (TIMEOUT_MS / 1000) + " seconds" : "Fetch failed: " + String((e && e.message) || e) });

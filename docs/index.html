@@ -184,7 +184,7 @@
     if (loaded || document.querySelector('script[src*="assets/js/link-checker.js"]')) { loaded = true; return; }
     loaded = true;
     var s = document.createElement("script");
-    s.src = "/assets/js/link-checker.js?v=20261221f";
+    s.src = "/assets/js/link-checker.js?v=20261221g";
     s.defer = true;
     document.body.appendChild(s);
   }
@@ -207,6 +207,10 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !modal.hidden) closeModal();
   });
+  // Shareable verdict links: ?check=<url> opens the checker; link-checker.js fills the input and runs the scan.
+  try {
+    if ((new URLSearchParams(window.location.search).get("check") || "").trim()) openModal();
+  } catch (e) {}
 })();
 </script>
 <button id="ym-chat-launcher" class="chat-launcher" type="button" aria-label="Open YouMake Chat" aria-expanded="false" aria-controls="ym-chat-drawer">
