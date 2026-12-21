@@ -529,7 +529,19 @@
     const files = [];
     for (const p of paths) {
       const url = origin + p;
-      const res = await fetchLlmsText(url);
+      let res = await fetchLlmsText(url);
+      // youmake.ai apex: the bare /llms.txt and /llm.txt URLs are answered by the
+      // llm-txt Cloudflare Worker (serves an older gist copy with no CORS header),
+      // so cross-origin readers such as Perchance are blocked. Any query string
+      // skips that Worker route and reaches Cloudflare Pages, which sends
+      // Access-Control-Allow-Origin: * (docs/_headers). Retry once that way.
+      const t0 = (res.text || "").trim();
+      const usable = res.ok && t0 && t0.length >= 15 && !t0.startsWith("<") && !/^(404|not found)/i.test(t0);
+      if (!usable) {
+        const alt = await fetchLlmsText(url + "?ymc=1");
+        const t1 = (alt.text || "").trim();
+        if (alt.ok && t1 && t1.length >= 15 && !t1.startsWith("<") && !/^(404|not found)/i.test(t1)) res = alt;
+      }
       const text = (res.text || "").trim();
       if (!res.ok || !text || text.length < 15 || text.startsWith("<") || /^(404|not found)/i.test(text)) continue;
       files.push({ path: p, url, text: text.slice(0, 60000), size: text.length });
