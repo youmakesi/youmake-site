@@ -33,7 +33,7 @@
 <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 <link rel="stylesheet" href="assets/css/base.css?v=20261218a">
 <link rel="stylesheet" href="assets/css/cards.css?v=20261214u">
-<link rel="stylesheet" href="assets/css/widgets.css?v=20261214u">
+<link rel="stylesheet" href="assets/css/widgets.css?v=20261221a">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://youmake.ai/#organization","name":"YouMake AI","alternateName":["YouMake.si","CrumpleNews dba YouMake AI"],"url":"https://youmake.ai/","logo":{"@type":"ImageObject","url":"https://youmake.ai/assets/icons/icon-512.png","width":512,"height":512},"foundingDate":"2023","founder":{"@id":"https://youmake.ai/#founder"},"sameAs":["https://x.com/youmakeai","https://poe.com/youmakeai","https://app.youmake.si/","https://play.google.com/store/apps/details?id=ai.youmake.app66265","https://www.quora.com/profile/YouMake-AI-Super-Intelligence","https://github.com/youmakesi"]},{"@type":"Person","@id":"https://youmake.ai/#founder","name":"Shane Alan Kanode","jobTitle":"Founder","worksFor":{"@id":"https://youmake.ai/#organization"},"sameAs":["https://github.com/youmakesi"]},{"@type":"WebSite","@id":"https://youmake.ai/#website","url":"https://youmake.ai/","name":"YouMake AI","description":"Vibe coding platform and AI bot mall for building websites, apps, art, music and games.","publisher":{"@id":"https://youmake.ai/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://youmake.ai/#application","name":"YouMake AI","operatingSystem":"Android, Web","applicationCategory":"DeveloperApplication","url":"https://youmake.ai/p/app","downloadUrl":"https://play.google.com/store/apps/details?id=ai.youmake.app66265","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://youmake.ai/#organization"}}]}</script>
 <script src="assets/js/analytics.js?v=20261214u" data-ga="G-GZ1RBQR2NE" data-hosts="youmake.ai,www.youmake.ai" defer></script>
 <script src="assets/js/chat.js?v=20261214u" defer></script>
@@ -75,7 +75,7 @@
 <main id="main" class="wrap">
   <section class="hero">
     <h1>YouMake AI: Super Intelligence <img class="badge" src="assets/img/verified.webp" width="20" height="20" alt="Purple verified badge with a white checkmark"></h1>
-    <p class="hero-sub"><em>Super Intelligence</em></p>
+    <p class="hero-sub"><button type="button" class="hero-verify" id="ym-verify-open" aria-haspopup="dialog" aria-controls="ym-checker-modal"><svg class="hero-verify-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Verify URL/GitHub...</span></button></p>
     <p class="lead">Turn ideas into websites and web apps with YouMake's app builder. Describe what you need, refine it in chat, and deploy with code you own.</p>
     <p class="cta-row">
       <a class="btn" href="https://play.google.com/store/apps/details?id=ai.youmake.app66265" target="_blank" rel="noopener">Open the App</a>
@@ -166,6 +166,49 @@
     <p class="small">Mirror: <a href="https://www.youmake.si" target="_blank" rel="noopener">www.youmake.si</a></p>
   </div>
 </div>
+<div id="ym-checker-modal" class="ym-checker-modal" role="dialog" aria-modal="true" aria-label="Link and GitHub Checker" hidden>
+  <div class="ym-checker-backdrop" data-ym-checker-close></div>
+  <div class="ym-checker-card">
+    <button type="button" class="ym-checker-close" data-ym-checker-close aria-label="Close checker">&times;</button>
+    <div id="ym-checker-root"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var openBtn = document.getElementById("ym-verify-open");
+  var modal = document.getElementById("ym-checker-modal");
+  if (!openBtn || !modal) return;
+  var closeBtn = modal.querySelector(".ym-checker-close");
+  var loaded = false;
+  function loadChecker() {
+    if (loaded || document.querySelector('script[src*="assets/js/link-checker.js"]')) { loaded = true; return; }
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "/assets/js/link-checker.js";
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+  function openModal() {
+    loadChecker();
+    modal.hidden = false;
+    document.documentElement.classList.add("ym-checker-open");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove("ym-checker-open");
+    openBtn.focus();
+  }
+  openBtn.addEventListener("click", openModal);
+  modal.addEventListener("click", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-ym-checker-close")) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+})();
+</script>
 <button id="ym-chat-launcher" class="chat-launcher" type="button" aria-label="Open YouMake Chat" aria-expanded="false" aria-controls="ym-chat-drawer">
   <img src="assets/img/parrot.webp" width="64" height="64" alt="YouMake Chat: green parrot on a dark navy circle">
 </button>
@@ -196,7 +239,7 @@
   </p>
   <p><a class="play" href="https://play.google.com/store/apps/details?id=ai.youmake.app66265" target="_blank" rel="noopener">Get it on Google Play</a></p>
   <p class="small"><em>Section 230 Safe Harbor protections. YouMake AI Apps operates in full compliance with Google Play Store User Generated Content (UGC) policies. Our platform utilizes active "Safety Auto-Correct" filters and a "Zero-Retention Policy" during technical development phases to ensure that offensive or prohibited imagery is blocked at the prompt level.</em></p>
-  <p><a class="report" href="https://app.youmake.si/report" target="_blank" rel="noopener" aria-label="Report content or a safety concern"><img src="assets/img/safe-harbor.webp" width="160" height="160" loading="lazy" decoding="async" alt="Violet neon shield with an anchor and the words Safe Harbor"><span>Report content</span></a></p>
+  <p><a class="report" href="https://app.youmake.ai/report" target="_blank" rel="noopener" aria-label="Report content or a safety concern"><img src="assets/img/safe-harbor.webp" width="160" height="160" loading="lazy" decoding="async" alt="Violet neon shield with an anchor and the words Safe Harbor"><span>Report content</span></a></p>
   <p class="small trademark">Google Play and the Google Play logo are trademarks of Google LLC.</p>
   <p class="small">2023-2026 (youmake.ai) All Rights Reserved. YouMake is Trademark ™ (Shane Alan Kanode). Unauthorized derivatives are strictly prohibited.</p>
   <p class="small"><a href="p/site-map">Site Map</a> | <a href="p/feeds">Feeds</a> | <a href="p/llms">llms.txt</a> | <a href="p/affiliate">Affiliate</a></p>
