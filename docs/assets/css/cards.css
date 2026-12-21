@@ -35,3 +35,5 @@
 /* 9:16 portrait thumbnails on the six pinned Featured cards */
 .bot-link img.bot-portrait,.bot[data-bot="pool-meme-movies"] .bot-link img{aspect-ratio:9/16;object-fit:cover}
 .bot-video .yt img.bot-portrait{aspect-ratio:9/16}
+/* Square YouTube card at the end of the Featured grid keeps a 1:1 player */
+.bot-video.bot-video-square .yt-frame{aspect-ratio:1/1}
