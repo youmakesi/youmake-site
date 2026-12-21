@@ -1,12 +1,12 @@
 // Home page: fill the rotating Featured bots slots with a random pick from assets/pool.json on every load.
-// Pinned and never replaced: Tooken Lyrics Bot, OctopAI, the third-slot Mureka affiliate ad card, Corporate-Coder, and the Watch video card.
+// Pinned and never replaced: the six Featured slots, Tooken Lyrics Bot, OctopAI Vid, Corporate-Coder, the Mureka affiliate ad card, Meme-Movies, and the Watch video card.
 // The hardcoded cards in the HTML stay as the no-JS and crawler fallback.
 (function () {
   var root = document.documentElement;
   function reveal() { root.classList.remove('ym-pool'); }
   var list = document.querySelector('section[aria-labelledby="featured"] ul.bots');
   if (!list || !window.fetch) { reveal(); return; }
-  var PINNED = { octopai: 1, tooken: 1, mureka: 1, 'corporate-coder': 1 };
+  var PINNED = { octopai: 1, tooken: 1, mureka: 1, 'corporate-coder': 1, 'meme-movies': 1 };
   var slots = [].filter.call(list.children, function (li) {
     return li.classList.contains('bot') && !li.classList.contains('bot-video') && !PINNED[li.getAttribute('data-bot')];
   });
