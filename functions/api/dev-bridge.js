@@ -12,7 +12,52 @@ const SESSION_SECONDS = 14400;
 const SESSION_SALT = "youmake-dev-bridge-session-v1";
 const MAX_CONTENT_BYTES = 900000;
 const ALLOWED_EXT = [".html", ".css", ".js", ".txt", ".json", ".xml", ".md", ".svg"];
+const BINARY_EXT = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".ico", ".svg", ".woff2"];
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+// Cross-origin callers allowed to use the bridge with a Bearer / header token.
+const ALLOWED_ORIGINS = ["https://youmake.ai", "https://www.youmake.ai", "https://perchance.org"];
 const enc = new TextEncoder();
+
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  if (origin === "null") return true; // sandboxed Perchance iframes (e.g. user-uploads)
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  try {
+    const u = new URL(origin);
+    return u.protocol === "https:" && (u.hostname === "perchance.org" || u.hostname.endsWith(".perchance.org"));
+  } catch {
+    return false;
+  }
+}
+
+function corsHeaders(request) {
+  const origin = request.headers.get("Origin");
+  const headers = {
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Dev-Session, X-Dev-Password",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+  if (!origin) return headers;
+  if (isAllowedOrigin(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    // Cookie sessions only ever travel same-origin on youmake.ai.
+    if (origin !== "null") headers["Access-Control-Allow-Credentials"] = "true";
+  } else {
+    headers["Access-Control-Allow-Origin"] = "*";
+  }
+  return headers;
+}
+
+function withCors(request, response) {
+  const out = new Response(response.body, response);
+  const cors = corsHeaders(request);
+  for (const k of Object.keys(cors)) out.headers.set(k, cors[k]);
+  const vary = out.headers.get("Vary");
+  if (!vary) out.headers.set("Vary", "Origin");
+  else if (!/\borigin\b/i.test(vary)) out.headers.set("Vary", vary + ", Origin");
+  return out;
+}
 
 function json(body, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
@@ -74,8 +119,7 @@ function readCookie(request, name) {
   return null;
 }
 
-async function hasValidSession(request, env) {
-  const value = readCookie(request, COOKIE);
+async function validSessionValue(value, env) {
   if (!value) return false;
   const parts = value.split(".");
   if (parts.length !== 3 || parts[0] !== "v1") return false;
@@ -83,6 +127,37 @@ async function hasValidSession(request, env) {
   if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) return false;
   const expected = await sign(env, "v1." + parts[1]);
   return timingSafeEqual(enc.encode(expected), enc.encode(parts[2]));
+}
+
+function headerToken(request) {
+  const auth = request.headers.get("Authorization") || "";
+  const m = auth.match(/^Bearer\s+(.+)$/i);
+  if (m && m[1].trim()) return m[1].trim();
+  const x = (request.headers.get("X-Dev-Session") || "").trim();
+  return x || null;
+}
+
+async function passwordHeaderOk(request, env) {
+  const pw = request.headers.get("X-Dev-Password");
+  if (!pw) return false;
+  const [a, b] = await Promise.all([sha256(pw), sha256(env.DEV_ADMIN_PASSWORD)]);
+  return timingSafeEqual(a, b);
+}
+
+// Cookie (same-origin on youmake.ai) OR signed token header OR dev password header.
+async function hasValidSession(request, env) {
+  if (await validSessionValue(readCookie(request, COOKIE), env)) return true;
+  if (await validSessionValue(headerToken(request), env)) return true;
+  return passwordHeaderOk(request, env);
+}
+
+// Cookie-authenticated writes must be same-origin (CSRF guard). Header-authenticated
+// requests (Bearer / X-Dev-Session / X-Dev-Password) are not sent automatically by
+// browsers, so they are allowed from the permitted cross-origin callers.
+function writeOriginOk(request) {
+  if (sameOrigin(request)) return true;
+  if (headerToken(request) || request.headers.get("X-Dev-Password")) return isAllowedOrigin(request.headers.get("Origin")) || !request.headers.get("Origin");
+  return false;
 }
 
 function sessionCookie(value) {
@@ -104,14 +179,31 @@ function sameOrigin(request) {
 }
 
 // Strict path guard: only text files under docs/.
-function validPath(path) {
+function validPath(path, binary = false) {
   if (typeof path !== "string" || path.length === 0 || path.length > 300) return false;
   if (!path.startsWith("docs/")) return false;
   if (path.startsWith("/") || path.includes("..") || path.includes("\u0000") || path.includes("\\") || path.includes("//")) return false;
   if (/[?#%\s]/.test(path)) return false;
   if (!/^[A-Za-z0-9._\/-]+$/.test(path)) return false;
   const lower = path.toLowerCase();
-  return ALLOWED_EXT.some((ext) => lower.endsWith(ext));
+  const list = binary ? ALLOWED_EXT.concat(BINARY_EXT) : ALLOWED_EXT;
+  return list.some((ext) => lower.endsWith(ext));
+}
+
+// Returns the cleaned base64 string (no data: prefix, no whitespace) or null if invalid.
+function cleanBase64(value) {
+  if (typeof value !== "string") return null;
+  let b64 = value.trim();
+  const m = b64.match(/^data:[^;,]*;base64,(.*)$/is);
+  if (m) b64 = m[1];
+  b64 = b64.replace(/\s+/g, "");
+  if (!b64 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64) || b64.length % 4 !== 0) return null;
+  return b64;
+}
+
+function decodedBase64Length(b64) {
+  const pad = b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0;
+  return (b64.length / 4) * 3 - pad;
 }
 
 function ghHeaders(env) {
@@ -154,6 +246,13 @@ async function readJson(request) {
 }
 
 export async function onRequest(context) {
+  if (context.request.method.toUpperCase() === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders(context.request) });
+  }
+  return withCors(context.request, await handleRequest(context));
+}
+
+async function handleRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const action = url.searchParams.get("action") || "status";
@@ -170,7 +269,7 @@ export async function onRequest(context) {
   }
 
   if (method === "POST" && action === "login") {
-    if (!sameOrigin(request)) return json({ ok: false, error: "Cross-origin request blocked." }, 403);
+    if (!sameOrigin(request) && request.headers.get("Origin") && !isAllowedOrigin(request.headers.get("Origin"))) return json({ ok: false, error: "Cross-origin request blocked." }, 403);
     const body = await readJson(request);
     const password = body && typeof body.password === "string" ? body.password : "";
     const [a, b] = await Promise.all([sha256(password), sha256(env.DEV_ADMIN_PASSWORD)]);
@@ -178,15 +277,15 @@ export async function onRequest(context) {
       return json({ ok: false, error: "Incorrect password." }, 401);
     }
     const session = await makeSession(env);
-    return json({ ok: true, authenticated: true }, 200, { "Set-Cookie": sessionCookie(session) });
+    return json({ ok: true, authenticated: true, token: session }, 200, { "Set-Cookie": sessionCookie(session) });
   }
 
   if (method === "POST" && action === "logout") {
-    if (!sameOrigin(request)) return json({ ok: false, error: "Cross-origin request blocked." }, 403);
+    if (!writeOriginOk(request)) return json({ ok: false, error: "Cross-origin request blocked." }, 403);
     return json({ ok: true, authenticated: false }, 200, { "Set-Cookie": clearCookie() });
   }
 
-  if ((method === "GET" && action === "read") || (method === "POST" && action === "write")) {
+  if ((method === "GET" && action === "read") || (method === "POST" && (action === "write" || action === "upload"))) {
     if (!(await hasValidSession(request, env))) {
       return json({ ok: false, error: "Not signed in." }, 401);
     }
@@ -216,9 +315,10 @@ export async function onRequest(context) {
   }
 
   if (method === "POST" && action === "write") {
-    if (!sameOrigin(request)) return json({ ok: false, error: "Cross-origin request blocked." }, 403);
+    if (!writeOriginOk(request)) return json({ ok: false, error: "Cross-origin request blocked." }, 403);
     const body = await readJson(request);
     if (!body) return json({ ok: false, error: "Invalid JSON body." }, 400);
+    if (body.encoding === "base64") return uploadFile(env, body);
     const path = body.path;
     if (!validPath(path)) return json({ ok: false, error: "Path must be a text file under docs/." }, 400);
     if (typeof body.content !== "string") return json({ ok: false, error: "Content must be text." }, 400);
@@ -248,5 +348,59 @@ export async function onRequest(context) {
     });
   }
 
+  if (method === "POST" && action === "upload") {
+    if (!writeOriginOk(request)) return json({ ok: false, error: "Cross-origin request blocked." }, 403);
+    return uploadFile(env, await readJson(request));
+  }
+
   return json({ ok: false, error: "Unknown action or method." }, 405);
+}
+
+async function uploadFile(env, body) {
+    if (!body) return json({ ok: false, error: "Invalid JSON body." }, 400);
+    const path = body.path;
+    if (!validPath(path, true)) return json({ ok: false, error: "Path must be an allowed file under docs/." }, 400);
+    if (body.encoding !== undefined && body.encoding !== "base64") return json({ ok: false, error: "Uploads must use base64 encoding." }, 400);
+    const b64 = cleanBase64(body.content);
+    if (!b64) return json({ ok: false, error: "Upload content must be valid base64." }, 400);
+    if (decodedBase64Length(b64) > MAX_UPLOAD_BYTES) return json({ ok: false, error: "Upload is larger than 5 MB." }, 413);
+
+    // Look up the current sha so an existing file is replaced instead of rejected.
+    let sha = typeof body.sha === "string" && /^[0-9a-f]{40}$/.test(body.sha) ? body.sha : null;
+    let existed = false;
+    const head = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + encodeRepoPath(path) + "?ref=" + BRANCH, { headers: ghHeaders(env) });
+    if (head.ok) {
+      const meta = await head.json();
+      if (Array.isArray(meta) || meta.type !== "file") return json({ ok: false, error: "Path is not a file." }, 400);
+      sha = meta.sha;
+      existed = true;
+    } else if (head.status !== 404) {
+      return json({ ok: false, error: "GitHub read failed (" + head.status + ")." }, 502);
+    } else {
+      sha = null;
+    }
+
+    let message = typeof body.message === "string" ? body.message.replace(/[\r\n]+/g, " ").trim() : "";
+    if (!message) message = (existed ? "Replace " : "Upload ") + path + " via Developer Bridge";
+    if (message.length > 200) message = message.slice(0, 200);
+    const payload = { message, content: b64, branch: BRANCH };
+    if (sha) payload.sha = sha;
+
+    const res = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + encodeRepoPath(path), {
+      method: "PUT",
+      headers: { ...ghHeaders(env), "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (res.status === 409 || res.status === 422) {
+      return json({ ok: false, error: "This file changed on GitHub during the upload. Try the upload again." }, 409);
+    }
+    if (!res.ok) return json({ ok: false, error: "GitHub upload failed (" + res.status + ")." }, 502);
+    const data = await res.json();
+    return json({
+      ok: true,
+      replaced: existed,
+      commitSha: data.commit && data.commit.sha,
+      commitUrl: data.commit && data.commit.html_url,
+      path,
+    });
 }
