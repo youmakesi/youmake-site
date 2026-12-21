@@ -65,7 +65,7 @@
   }
 
   var timer = setTimeout(reveal, 2500);
-  fetch('assets/pool.json?v=20261214r', { cache: 'no-cache' })
+  fetch('assets/pool.json?v=20261221i', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('pool ' + r.status); return r.json(); })
     .then(function (pool) {
       if (!Array.isArray(pool)) return;
