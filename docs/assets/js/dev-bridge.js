@@ -277,7 +277,7 @@
     statusRow.appendChild(statusEl);
     resultEl = el("div", { class: "ym-dev-result" });
     resultEl.hidden = true;
-    var note = el("p", { class: "ym-dev-note" }, "Edits commit straight to main on youmakesi/youmake-site. Cloudflare Pages then deploys them to youmake.ai automatically.");
+    var note = el("p", { class: "ym-dev-note" }, "youmakesi/youmake-site");
 
     modal.appendChild(head);
     modal.appendChild(banner);
