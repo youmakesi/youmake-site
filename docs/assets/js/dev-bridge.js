@@ -34,7 +34,9 @@
   var link = null; /* #ym-dev-login-link; found now or when the bridge mounts the footer */
 
   var overlay, modal, closeBtn, expandBtn, banner, loginView, editorView, pwInput, signInBtn, loginMsg;
-  var quickSel, pathInput, loadBtn, editor, commitInput, saveBtn, signOutBtn, statusEl, resultEl, spinner;
+  var quickFilterInput, quickSel, pathInput, loadBtn, editor, commitInput, saveBtn, signOutBtn, statusEl, resultEl, spinner;
+  var repoFiles = QUICK.slice();
+  var repoTreeLoaded = false, repoTreeLoading = false;
   var uploadBtn, uploadInput, wrapBtn, htmlBtn, composeBtn, previewBtn, composeWrap, composeEl, composeNote, previewWrap, previewFrame, previewNote;
   var mode = "html"; /* html | compose | preview */
   var previewFrom = "html";
@@ -161,9 +163,11 @@
     editorView = el("div", { class: "ym-dev-view" });
     editorView.hidden = true;
     editorView.appendChild(el("label", { class: "ym-dev-label", for: "ym-dev-quick" }, "Quick pick"));
+    quickFilterInput = el("input", { class: "ym-dev-input", id: "ym-dev-quick-search", type: "search", placeholder: "Search repo files...", "aria-label": "Search repo files", autocomplete: "off", spellcheck: "false", style: "margin-bottom:6px" });
+    editorView.appendChild(quickFilterInput);
     quickSel = el("select", { class: "ym-dev-select", id: "ym-dev-quick" });
-    quickSel.appendChild(el("option", { value: "" }, "Choose a file"));
-    QUICK.forEach(function (p) { quickSel.appendChild(el("option", { value: p }, p)); });
+    renderQuickOptions("");
+    quickFilterInput.addEventListener("input", function () { renderQuickOptions(quickFilterInput.value); });
     editorView.appendChild(quickSel);
     editorView.appendChild(el("label", { class: "ym-dev-label", for: "ym-dev-path" }, "File path"));
     var pathRow = el("div", { class: "ym-dev-row" });
@@ -205,6 +209,26 @@
       uploadInput.value = "";
       if (f) uploadFile(f);
     });
+    var findInput = el("input", { class: "ym-dev-input", type: "search", placeholder: "Find...", "aria-label": "Find text in file", style: "flex:1 1 120px;min-height:38px;padding:6px 10px;font-size:.85rem" });
+    var findBtn = el("button", { type: "button", class: "ym-dev-toolbtn", title: "Find next match" }, "Next");
+    function findNext() {
+      var q = (findInput.value || "").toLowerCase();
+      if (!q || !editor.value) return;
+      var text = editor.value.toLowerCase();
+      var start = editor.selectionEnd || 0;
+      var idx = text.indexOf(q, start);
+      if (idx === -1) idx = text.indexOf(q, 0);
+      if (idx === -1) { setStatus("No match for \"" + findInput.value + "\"."); return; }
+      editor.focus();
+      editor.setSelectionRange(idx, idx + q.length);
+      var line = editor.value.slice(0, idx).split("\n").length;
+      editor.scrollTop = Math.max(0, (line - 4) * 20);
+      setStatus("Found at line " + line);
+    }
+    findBtn.addEventListener("click", findNext);
+    findInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); findNext(); } });
+    tools.appendChild(findInput);
+    tools.appendChild(findBtn);
     editorView.appendChild(tools);
     htmlBtn.addEventListener("click", function () { setMode("html"); });
     composeBtn.addEventListener("click", function () { setMode("compose"); });
@@ -467,9 +491,55 @@
     setTimeout(function () { (disabled ? closeBtn : pwInput).focus(); }, 30);
   }
 
+  function renderQuickOptions(query) {
+    if (!quickSel) return;
+    var q = String(query || "").trim().toLowerCase();
+    var list = q ? repoFiles.filter(function (p) { return p.toLowerCase().indexOf(q) !== -1; }) : repoFiles;
+    var prev = quickSel.value;
+    quickSel.textContent = "";
+    quickSel.appendChild(el("option", { value: "" }, "Choose a file (" + list.length + ")"));
+    list.forEach(function (p) { quickSel.appendChild(el("option", { value: p }, p)); });
+    if (prev && list.indexOf(prev) !== -1) quickSel.value = prev;
+  }
+
+  function loadRepoFiles() {
+    if (repoTreeLoaded || repoTreeLoading) return;
+    repoTreeLoading = true;
+    /* Public repo tree: do not send the Dev Bridge session token as a GitHub Bearer token (GitHub rejects it with 401). */
+    fetch("https://api.github.com/repos/youmakesi/youmake-site/git/trees/main?recursive=1", {
+      headers: { "Accept": "application/vnd.github+json" }
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      repoTreeLoading = false;
+      if (!data || !Array.isArray(data.tree)) return;
+      var seen = Object.create(null);
+      var merged = [];
+      QUICK.forEach(function (p) {
+        if (!seen[p]) { seen[p] = true; merged.push(p); }
+      });
+      var extras = [];
+      data.tree.forEach(function (item) {
+        if (!item || item.type !== "blob" || typeof item.path !== "string") return;
+        if (!/^docs\//.test(item.path)) return;
+        if (!seen[item.path]) { seen[item.path] = true; extras.push(item.path); }
+      });
+      extras.sort();
+      repoFiles = merged.concat(extras);
+      repoTreeLoaded = true;
+      renderQuickOptions(quickFilterInput ? quickFilterInput.value : "");
+    }).catch(function () {
+      repoTreeLoading = false;
+      repoFiles = QUICK.slice();
+      renderQuickOptions(quickFilterInput ? quickFilterInput.value : "");
+    });
+  }
+
   function showEditor() {
     loginView.hidden = true;
     editorView.hidden = false;
+    loadRepoFiles();
     setTimeout(function () { pathInput.focus(); }, 30);
   }
 
