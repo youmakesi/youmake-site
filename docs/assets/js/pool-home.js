@@ -6,7 +6,8 @@
   function reveal() { root.classList.remove('ym-pool'); }
   var list = document.querySelector('section[aria-labelledby="featured"] ul.bots');
   if (!list || !window.fetch) { reveal(); return; }
-  var PINNED = { octopai: 1, tooken: 1, mureka: 1, 'corporate-coder': 1, 'meme-movies': 1 };
+    var PINNED = { octopai: 1, tooken: 1, mureka: 1, 'corporate-coder': 1, 'meme-movies': 1, photogenerator: 1 };
+
   var slots = [].filter.call(list.children, function (li) {
     return li.classList.contains('bot') && !li.classList.contains('bot-video') && !PINNED[li.getAttribute('data-bot')];
   });
