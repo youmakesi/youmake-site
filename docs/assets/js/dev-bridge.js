@@ -677,9 +677,9 @@
     (lastFocus && lastFocus.focus ? lastFocus : (link || closeBtn)).focus();
   }
 
-  function restyleLink(l) {
-    if (l.textContent.trim() === "Developer login") l.textContent = "Dev key";
-    l.setAttribute("aria-label", "Open the Dev Bridge (dev key sign-in)");
+    function restyleLink(l) {
+    l.textContent = "Developer Log-In";
+    l.setAttribute("aria-label", "Developer Log-In");
   }
 
   function init() {
