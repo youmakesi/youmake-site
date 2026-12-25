@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://youmake.ai/sitemap.xml
+Sitemap: https://blogs.youmake.ai/sitemap.xml
+Sitemap: https://dev.youmake.si/sitemap.xml

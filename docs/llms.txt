@@ -48,6 +48,7 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 ## Perchance Tools and Games
 
 - [Retro AIrcade](https://youmake.ai/games/): Playable directory of free browser games and creative tools from YouMake AI.
+- [Lowrider Boulevard](https://perchance.org/lowrider-boulevard): Retro browser lowrider cruising game featured in Retro AIrcade.
 - [The Dollz Realm](https://perchance.org/dollz-realm): Revival of Shane's 2000 pixel doll maker with modern touch drag and drop and family safe AI styling.
 - [California Path](https://perchance.org/california-path): Oregon Trail style pioneer survival game starting in West Virginia's Kanawha Valley with horses, AI milestone scenes, and Wikipedia lookup.
 - [Sinfinite](https://perchance.org/sinfinite): Browser DAW and doll mascot studio with lip sync, stop motion, and playlists by DroidShane.
@@ -77,6 +78,8 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 
 ## Guides and Tutorials
 
+- [Building a Zero-Server Browser Animation and GIF Export Pipeline](https://dev.youmake.si/2026/12/building-zero-server-browser-animation.html): Developer writeup on building a client-side browser animation and GIF export pipeline without backend servers.
+- [How to Keep Your Real Voice When Writing With AI](https://blogs.youmake.ai/2026/12/how-to-keep-your-real-voice-when.html): Practical guide to editing AI drafts back into your own voice by keeping your real phrasing, cadence, and stories.
 - [Right Hand and Left Hand: How I Run a Solo Site From My Phone With Two AI Agents](https://blogs.youmake.ai/2026/12/right-hand-and-left-hand-how-i-run-solo.html): How Shane splits solo YouMake AI workflows across two AI agents from a phone to keep audits, code pushes, and deploys focused.
 - [The Dollz Realm Returns on Retro AIrcade](https://blogs.youmake.ai/2026/12/the-dollz-realm-returns-on-retro-aircade.html): Launch post covering the revival of the 2000 pixel drag and drop doll maker on Retro AIrcade for modern phones.
 - [AI Tape Deck and Brain Library Are Ready to Play](https://blogs.youmake.ai/2026/12/ai-tape-deck-and-brain-library-are.html): Introduction to the retro cassette player where you load AI persona brain tapes such as Left Tenut, Tooken, or Owl-Knowledge to chat.
