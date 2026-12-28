@@ -37,3 +37,28 @@
 .bot-video .yt img.bot-portrait{aspect-ratio:9/16}
 /* Square YouTube card at the end of the Featured grid keeps a 1:1 player */
 .bot-video.bot-video-square .yt-frame{aspect-ratio:1/1}
+
+.ad-pair{grid-column:span 2;min-width:0;list-style:none;margin:0;padding:0}
+.ad-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;height:100%;list-style:none;margin:0;padding:0}
+.ad-card{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.ad-card .bot-link{display:flex;flex-direction:column;height:100%;color:var(--text);text-decoration:none}
+.ad-card .bot-link img.bot-portrait{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.ad-card .bot-text{display:block;flex:1;padding:10px 12px 12px}
+.ad-card .bot-title{font-size:1rem;font-weight:700;line-height:1.2;height:2.4em;margin:0 0 4px;overflow-wrap:anywhere}
+.ad-card .bot-desc{display:block;font-size:.88rem;line-height:1.4;height:2.8em;color:var(--muted);overflow-wrap:anywhere}
+.ad-card .ad-label{font-weight:700;color:var(--accent)}
+.card-report{position:absolute;top:8px;right:8px;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;margin:0;padding:4px 10px;border:1px solid var(--accent);border-radius:999px;background:rgba(13,10,23,.94);color:var(--text);font:600 12px/1 var(--font);letter-spacing:0;white-space:nowrap;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.card-report:hover{background:var(--accent-2);color:#fff}
+.card-report:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ym-card-report{width:min(760px,calc(100vw - 16px));max-width:none;height:min(850px,calc(100vh - 16px));height:min(850px,calc(100dvh - 16px));max-height:none;margin:auto;padding:0;border:1px solid var(--accent-2);border-radius:var(--radius);background:var(--panel);color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.7);overflow:hidden}
+.ym-card-report[open]{display:flex;flex-direction:column}
+.ym-card-report::backdrop{background:rgba(0,0,0,.72)}
+.ym-card-report-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ym-card-report-head h2{margin:0;font-size:1.1rem}
+#ym-card-report-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#151023;color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer;padding:0}
+#ym-card-report-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#fff}
+html.ym-card-report-open,html.ym-card-report-open body{overflow:hidden}
+@media (max-width:480px){
+ .ad-card .bot-title{font-size:.9rem}
+ .ad-card .bot-desc{font-size:.8rem}
+}
