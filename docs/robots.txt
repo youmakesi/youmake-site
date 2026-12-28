@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://youmake.ai/sitemap.xml
 Sitemap: https://blogs.youmake.ai/sitemap.xml

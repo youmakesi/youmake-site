@@ -1,3 +1,10 @@
 # Cloudflare Pages redirects
 /themes /theme/ 301
 /themes/ /theme/ 301
+/app /p/app 301
+/app/ /p/app 301
+/pics /p/pics 301
+/pics/ /p/pics 301
+/2026/09/wwwyoumakeai.html /2026/10/wwwyoumakeai 301
+/2026/09/wwwyoumakeai /2026/10/wwwyoumakeai 301
+/2026/02/art-creators-mall_70.html /2026/10/wwwyoumakeai 301
