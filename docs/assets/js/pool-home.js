@@ -65,6 +65,23 @@
     li.appendChild(a);
   }
 
+  var inAndroidApp = root.classList.contains('ym-android-app');
+  function isOutsideAdUrl(u) {
+    return typeof u === 'string' && /^https?:\/\/(?:[^\/?#]*\.)?(?:mureka\.ai|photogenerator\.ai)(?:[\/:?#]|$)/i.test(u);
+  }
+  function isOutsideAd(node) {
+    if (!inAndroidApp) return false;
+    if (node.classList.contains('ad-pair')) return true;
+    var id = node.getAttribute('data-bot');
+    if (id === 'mureka' || id === 'photogenerator') return true;
+    return [].some.call(node.querySelectorAll('a.bot-link'), function (a) { return isOutsideAdUrl(a.getAttribute('href')); });
+  }
+  if (inAndroidApp) {
+    [].slice.call(list.children).forEach(function (li) {
+      if (isOutsideAd(li)) li.remove();
+    });
+  }
+
   var input = document.getElementById('ym-card-search');
   var empty = document.getElementById('ym-card-search-empty');
   var clearBtn = document.getElementById('ym-card-search-clear');
@@ -271,6 +288,7 @@
     });
 
     function add(node, score, bot) {
+      if (isOutsideAd(node)) return;
       if (score >= 0) ranked.push({ node: node, score: score, bot: bot, order: ranked.length });
     }
     sources.forEach(function (li) {
@@ -452,7 +470,7 @@
       var fragment = document.createDocumentFragment();
       [].forEach.call(list.querySelectorAll('.bot'), function (card) {
         var title = card.querySelector('.bot-title');
-        if (!title) return;
+        if (!title || isOutsideAd(card)) return;
         var row = document.createElement('button');
         row.type = 'button';
         row.className = 'card-search-row';
@@ -616,6 +634,7 @@
       var seen = {};
       var items = pool.filter(function (it) {
         if (!it || typeof it.name !== 'string' || !safeUrl(it.url)) return false;
+        if (inAndroidApp && isOutsideAdUrl(it.url)) return false;
         var key = it.url.toLowerCase().replace(/\/$/, '');
         var handle = key.split('/').pop();
         if (seen[key] || PINNED[handle] || key === 'https://perchance.org/sinfinite' || /mureka\.ai/.test(key)) return false;
@@ -627,6 +646,7 @@
       var searchSeen = {};
       fullPool = pool.filter(function (it) {
         if (!it || typeof it.name !== 'string' || !safeUrl(it.url)) return false;
+        if (inAndroidApp && isOutsideAdUrl(it.url)) return false;
         var key = urlKey(it.url);
         if (searchSeen[key]) return false;
         searchSeen[key] = 1;
@@ -642,7 +662,7 @@
       .then(function (items) {
         if (!Array.isArray(items)) return;
         extras = items.filter(function (it) {
-          return it && typeof it.name === 'string' && (it.type === 'Game' || it.type === 'Perchance') &&
+          return it && typeof it.name === 'string' && !(inAndroidApp && isOutsideAdUrl(it.url)) && (it.type === 'Game' || it.type === 'Perchance') &&
             typeof it.url === 'string' && (safeUrl(it.url) || /^games\/#[a-z]+$/.test(it.url)) &&
             !/^https:\/\/(?:[^/]*\.)?youmake\.si(?:[/:?#]|$)/i.test(it.url);
         }).map(function (it) { return { item: it, card: null }; });
