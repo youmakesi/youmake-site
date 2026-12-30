@@ -1,0 +1,128 @@
+[
+  {
+    "type": "Game",
+    "name": "The Dollz Realm",
+    "description": "Revival of Sunny's 2000 pixel doll maker with modern touch drag and drop and family safe AI styling.",
+    "image": "games/dollz-realm-card.jpg?v=20261225b",
+    "url": "https://perchance.org/dollz-realm",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "keywords": [
+      "DOLLZ.EXE"
+    ]
+  },
+  {
+    "type": "Game",
+    "name": "California Path",
+    "description": "Retro West Virginia to California Path type game",
+    "image": "games/california-path-card.jpg?v=20261225b",
+    "url": "https://perchance.org/california-path",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "keywords": [
+      "CALIFORNIA.EXE"
+    ]
+  },
+  {
+    "type": "Game",
+    "name": "Ninja Santa",
+    "description": "Music Video Runner, a snowy rooftop ninja runner with a music playlist",
+    "image": "games/ninja-santa-card.jpg?v=20261225b",
+    "url": "https://perchance.org/ninja-santa",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "keywords": [
+      "NINJASANTA.EXE"
+    ]
+  },
+  {
+    "type": "Game",
+    "name": "Lowrider Boulevard",
+    "description": "Retro browser lowrider cruising game featured in Retro AIrcade.",
+    "image": "games/lowrider-boulevard-card.jpg?v=20261225b",
+    "url": "https://perchance.org/lowrider-boulevard",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "keywords": [
+      "LOWRIDER.EXE"
+    ]
+  },
+  {
+    "type": "Game",
+    "name": "Tic-Tac-Toe",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjQwIiBhcmlhLWhpZGRlbj0idHJ1ZSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij48ZyBmaWxsPSIjMDAwMDgwIj48cmVjdCB4PSIxMTQiIHk9IjIxIiB3aWR0aD0iNiIgaGVpZ2h0PSIxOTgiLz48cmVjdCB4PSIxODAiIHk9IjIxIiB3aWR0aD0iNiIgaGVpZ2h0PSIxOTgiLz48cmVjdCB4PSI1MSIgeT0iODQiIHdpZHRoPSIxOTgiIGhlaWdodD0iNiIvPjxyZWN0IHg9IjUxIiB5PSIxNTAiIHdpZHRoPSIxOTgiIGhlaWdodD0iNiIvPjwvZz48ZyBzdHJva2U9IiNjMDAwMDAiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTY2IDM2TDEwMiA3Mk0xMDIgMzZMNjYgNzIiLz48cGF0aCBkPSJNMTk4IDM2TDIzNCA3Mk0yMzQgMzZMMTk4IDcyIi8+PHBhdGggZD0iTTEzMiAxNjhMMTY4IDIwNE0xNjggMTY4TDEzMiAyMDQiLz48L2c+PGcgc3Ryb2tlPSIjMDAwMGMwIiBzdHJva2Utd2lkdGg9IjkiIGZpbGw9Im5vbmUiPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEyMCIgcj0iMTkiIHNoYXBlLXJlbmRlcmluZz0iYXV0byIvPjxjaXJjbGUgY3g9Ijg0IiBjeT0iMTg2IiByPSIxOSIgc2hhcGUtcmVuZGVyaW5nPSJhdXRvIi8+PC9nPjwvc3ZnPg==",
+    "url": "games/#tictactoe",
+    "keywords": [
+      "TICTACTO.EXE"
+    ]
+  },
+  {
+    "type": "Game",
+    "name": "Dots and Boxes",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjQwIiBhcmlhLWhpZGRlbj0idHJ1ZSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij48cmVjdCB4PSI2MyIgeT0iMzMiIHdpZHRoPSI1NCIgaGVpZ2h0PSI1NCIgZmlsbD0iI2ZmYzhjOCIvPjx0ZXh0IHg9IjkwIiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IiNjMDAwMDAiPjE8L3RleHQ+PGcgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIj48cGF0aCBkPSJNNjAgMzBIMTIwTTYwIDMwVjkwTTYwIDkwSDEyME0xMjAgMzBWOTAiIHN0cm9rZT0iI2MwMDAwMCIvPjxwYXRoIGQ9Ik0xMjAgOTBIMTgwTTE4MCA5MFYxNTBNNjAgMTUwSDEyME0yNDAgMzBWOTBNMTIwIDE1MFYyMTAiIHN0cm9rZT0iIzAwMDBjMCIvPjwvZz48ZyBmaWxsPSIjMDAwIj48cmVjdCB4PSI1NSIgeT0iMjUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjxyZWN0IHg9IjExNSIgeT0iMjUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjxyZWN0IHg9IjIzNSIgeT0iMjUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjxyZWN0IHg9IjU1IiB5PSI4NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMTE1IiB5PSI4NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMTc1IiB5PSI4NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMjM1IiB5PSI4NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iNTUiIHk9IjE0NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMTE1IiB5PSIxNDUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjxyZWN0IHg9IjE3NSIgeT0iMTQ1IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiLz48cmVjdCB4PSI1NSIgeT0iMjA1IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiLz48cmVjdCB4PSIyMzUiIHk9IjIwNSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMTc1IiB5PSIyMDUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjwvZz48ZyBmaWxsPSIjODAwMDgwIj48cmVjdCB4PSIxNzUiIHk9IjI1IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiLz48cmVjdCB4PSIyMzUiIHk9IjE0NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMTE1IiB5PSIyMDUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjwvZz48L3N2Zz4=",
+    "url": "games/#dots",
+    "keywords": [
+      "DOTSBOX.EXE"
+    ]
+  },
+  {
+    "type": "Game",
+    "name": "Connect The Dots",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjQwIiBhcmlhLWhpZGRlbj0idHJ1ZSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCI+PHBhdGggZD0iTTcwIDIwMEw3MCAxMjBMMTEwIDEyMEwxNTAgNDBMMTkwIDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDgwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9IiMwMDAiPjxjaXJjbGUgY3g9IjcwIiBjeT0iMjAwIiByPSI3Ii8+PGNpcmNsZSBjeD0iNzAiIGN5PSIxMjAiIHI9IjciLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSIxMjAiIHI9IjciLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSI0MCIgcj0iNyIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9IjEyMCIgcj0iNyIvPjxjaXJjbGUgY3g9IjIzMCIgY3k9IjEyMCIgcj0iNyIvPjxjaXJjbGUgY3g9IjIzMCIgY3k9IjIwMCIgcj0iNyIvPjwvZz48ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzAwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPjx0ZXh0IHg9IjQ4IiB5PSIyMTAiPjE8L3RleHQ+PHRleHQgeD0iNDgiIHk9IjEyNSI+MjwvdGV4dD48dGV4dCB4PSIxMDQiIHk9IjE0OCI+MzwvdGV4dD48dGV4dCB4PSIxNTgiIHk9IjQwIj40PC90ZXh0Pjx0ZXh0IHg9IjIwNCIgeT0iMTE4Ij41PC90ZXh0Pjx0ZXh0IHg9IjI0NCIgeT0iMTI1Ij42PC90ZXh0Pjx0ZXh0IHg9IjI0NCIgeT0iMjEwIj43PC90ZXh0PjwvZz48L3N2Zz4=",
+    "url": "games/#connect",
+    "keywords": [
+      "CONNECT.EXE"
+    ]
+  },
+  {
+    "type": "Game",
+    "name": "Mayan Pop Mobile",
+    "description": "Mobile flappy fight and loot game with perks and nukes.",
+    "image": "assets/img/mayan-pop.webp",
+    "url": "https://perchance.org/mayan-pop-mobile",
+    "target": "_blank",
+    "rel": "noopener"
+  },
+  {
+    "type": "Game",
+    "name": "Bio Dome Maze",
+    "description": "Maze escape game on Mars with skill updates and perks.",
+    "image": "assets/img/bio-dome-maze.webp",
+    "url": "https://perchance.org/bio-dome-maze",
+    "target": "_blank",
+    "rel": "noopener"
+  },
+  {
+    "type": "Perchance",
+    "name": "Sinfinite",
+    "description": "Browser DAW and doll mascot studio with lip sync, stop motion, and playlists by DroidShane.",
+    "image": "assets/img/mascot-poster.webp",
+    "url": "https://perchance.org/sinfinite",
+    "target": "_blank",
+    "rel": "noopener",
+    "keywords": [
+      "Lip Syncing Mascot"
+    ]
+  },
+  {
+    "type": "Perchance",
+    "name": "You Make AI Story",
+    "description": "Interactive story where you step in as a character and co-write with an AI storyteller.",
+    "image": "assets/img/you-make-ai-story.webp",
+    "url": "https://perchance.org/you-make-ai-story",
+    "target": "_blank",
+    "rel": "noopener"
+  },
+  {
+    "type": "Perchance",
+    "name": "AI Tape Deck",
+    "description": "Load a brain tape and chat with it",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjQwIiBhcmlhLWhpZGRlbj0idHJ1ZSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij48cmVjdCB4PSIzMCIgeT0iNDAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMjAyMDNhIi8+PHJlY3QgeD0iMzAiIHk9IjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjQiLz48cmVjdCB4PSI0OCIgeT0iNTYiIHdpZHRoPSIyMDQiIGhlaWdodD0iNjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI1NiIgeT0iNzAiIHdpZHRoPSIxODgiIGhlaWdodD0iNCIgZmlsbD0iIzAwMDA4MCIvPjxyZWN0IHg9IjU2IiB5PSI4NCIgd2lkdGg9IjE4OCIgaGVpZ2h0PSI0IiBmaWxsPSIjMDAwMDgwIi8+PHJlY3QgeD0iNTYiIHk9Ijk4IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQiIGZpbGw9IiNjMDAwMDAiLz48cmVjdCB4PSI2MiIgeT0iMTMwIiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjQ0IiBmaWxsPSIjMTAxMDIwIi8+PGNpcmNsZSBjeD0iMTEwIiBjeT0iMTUyIiByPSIxNiIgZmlsbD0iI2U4ZThlOCIvPjxjaXJjbGUgY3g9IjExMCIgY3k9IjE1MiIgcj0iNSIgZmlsbD0iIzIwMjAzYSIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9IjE1MiIgcj0iMTYiIGZpbGw9IiNlOGU4ZTgiLz48Y2lyY2xlIGN4PSIxOTAiIGN5PSIxNTIiIHI9IjUiIGZpbGw9IiMyMDIwM2EiLz48cmVjdCB4PSIxMjYiIHk9IjE0NiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNmE0YTJhIi8+PHRleHQgeD0iMTUwIiB5PSIyMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMDAwMDgwIj5Mb2FkIGEgYnJhaW4gdGFwZSBhbmQgY2hhdCB3aXRoIGl0PC90ZXh0Pjwvc3ZnPg==",
+    "url": "https://perchance.org/ai-tape-deck",
+    "target": "_blank",
+    "rel": "noopener",
+    "keywords": [
+      "TAPEDECK.EXE"
+    ]
+  }
+]

@@ -49,7 +49,7 @@ Founded in 2023 (CrumpleNews dba YouMake AI, also known as YouMake.si), the plat
 
 - [Retro AIrcade](https://youmake.ai/games/): Playable directory of free browser games and creative tools from YouMake AI.
 - [Lowrider Boulevard](https://perchance.org/lowrider-boulevard): Retro browser lowrider cruising game featured in Retro AIrcade.
-- [The Dollz Realm](https://perchance.org/dollz-realm): Revival of Shane's 2000 pixel doll maker with modern touch drag and drop and family safe AI styling.
+- [The Dollz Realm](https://perchance.org/dollz-realm): Revival of Sunny's 2000 pixel doll maker with modern touch drag and drop and family safe AI styling.
 - [California Path](https://perchance.org/california-path): Oregon Trail style pioneer survival game starting in West Virginia's Kanawha Valley with horses, AI milestone scenes, and Wikipedia lookup.
 - [Sinfinite](https://perchance.org/sinfinite): Browser DAW and doll mascot studio with lip sync, stop motion, and playlists by DroidShane.
 - [Parrot Mode](https://perchance.org/parrot-mode): Static image voice chat that speaks replies and lets you download them.
